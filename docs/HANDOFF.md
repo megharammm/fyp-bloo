@@ -1,6 +1,6 @@
 # Bloo AI — handoff
 
-Last updated: 2026-11-03 · `main` @ `c84ca55`
+Last updated: 2026-12-02 (Python runtime cutover) · `main` @ `dc182bd`
 
 Read this first, then `PLAYBOOK.md` for the work packages. This file is the short version:
 what exists, how to run it, what bit us, what is next.
@@ -17,12 +17,18 @@ what exists, how to run it, what bit us, what is next.
 | P3 retrieval + chat API | ✅ | smoke 22/22 |
 | P4 chat UI | ✅ | streaming, citations, feedback, a11y pass |
 | P5 admin console | ✅ | smoke 20/20 |
+| Python port | ✅ | runtime on 27810: WP-02 14/14, WP-05 20/20; WP-03 22/22 on 27811 pre-outage |
 | P6 crawler | ⬜ | next backend task |
 | P7 eval harness | ⬜ | needed for the report |
 
-**Workspace tests:** 46 · **clippy:** clean · **CI:** green.
+**Python tests:** 30 passed · **ruff:** clean · **pyright:** 0 errors · **CI:** Python gate.
 
-Current corpus: 5 published documents, 31 chunks (the five `content/seed/*.md` files).
+Current corpus: 5 published documents, 26 chunks (the five `content/seed/*.md` files).
+
+> **Provider outage (2026-12-02):** the OpenCode Go subscription behind `LLM_API_KEY`
+> returns `403 permission_error` (payment authorization) for every model, so `/api/chat`
+> and the answer half of WP-03 cannot run until it is renewed. Retrieval is unaffected
+> (hit@5 6/6 re-checked on 27810).
 
 ---
 
@@ -30,7 +36,7 @@ Current corpus: 5 published documents, 31 chunks (the five `content/seed/*.md` f
 
 ```powershell
 cd D:\BLOO
-START-BLOO.cmd            # db + API, builds if needed
+START-BLOO.cmd            # db + API + worker (uv sync if needed)
 ```
 
 | URL | |
@@ -40,10 +46,10 @@ START-BLOO.cmd            # db + API, builds if needed
 | `http://127.0.0.1:27810/thx01` | THX-01 model console |
 | `http://127.0.0.1:27810/health` | health |
 
-Ingestion runs in a second process:
+Ingestion runs in a second process (start.ps1 launches it for you):
 
 ```powershell
-cargo run -p bloo_api --bin worker
+uv run python -m bloo.worker
 ```
 
 THX-01 (routing) is a third process, optional:
@@ -60,20 +66,19 @@ Without it, routing degrades and answers still work.
 
 | Metric | Value |
 |---|---|
-| embed + retrieve | 191 ms |
-| first token (`deepseek-v4.1-flash`) | ~3.1 s |
-| first token (`glm-5.3-flash`) | 2.6 s — one-line swap |
-| answer p95 (WP-03 smoke) | 3.8 s |
+| search (embed + hybrid RRF) | 11 ms avg / 12 ms p95, Python on 27810 |
+| answer p95 (WP-03 smoke, Python) | 5.33 s |
 | THX-01 route (CPU) | 96 ms |
 | THX-01 choice+number+cite+excerpt | 4.99 s |
 | chunk size | avg 265 / max 448 tokens (cap 600) |
-| RAM | ~250 MB steady, ~450 MB ingesting |
+| RAM | ~509 MB with API + worker (each holds an ONNX session) |
 
 ---
 
 ## Decisions worth remembering
 
-- **Rust only.** Axum + Askama + vanilla JS. No Node, no npm.
+- **Python runtime.** FastAPI + Jinja2 + vanilla JS, `uv` + Python 3.12+.
+  The Rust crates are frozen as the parity oracle; they are not on the serving path.
 - **One Postgres.** pgvector + `tsvector` + RRF. No Redis, no Qdrant, no object store.
 - **THX-01 is an accelerator, not a dependency.** Self-hosted (`doofz/THX-01`, Apache-2.0),
   used for routing at query time; citation spans use a local sentence picker
@@ -111,6 +116,11 @@ Without it, routing degrades and answers still work.
 scripts\smoke-wp02.ps1    # ingestion: 14 checks
 scripts\smoke-wp03.ps1    # retrieval/answers: 22 checks
 scripts\smoke-wp05.ps1    # admin console: 20 checks
+
+# Against a running Python API (no Rust binaries):
+scripts\smoke-wp05.ps1 -BaseUrl http://127.0.0.1:27811
+scripts\smoke-wp03.ps1 -BaseUrl http://127.0.0.1:27811 -UseRunning
+scripts\smoke-wp02.ps1 -BaseUrl http://127.0.0.1:27811 -UseRunning
 ```
 
 Each resets the database and leaves a mutated corpus. Afterwards restore the demo state:
@@ -143,6 +153,12 @@ then sync again.
 ## Repo map
 
 ```
+py/bloo/core        config, db, migrations (runtime)
+py/bloo/parse       pdfium/docx/html/md -> blocks (runtime)
+py/bloo/ingest      chunk, queue, storage, pipeline, sync (runtime)
+py/bloo/rag         embed, store (hybrid), thx, prompt, llm, retrieve (runtime)
+py/bloo/api         FastAPI app + routes (runtime)
+py/bloo/worker.py   ingest loop (runtime)
 crates/bloo-core    config, db, models
 crates/bloo-parse   pdfium/docx/html/md -> blocks
 crates/bloo-ingest  chunk, queue, storage, pipeline, sync

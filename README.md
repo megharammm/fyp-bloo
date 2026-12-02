@@ -3,7 +3,9 @@
 Internal smart-campus assistant. Ask a question in plain English, get an answer drawn only
 from published campus documents — with the exact sentence it came from.
 
-Built entirely in Rust. One Postgres. No Node, no Python, no vector service.
+Runtime is Python 3.12+ (FastAPI + asyncpg + fastembed) with server-rendered Jinja
+templates. One Postgres. No Node, no vector service. The Rust crates are kept as the
+parity oracle and are no longer on the serving path.
 
 ```
 question ──► route ──► retrieve (dense + lexical) ──► rerank ──► generate ──► verify
@@ -14,7 +16,7 @@ question ──► route ──► retrieve (dense + lexical) ──► rerank �
 
 ## Quickstart
 
-**First time on a laptop** (Rust ≥ 1.85, Docker Desktop, git, git-lfs):
+**First time on a laptop** (uv, Docker Desktop, git, git-lfs):
 
 ```powershell
 git clone https://github.com/megharammm/fyp-bloo.git D:\BLOO
@@ -24,7 +26,7 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 ```
 
 It checks the toolchain, starts Docker, writes `.env`, asks for the two API keys, creates the
-database, builds, and opens the browser.
+database, syncs the Python environment, and opens the browser.
 
 **Every day after that:** double-click `START-BLOO.cmd`. Stop with `STOP-BLOO.cmd`.
 
@@ -49,8 +51,8 @@ Team workflow — branches, reviews, agent rules: **[docs/CONTRIBUTING.md](docs/
 
 | Command | What it does |
 |---|---|
-| `scripts\setup.ps1` | First run on a new laptop: toolchain check, Docker, `.env`, keys, DB, build, launch |
-| `scripts\start.ps1` | Daily start (`-Pull` to fast-forward first, `-Fast` to skip the build) |
+| `scripts\setup.ps1` | First run on a new laptop: toolchain check, Docker, `.env`, keys, DB, `uv sync`, launch |
+| `scripts\start.ps1` | Daily start, API + worker (`-Pull` to fast-forward first, `-Fast` to skip `uv sync`) |
 | `scripts\stop.ps1` | Stop the app and the database, keep the volume |
 | `START-BLOO.cmd` / `STOP-BLOO.cmd` | Double-click wrappers for the two above |
 | `scripts\dev.ps1` | Same as start, plus the full port check |
@@ -62,8 +64,8 @@ Team workflow — branches, reviews, agent rules: **[docs/CONTRIBUTING.md](docs/
 | `scripts\check-halx.ps1` | Verify the HAL-X key against `/v1/models`; explains 401 vs 403 |
 | `scripts\check-llm.ps1` | Verify the chat LLM base URL + key with a one-token request |
 | `scripts\fetch-pdfium.ps1` | Install the native PDFium library into `data/pdfium/` |
-| `cargo run -p bloo_parse --example dump -- <file>` | Print the parsed block stream for any document |
-| `cargo run -p bloo_api --bin worker` | Run the ingestion worker (claims jobs from Postgres) |
+| `uv run python -m bloo.worker` | Run the ingestion worker (claims jobs from Postgres) |
+| `uv run ruff check py` · `uv run pyright` · `uv run pytest -q` | Lint, type-check, unit tests |
 | `scripts\make-test-pdfs.ps1` | Generate synthetic campus PDFs for testing |
 | `scripts\smoke-wp02.ps1` | End-to-end ingestion test: 30 uploads, dedupe, delete, crash recovery |
 | `scripts\smoke-wp03.ps1` | Retrieval + answering: hit@5, verbatim citations, refusals, SSE, p95 |
@@ -71,14 +73,14 @@ Team workflow — branches, reviews, agent rules: **[docs/CONTRIBUTING.md](docs/
 | `scripts\test-thx01.ps1` | Send a real Bloo-shaped request to the self-hosted THX-01 sidecar |
 | `scripts\start-thx01.ps1` | Run THX-01 as a host process (recommended; avoids Docker/WSL memory) |
 | `scripts\reset-db.ps1` | Wipe local data and re-run migrations (fixes a checksum mismatch) |
-| `make check` | fmt + clippy + test + check |
+| `uv run pytest -q` | Unit tests (chunker, parsers, prompt, citations, config) |
 
 ---
 
 ## Team workflow
 
 `main` is always demo-able. One work package per branch, PR, review by `@megharammm`, squash
-merge. CI runs `fmt + clippy + test + release build` on every PR.
+merge. CI runs `ruff + pyright + pytest` on every PR.
 
 ```
 main
@@ -110,16 +112,16 @@ and never run `docker system prune` — `D:\Trivya-Data-Pipeline` shares this ma
 
 | Layer | Choice |
 |---|---|
-| HTTP + UI | Axum 0.8 + Askama + htmx (no JS framework) |
+| HTTP + UI | FastAPI + Jinja2 + htmx (no JS framework) |
 | DB + vectors | Postgres 16 + pgvector (HNSW) |
 | Lexical search | `tsvector` + `websearch_to_tsquery` + RRF |
-| Embeddings | `fastembed` · `bge-small-en-v1.5` · 384 d · ONNX · CPU |
+| Embeddings | fastembed (ONNX) · `bge-small-en-v1.5` · 384 d · CPU |
 | Routing / rerank / citations | HAL-X **THX-01** (typed decisions, ~10 ms) |
 | Generation | OpenAI-compatible chat API, streamed |
-| Queue | Postgres `SKIP LOCKED` |
-| Eval | Rust CLI · retrieval metrics + THX-01 faithfulness |
+| Queue | Postgres `SKIP LOCKED`, `python -m bloo.worker` |
+| Eval | ⬜ P7 · retrieval metrics + THX-01 faithfulness |
 
-Steady-state RAM ≈ 250 MB, peak while ingesting ≈ 450 MB.
+Steady-state RAM ≈ 510 MB with API + worker (each holds an ONNX embedding session).
 
 ---
 
@@ -136,6 +138,7 @@ Steady-state RAM ≈ 250 MB, peak while ingesting ≈ 450 MB.
 | P6 crawler | ⬜ |
 | P7 eval | ⬜ |
 | P8 hardening + demo | ⬜ |
+| Python runtime parity (port) | ✅ smokes 14/14 · 22/22 · 20/20 |
 
 Work package detail, acceptance criteria and the agent protocol: **[PLAYBOOK.md](PLAYBOOK.md)**.
 
@@ -144,14 +147,15 @@ Work package detail, acceptance criteria and the agent protocol: **[PLAYBOOK.md]
 ## Repository
 
 ```
-crates/bloo-core   config · db · models            ✅
-crates/bloo-api    Axum app + templates            ✅
-crates/bloo-parse  parsers (pdfium/docx/html)      ✅ P1
-crates/bloo-ingest chunker · queue · storage · pipeline ✅ P2
-crates/bloo-rag    embed · retrieve · thx · llm    ⬜ P3
-crates/bloo-eval   retrieval + generation metrics  ⬜ P7
-migrations/        schema
-templates/         Askama pages
+py/bloo/core       config · db · migrations       ✅ runtime
+py/bloo/parse      parsers (pdfium/docx/html)      ✅ runtime
+py/bloo/ingest     chunker · queue · storage · pipeline ✅ runtime
+py/bloo/rag        embed · retrieve · thx · llm    ✅ runtime
+py/bloo/api        FastAPI app + routes            ✅ runtime
+py/bloo/worker.py  ingest loop                     ✅ runtime
+templates/         Jinja2 pages
+migrations/        schema (shared with the Rust oracle)
+crates/            Rust implementation — legacy parity oracle only
 content/seed/      demo corpus (git LFS)
 data/              runtime files (gitignored)
 ```

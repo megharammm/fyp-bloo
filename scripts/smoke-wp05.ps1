@@ -14,7 +14,11 @@
 #   I. admin page renders its JS and containers
 
 [CmdletBinding()]
-param([string]$BaseUrl = 'http://127.0.0.1:27810')
+param(
+    [string]$BaseUrl = 'http://127.0.0.1:27810',
+    # Reuse an API/worker that is already running at -BaseUrl.
+    [switch]$UseRunning
+)
 
 $ErrorActionPreference = 'Continue'
 $repo = Split-Path -Parent $PSScriptRoot
@@ -68,11 +72,29 @@ function Wait-Jobs([int]$Seconds = 120) {
 Write-Host "`n== reset ==" -ForegroundColor Cyan
 Sql "truncate table chunks, jobs, documents restart identity cascade;" | Out-Null
 Get-ChildItem 'data\raw' -File -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
-Get-Process bloo_api, worker -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-Start-Sleep -Milliseconds 600
 
-$api = Start-Process .\target\debug\bloo_api.exe -PassThru -NoNewWindow -RedirectStandardOutput (Join-Path $env:TEMP 'w5-api.log') -RedirectStandardError (Join-Path $env:TEMP 'w5-api.err')
-$wk = Start-Process .\target\debug\worker.exe -PassThru -NoNewWindow -RedirectStandardOutput (Join-Path $env:TEMP 'w5-worker.log') -RedirectStandardError (Join-Path $env:TEMP 'w5-worker.err')
+if (-not $UseRunning) {
+    try {
+        $h = Api '/health'
+        if ($h.status -eq 'ok') { $UseRunning = $true }
+    } catch { }
+}
+
+$api = $null
+$wk = $null
+if (-not $UseRunning) {
+    if (-not (Test-Path '.\.venv\Scripts\python.exe')) {
+        throw 'Python venv missing - run: uv sync'
+    }
+    Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -like 'python*' -and $_.CommandLine -match '-m bloo\.(api|worker)' } |
+        ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+    Start-Sleep -Milliseconds 600
+
+    $env:BLOO_BIND = ([uri]$BaseUrl).Authority
+    $api = Start-Process .\.venv\Scripts\python.exe -ArgumentList '-m', 'bloo.api' -PassThru -NoNewWindow -RedirectStandardOutput (Join-Path $env:TEMP 'w5-api.log') -RedirectStandardError (Join-Path $env:TEMP 'w5-api.err')
+    $wk = Start-Process .\.venv\Scripts\python.exe -ArgumentList '-m', 'bloo.worker' -PassThru -NoNewWindow -RedirectStandardOutput (Join-Path $env:TEMP 'w5-worker.log') -RedirectStandardError (Join-Path $env:TEMP 'w5-worker.err')
+}
 
 $deadline = (Get-Date).AddSeconds(60)
 do {
@@ -171,11 +193,16 @@ catch {
     Check 'smoke script completed without an exception' $false $_.Exception.Message
 }
 finally {
-    Stop-Process -Id $api.Id -Force -ErrorAction SilentlyContinue
-    Stop-Process -Id $wk.Id -Force -ErrorAction SilentlyContinue
+    if ($api) { Stop-Process -Id $api.Id -Force -ErrorAction SilentlyContinue }
+    if ($wk) { Stop-Process -Id $wk.Id -Force -ErrorAction SilentlyContinue }
 }
 
+$expectedChecks = 20
 $failed = ($results | Where-Object { -not $_.Ok }).Count
+if ($results.Count -ne $expectedChecks) {
+    Write-Host "  incomplete: ran $($results.Count) of $expectedChecks checks" -ForegroundColor Red
+    $failed++
+}
 Write-Host "`n== verdict ==" -ForegroundColor Cyan
 $results | Format-Table -AutoSize | Out-String | Write-Host
 if ($failed -eq 0) {

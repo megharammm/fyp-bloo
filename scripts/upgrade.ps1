@@ -14,8 +14,8 @@ $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 Set-Location $repo
 
-if (-not (Test-Path (Join-Path $repo 'Cargo.toml'))) {
-    throw "Not inside the Bloo AI repo (no Cargo.toml at $repo)."
+if (-not (Test-Path (Join-Path $repo 'pyproject.toml'))) {
+    throw "Not inside the Bloo AI repo (no pyproject.toml at $repo)."
 }
 
 $compose = @('compose', '-p', 'blooai', '-f', 'docker-compose.yml')

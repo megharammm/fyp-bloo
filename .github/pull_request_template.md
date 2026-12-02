@@ -24,14 +24,15 @@ Evidence (command output, test name, or screenshot path):
 
 ## Gate
 
-- [ ] `cargo fmt --all --check` — no output
-- [ ] `cargo clippy --workspace --all-targets -- -D warnings` — Finished
-- [ ] `cargo test --workspace` — 0 failed
+- [ ] `uv sync` — clean
+- [ ] `uv run ruff check py` — All checks passed
+- [ ] `uv run pyright` — 0 errors
+- [ ] `uv run pytest -q` — 0 failed
 - [ ] `scripts\start.ps1` still serves `/`, `/admin`, `/health`
 
 ## Constraints (reject the PR if any is false)
 
-- [ ] Rust only — no Node, npm, Python, or JS framework added
+- [ ] Python runtime — no Node, npm, or JS framework added; Rust crates stay oracle-only
 - [ ] One Postgres — no Redis, Qdrant, MinIO, or second datastore
 - [ ] Ports unchanged: 27432 / 27810
 - [ ] No `.pdf` link or `file_path` exposed in `/api/chat` responses

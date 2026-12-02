@@ -15,7 +15,9 @@ param(
     [string]$BaseUrl = 'http://127.0.0.1:27810',
     [string]$PdfDir = 'data\smoke',
     [int]$Count = 30,
-    [switch]$KeepRunning
+    [switch]$KeepRunning,
+    # Set when the Python API/worker are already running at -BaseUrl.
+    [switch]$UseRunning
 )
 
 $ErrorActionPreference = 'Continue'
@@ -56,15 +58,18 @@ function Wait-Health([int]$Seconds = 30) {
 function Start-Worker {
     $log = Join-Path $env:TEMP 'bloo-worker.log'
     $err = Join-Path $env:TEMP 'bloo-worker.err.log'
-    $p = Start-Process -FilePath '.\target\debug\worker.exe' -PassThru -NoNewWindow `
-        -RedirectStandardOutput $log -RedirectStandardError $err
+    $p = Start-Process -FilePath '.\.venv\Scripts\python.exe' -ArgumentList '-m', 'bloo.worker' `
+        -PassThru -NoNewWindow -RedirectStandardOutput $log -RedirectStandardError $err
     return @{ Proc = $p; Log = $log; Err = $err }
 }
 
 Write-Host "`n== preflight ==" -ForegroundColor Cyan
 
-if (-not (Test-Path '.\target\debug\bloo_api.exe') -or -not (Test-Path '.\target\debug\worker.exe')) {
-    throw 'binaries missing - run: cargo build -p bloo_api --bins'
+if (-not (Test-Path '.\.venv\Scripts\python.exe')) {
+    throw 'Python venv missing - run: uv sync'
+}
+if (-not $UseRunning) {
+    $env:BLOO_BIND = ([uri]$BaseUrl).Authority
 }
 
 & docker compose -p blooai -f docker-compose.yml up -d db 2>$null | Out-Null
@@ -84,18 +89,36 @@ Sql "truncate table chunks, jobs, documents restart identity cascade;" | Out-Nul
 Get-ChildItem 'data\raw' -File -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
 Write-Host '  database and data/raw cleared' -ForegroundColor DarkGray
 
-if (-not $KeepRunning) {
-    Get-Process bloo_api, worker -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+if (-not $KeepRunning -and -not $UseRunning) {
+    Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -like 'python*' -and $_.CommandLine -match '-m bloo\.(api|worker)' } |
+        ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
     Start-Sleep -Milliseconds 500
 }
 
 Write-Host "`n== start ==" -ForegroundColor Cyan
-$apiLog = Join-Path $env:TEMP 'bloo-api-smoke.log'
-$apiErr = Join-Path $env:TEMP 'bloo-api-smoke.err.log'
-$api = Start-Process -FilePath '.\target\debug\bloo_api.exe' -PassThru -NoNewWindow `
-    -RedirectStandardOutput $apiLog -RedirectStandardError $apiErr
-$worker = Start-Worker
-Write-Host '  api pid ' $api.Id ', worker pid ' $worker.Proc.Id -ForegroundColor DarkGray
+if ($UseRunning) {
+    $api = $null
+    $apiLog = ''
+    $apiErr = ''
+    $existing = Get-CimInstance Win32_Process |
+        Where-Object { $_.Name -like 'python*' -and $_.CommandLine -match '-m bloo\.worker' } |
+        Select-Object -First 1
+    if ($existing) {
+        $worker = @{ Proc = (Get-Process -Id $existing.ProcessId); Log = ''; Err = '' }
+        Write-Host '  using running api and worker pid ' $worker.Proc.Id -ForegroundColor DarkGray
+    } else {
+        $worker = Start-Worker
+        Write-Host '  started worker pid ' $worker.Proc.Id -ForegroundColor DarkGray
+    }
+} else {
+    $apiLog = Join-Path $env:TEMP 'bloo-api-smoke.log'
+    $apiErr = Join-Path $env:TEMP 'bloo-api-smoke.err.log'
+    $api = Start-Process -FilePath '.\.venv\Scripts\python.exe' -ArgumentList '-m', 'bloo.api' `
+        -PassThru -NoNewWindow -RedirectStandardOutput $apiLog -RedirectStandardError $apiErr
+    $worker = Start-Worker
+    Write-Host '  api pid ' $api.Id ', worker pid ' $worker.Proc.Id -ForegroundColor DarkGray
+}
 Wait-Health 40
 Write-Host '  api healthy' -ForegroundColor Green
 
@@ -117,7 +140,7 @@ try {
         Start-Sleep -Seconds 2
         $pending = [int](Sql "select count(*) from jobs where state in ('queued','running');")
     } while ($pending -gt 0 -and (Get-Date) -lt $deadline)
-    Remove-Item $apiLog -Force -ErrorAction SilentlyContinue
+    if ($apiLog -and (Test-Path $apiLog)) { Remove-Item $apiLog -Force -ErrorAction SilentlyContinue }
     Check 'all jobs finished' ($pending -eq 0) "$pending pending"
 
     $docs = [int](Sql "select count(*) from documents;")
@@ -182,14 +205,22 @@ try {
         Write-Host "  $_" -ForegroundColor DarkGray
     }
 }
+catch {
+    Check 'smoke script completed without an exception' $false $_.Exception.Message
+}
 finally {
-    if (-not $KeepRunning) {
+    if (-not $KeepRunning -and -not $UseRunning) {
         Stop-Process -Id $api.Id -Force -ErrorAction SilentlyContinue
         if ($worker -and $worker.Proc) { Stop-Process -Id $worker.Proc.Id -Force -ErrorAction SilentlyContinue }
     }
 }
 
+$expectedChecks = 14
 $failed = ($results | Where-Object { -not $_.Ok }).Count
+if ($results.Count -ne $expectedChecks) {
+    Write-Host "  incomplete: ran $($results.Count) of $expectedChecks checks" -ForegroundColor Red
+    $failed++
+}
 Write-Host "`n== verdict ==" -ForegroundColor Cyan
 $results | Format-Table -AutoSize | Out-String | Write-Host
 if ($failed -eq 0) {

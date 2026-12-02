@@ -39,7 +39,7 @@ function Set-EnvValue([string]$Path, [string]$Key, [string]$Value) {
         if ($line -match $pattern) { $found = $true; "$Key=$Value" } else { $line }
     }
     if (-not $found) { $out = @($out) + "$Key=$Value" }
-    # ASCII: no BOM, no surprises for dotenvy on the Rust side.
+    # ASCII: no BOM, no surprises for python-dotenv.
     Set-Content -Path $Path -Value $out -Encoding ASCII
 }
 
@@ -54,18 +54,10 @@ Write-Host @"
 # -- 1. toolchain ------------------------------------------------------------
 Head '1/6  Checking toolchain'
 
-if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
-    Die "Rust not found. Install it, then re-run:`n       winget install Rustlang.Rustup`n       (or https://rustup.rs)"
+if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
+    Die "uv not found. Install it, then re-run:`n       winget install --id=astral-sh.uv -e`n       (or https://docs.astral.sh/uv/)"
 }
-
-$rustOut = (rustc --version) -split ' '
-$rustVer = $rustOut[1]
-$parts = $rustVer.Split('.')
-$major = [int]$parts[0]; $minor = [int]$parts[1]
-if ($major -lt 1 -or ($major -eq 1 -and $minor -lt 85)) {
-    Die "Rust $rustVer is too old (need >= 1.85 for edition 2024). Run: rustup update stable"
-}
-Ok "Rust $rustVer"
+Ok "uv $((uv --version) -replace 'uv ','')"
 
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Die 'git not found.' }
 Ok "git $((git --version) -replace 'git version ','')"
@@ -169,37 +161,21 @@ do {
 if ($status -ne 'healthy') { Die 'Postgres did not become healthy. Run: docker logs blooai-db' }
 Ok 'Postgres healthy on 27432 (volume blooai_pgdata)'
 
-# -- 6. build + launch -------------------------------------------------------
-Head '6/6  Building and launching'
+# -- 6. sync + launch --------------------------------------------------------
+Head '6/6  Syncing and launching'
 
 if ($SkipBuild) {
-    Warn 'skipping build (-SkipBuild)'
+    Warn 'skipping sync (-SkipBuild)'
 } else {
-    Write-Host '  building...' -ForegroundColor DarkGray
-    # See scripts/start.ps1: never redirect cargo's stderr under ErrorActionPreference=Stop.
-    $prevEap = $ErrorActionPreference
-    $ErrorActionPreference = 'Continue'
-    & cargo build -p bloo_api --quiet
-    $buildCode = $LASTEXITCODE
-    $ErrorActionPreference = $prevEap
-    if ($buildCode -ne 0) { Die 'cargo build failed' }
-    Ok 'binary built'
+    Write-Host '  syncing python environment...' -ForegroundColor DarkGray
+    & uv sync --quiet
+    if ($LASTEXITCODE -ne 0) { Die 'uv sync failed' }
+    Ok 'python environment ready'
 }
-
-$opener = Start-Job -ScriptBlock {
-    for ($i = 0; $i -lt 60; $i++) {
-        Start-Sleep -Milliseconds 800
-        try {
-            $r = Invoke-RestMethod 'http://127.0.0.1:27810/health' -TimeoutSec 2
-            if ($r.status -eq 'ok') { Start-Process 'http://127.0.0.1:27810'; break }
-        } catch { }
-    }
-} | Out-Null
 
 Write-Host "`nBloo AI is starting." -ForegroundColor Green
 Write-Host "  chat   http://127.0.0.1:27810/"      -ForegroundColor DarkGray
 Write-Host "  admin  http://127.0.0.1:27810/admin" -ForegroundColor DarkGray
 Write-Host "  stop   Ctrl+C (Postgres keeps running; scripts\stop.ps1 to stop it)`n" -ForegroundColor DarkGray
 
-$ErrorActionPreference = 'Continue'
-& cargo run --quiet -p bloo_api --bin bloo_api
+& (Join-Path $PSScriptRoot 'start.ps1') -Fast

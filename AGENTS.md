@@ -5,7 +5,8 @@ Everything below is binding. Read `PLAYBOOK.md` before touching code.
 
 ## Hard rules
 
-1. **Rust only.** No Node, no Python, no npm. UI is server-rendered Askama + htmx.
+1. **Python runtime.** No Node, no npm. UI is server-rendered Jinja2 + htmx.
+   The Rust crates are kept as a frozen parity oracle, not the serving path.
 2. **One Postgres.** No Redis, no Qdrant, no S3, no vector service. Vectors live in
    Postgres via `pgvector`. Files live in `./data/` on disk.
 3. **Ports are frozen:** Postgres `27432`, app `27810`. Never bind 3000/8000/5432/6379/6333.
@@ -22,12 +23,15 @@ Everything below is binding. Read `PLAYBOOK.md` before touching code.
 ## Before you write code
 
 ```powershell
-cargo check --workspace
-cargo test --workspace
-cargo clippy --workspace --all-targets -- -D warnings
+uv sync
+uv run ruff check py
+uv run pyright
+uv run pytest -q
 ```
 
-All three must be green before and after your change.
+All four must be green before and after your change. The acceptance oracles are
+`scripts/smoke-wp02.ps1` (14), `scripts/smoke-wp03.ps1` (22) and
+`scripts/smoke-wp05.ps1` (20); run them against the Python API.
 
 ## Where to look
 
@@ -38,6 +42,8 @@ All three must be green before and after your change.
 | How does the pipeline work? | `PLAYBOOK.md` → Architecture |
 | How do I call THX-01? | `PLAYBOOK.md` → Appendix A |
 | What is the schema? | `migrations/0001_init.sql` |
+| Where is the Python code? | `py/bloo/{core,parse,ingest,rag,api}` + `py/bloo/worker.py` |
+| How do I run the Python tests? | `uv run ruff check py && uv run pyright && uv run pytest -q` |
 | How do I upgrade the stack? | `scripts/upgrade.ps1` |
 | How do I branch, commit, get reviewed? | `docs/CONTRIBUTING.md` |
 | How do I (re)apply branch protection? | `scripts/protect-main.ps1` |

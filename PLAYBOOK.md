@@ -3,6 +3,12 @@
 > **Read me first if you are an AI agent.** This file is the single source of truth.
 > `AGENTS.md` lists the hard rules; this file explains the work.
 > §17 at the bottom is your execution protocol. Follow it literally.
+>
+> **Runtime note (2026-12):** the serving path is Python (`py/bloo`, FastAPI + asyncpg).
+> This playbook remains the product and acceptance spec, and the record of the Rust build.
+> Where a section says `cargo run` / `cargo test`, use the Python equivalents in
+> `README.md` (`uv run python -m bloo.api`, `uv run python -m bloo.worker`,
+> `uv run ruff check py`, `uv run pyright`, `uv run pytest -q`).
 
 **Project:** Bloo AI — internal smart-campus assistant (RAG)
 **Team:** 4 developers · B.Tech final year · 7 weeks

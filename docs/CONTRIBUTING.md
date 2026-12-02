@@ -67,7 +67,7 @@ git checkout -b wp-03-retrieval
 - One work package per branch. **One concern per commit.**
 - Format: `WP-03: add hybrid retrieval with RRF fusion`
 - Body: which acceptance checks you ran and the command output that proves it.
-- Never commit `.env`, `data/`, `target/`, or model weights.
+- Never commit `.env`, `data/`, `.venv/`, `__pycache__/`, or model weights.
 - Never rewrite history on a shared branch (`rebase -i` only on your own unpushed commits).
 
 ---
@@ -75,9 +75,10 @@ git checkout -b wp-03-retrieval
 ## 4. The gate (non-negotiable)
 
 ```powershell
-cargo fmt --all
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
+uv sync
+uv run ruff check py
+uv run pyright
+uv run pytest -q
 scripts\start.ps1        # /, /admin, /health still work
 ```
 
@@ -128,7 +129,7 @@ Agents are welcome and expected. They are held to a stricter rule set than human
 **Allowed**
 
 - Read the repo, create branches, write code and tests.
-- Run `cargo`, `git`, and Docker commands scoped to project `blooai`.
+- Run `uv`, `git`, and Docker commands scoped to project `blooai`.
 - Commit to their own `wp-*` branch and open a PR.
 
 **Forbidden**
@@ -138,7 +139,7 @@ Agents are welcome and expected. They are held to a stricter rule set than human
 - Merging their own PR.
 - Running `docker compose` without `-p blooai`, or any `docker system/volume prune`.
 - Reading, stopping, or modifying anything under `D:\Trivya-Data-Pipeline`.
-- Adding a dependency that breaks "Rust only / one Postgres" (see `AGENTS.md` §1).
+- Adding a dependency that breaks "Python runtime / one Postgres" (see `AGENTS.md` §1).
 - Committing secrets, `.env`, or `data/`.
 - Editing `migrations/0001_init.sql` after it is merged.
 
@@ -166,11 +167,12 @@ acceptance list is the only thing that gets merged.
 
 ## 8. When two people touch the same file
 
-`crates/bloo-api/src/routes/mod.rs` and `Cargo.toml` are the usual collisions.
+`py/bloo/api/routes/` and `pyproject.toml` are the usual collisions.
 
-- **`Cargo.toml`**: add your dependency in the WP that needs it; announce it in the group chat
-  before pushing.
-- **`routes/mod.rs`**: add one `pub mod` line; if there is a conflict, keep both, alphabetically.
+- **`pyproject.toml`**: add your dependency in the WP that needs it; run `uv lock`; announce it
+  in the group chat before pushing.
+- **`py/bloo/api/routes/`**: add one router module; if there is a conflict, keep both, then
+  register both in `app.py`.
 - **`migrations/`**: never edit an existing file. Add `0002_*.sql`, `0003_*.sql`.
 - If a conflict is not trivial, **stop and ask** rather than "resolving" blindly. Bad merges
   in a RAG pipeline are invisible until the demo.
