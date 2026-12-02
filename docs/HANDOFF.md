@@ -21,7 +21,8 @@ what exists, how to run it, what bit us, what is next.
 | P6 crawler | ⬜ | next backend task |
 | P7 eval harness | ⬜ | needed for the report |
 
-**Python tests:** 30 passed · **ruff:** clean · **pyright:** 0 errors · **CI:** Python gate.
+**Python tests:** 30 passed · **ruff:** clean · **pyright:** 0 errors · **CI:** Python gate
+(green on `0d17dac`, run 46934248415).
 
 Current corpus: 5 published documents, 26 chunks (the five `content/seed/*.md` files).
 
