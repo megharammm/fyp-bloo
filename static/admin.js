@@ -55,6 +55,34 @@
     } catch (e) { /* leave dashes */ }
   }
 
+  // ── offline demo ─────────────────────────────────────────────────────
+  async function loadOffline() {
+    try {
+      const b = await api('/api/admin/offline');
+      $('offline-toggle').checked = !!b.enabled;
+      $('offline-state').textContent = b.enabled ? 'on' : 'off';
+      $('offline-state').className = 'badge ' + (b.enabled ? 'b-published' : '');
+    } catch (e) {
+      $('offline-state').textContent = 'unknown';
+    }
+  }
+
+  async function setOffline(enabled) {
+    try {
+      const b = await api('/api/admin/offline', {
+        method: 'POST',
+        body: JSON.stringify({ enabled: enabled })
+      });
+      $('offline-note').textContent = b.enabled
+        ? 'Cached answers are active if the model fails.'
+        : 'Cached answers are off.';
+      await loadOffline();
+    } catch (e) {
+      $('offline-note').textContent = 'Could not save: ' + e.message;
+      await loadOffline();
+    }
+  }
+
   // ── documents table ──────────────────────────────────────────────────
   function query() {
     const params = new URLSearchParams();
@@ -463,6 +491,7 @@
   });
 
   $('syncBtn').addEventListener('click', sync);
+  $('offline-toggle').addEventListener('change', (e) => setOffline(e.target.checked));
 
   $('sources').addEventListener('click', (e) => {
     const crawlBtn = e.target.closest('[data-crawl]');
@@ -487,5 +516,6 @@
     if (id) selectDoc(id);
   });
   loadSources();
+  loadOffline();
   setInterval(loadStats, 15000);
 })();

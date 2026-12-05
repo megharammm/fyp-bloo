@@ -21,6 +21,19 @@
   <div class="stat"><span id="stat-failed">–</span><small>failed</small></div>
 </section>
 
+<div class="panel">
+  <div class="row-between">
+    <h2>Offline demo mode</h2>
+    <span class="badge" id="offline-state">–</span>
+  </div>
+  <p class="muted">When the chat model is unreachable, answer the ten cached demo questions instead of failing. Every offline answer carries a visible badge in the chat.</p>
+  <label class="switch">
+    <input type="checkbox" id="offline-toggle" />
+    <span>Serve cached answers when the LLM fails</span>
+  </label>
+  <p class="muted small" id="offline-note"></p>
+</div>
+
 <div class="admin-grid">
   <div class="panel">
     <h2>Add knowledge</h2>

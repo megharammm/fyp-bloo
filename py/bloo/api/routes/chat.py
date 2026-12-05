@@ -12,6 +12,9 @@ from pydantic import BaseModel
 
 from bloo.api.state import AppState
 from bloo.rag.llm import LlmClient
+from bloo.rag.offline import OFFLINE_MODEL, CachedAnswer
+from bloo.rag.offline import enabled as offline_enabled
+from bloo.rag.offline import lookup as cached_answer
 from bloo.rag.prompt import SYSTEM_PROMPT, user_prompt
 from bloo.rag.retrieve import answer, citation_for, pick_quote, prepare, used_indices
 from bloo.rag.store import hybrid_search
@@ -160,6 +163,85 @@ async def _persist_exchange(
         return None
 
 
+async def _offline_answer(
+    state: AppState, question: str
+) -> CachedAnswer | None:
+    """Return a cached answer only when the demo toggle is on."""
+
+    cached = cached_answer(question)
+    if cached is None or not await offline_enabled(state.pool):
+        return None
+    return cached
+
+
+async def _offline_json(state: AppState, question: str, error: Exception) -> dict | None:
+    cached = await _offline_answer(state, question)
+    if cached is None:
+        return None
+
+    started = time.perf_counter()
+    message_id = await _persist_exchange(
+        state,
+        question,
+        cached.answer,
+        list(cached.citations),
+        "offline",
+        int((time.perf_counter() - started) * 1000),
+        OFFLINE_MODEL,
+    )
+    return {
+        "answer": cached.answer,
+        "refused": False,
+        "citations": list(cached.citations),
+        "message_id": message_id,
+        "meta": {
+            "route": "offline",
+            "topic": None,
+            "retrieved": len(cached.citations),
+            "best_similarity": 0.0,
+            "latency_ms": int((time.perf_counter() - started) * 1000),
+            "model": OFFLINE_MODEL,
+            "offline": True,
+            "reason": str(error)[:200],
+        },
+    }
+
+
+async def _offline_events(
+    state: AppState, question: str, error: Exception, started: float
+) -> list[str] | None:
+    cached = await _offline_answer(state, question)
+    if cached is None:
+        return None
+
+    message_id = await _persist_exchange(
+        state,
+        question,
+        cached.answer,
+        list(cached.citations),
+        "offline",
+        int((time.perf_counter() - started) * 1000),
+        OFFLINE_MODEL,
+    )
+    latency_ms = int((time.perf_counter() - started) * 1000)
+    return [
+        _sse("token", {"t": cached.answer}),
+        _sse("citations", {"citations": list(cached.citations)}),
+        _sse(
+            "done",
+            {
+                "latency_ms": latency_ms,
+                "first_token_ms": latency_ms,
+                "refused": False,
+                "message_id": str(message_id) if message_id else None,
+                "offline": True,
+                "model": OFFLINE_MODEL,
+                "reason": str(error)[:200],
+            },
+        ),
+    ]
+
+
 @router.post("/api/chat")
 async def chat(request: Request, body: ChatRequest):
     state = _state(request)
@@ -175,13 +257,15 @@ async def _json_chat(state: AppState, question: str):
     try:
         llm = LlmClient.from_config(state.cfg)
     except Exception as error:
-        return _error(503, str(error))
+        offline = await _offline_json(state, question, error)
+        return offline if offline is not None else _error(503, str(error))
 
     thx = ThxClient(state.cfg)
     try:
         out = await answer(state.pool, state.cfg, state.embedder, thx, llm, question)
     except Exception as error:
-        return _error(502, str(error))
+        offline = await _offline_json(state, question, error)
+        return offline if offline is not None else _error(502, str(error))
 
     message_id = await _persist_exchange(
         state,
@@ -205,6 +289,7 @@ async def _json_chat(state: AppState, question: str):
             "best_similarity": out.best_similarity,
             "latency_ms": out.latency_ms,
             "model": out.model,
+            "offline": False,
         },
     }
 
@@ -245,7 +330,12 @@ async def _stream_chat(state: AppState, question: str):
         try:
             llm = LlmClient.from_config(state.cfg)
         except Exception as error:
-            yield _sse("error", {"error": str(error)})
+            fallback = await _offline_events(state, question, error, started)
+            if fallback is None:
+                yield _sse("error", {"error": str(error)})
+                return
+            for event in fallback:
+                yield event
             return
 
         user = user_prompt(question, prepared.chunks)
@@ -259,7 +349,22 @@ async def _stream_chat(state: AppState, question: str):
                 full += token
                 yield _sse("token", {"t": token})
         except Exception as error:
-            yield _sse("error", {"error": str(error)})
+            fallback = await _offline_events(state, question, error, started)
+            if fallback is None:
+                yield _sse("error", {"error": str(error)})
+                return
+            for event in fallback:
+                yield event
+            return
+
+        if not full.strip():
+            error = RuntimeError("LLM returned an empty answer")
+            fallback = await _offline_events(state, question, error, started)
+            if fallback is None:
+                yield _sse("error", {"error": str(error)})
+                return
+            for event in fallback:
+                yield event
             return
 
         indices = used_indices(full)
