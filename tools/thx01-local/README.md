@@ -26,7 +26,7 @@ probabilities. This is the fastest way to see whether it is good enough for your
 
 ## Option 2 — test it on your laptop in Python (30 minutes)
 
-This is a *research* step. It is not part of the Rust product.
+This is a *research* step. It is not part of the Bloo runtime.
 
 ```powershell
 cd D:\BLOO
@@ -156,14 +156,14 @@ Keep `BLOO_DECIDER=local` as the fallback so a laptop without the sidecar still 
 
 ---
 
-## Wiring it into Rust
+## Wiring it into Bloo
 
-Bloop's `ThxDecider` speaks `POST /v1/systemone` and `POST /v1/systemone/batch`. The local
+Bloo's `ThxClient` speaks `POST /v1/systemone` and `POST /v1/systemone/batch`. The local
 server implements both, with the same request/response shape as the cloud API. So
 **switching from cloud to self-hosted is two environment variables, zero code changes.**
 
 Auth is optional on the local server: if `THX01_API_KEY` is unset, no bearer token is required.
-We set one anyway so the Rust client path is identical to production.
+We set one anyway so the Python client path is identical to production.
 
 ---
 
@@ -185,19 +185,19 @@ TRANSFORMERS_OFFLINE: "1"
 
 ---
 
-## Why not pure Rust
+## Why a Python sidecar
 
-The model is PyTorch. Three ways to keep Rust at the centre:
+The model is PyTorch. Three ways to serve it:
 
 | Option | Cost | Verdict |
 |---|---|---|
 | **Sidecar** (this folder) | +1 container, ~2 GB RAM, Python at runtime | **Recommended** — works today |
-| **ONNX export + `ort`** | Export the encoder, reimplement `type_emb` / `scorer` / `act_head` / marker positions / temperature buckets in Rust; ~1-2 weeks, high risk | Stretch goal only |
+| **ONNX export + onnxruntime** | Export the encoder and reimplement the heads in Python; removes torch, adds export work; ~1 week, medium risk | Stretch goal only |
 | **Skip THX-01** | None | Already implemented as `BLOO_DECIDER=local` |
 
-The sidecar is a deliberate, documented exception to "Rust only": one pinned Python process
-serving a 322M research model over HTTP. Everything the user sees and everything in the
-pipeline is still Rust.
+The sidecar is one pinned Python process serving a 322M research model over HTTP. It is
+optional: the API, worker and pipeline are Python too, and `BLOO_DECIDER=local` runs without
+it.
 
-If you want the ONNX path later, it slots in behind the same `Decider` trait — the Rust code
-does not change.
+If you want the ONNX path later, it slots in behind the same `ThxClient` interface — the API
+code does not change.

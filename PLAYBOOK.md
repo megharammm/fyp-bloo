@@ -332,7 +332,7 @@ each — they belong at **ingest time**, or on the **top-1 chunk only** at query
   (`category`, `doc_type`), extract stated numbers and dates, pre-draft FAQ candidates.
   Batch mode makes a 10k-chunk corpus a coffee break.
 
-**Do not block WP-03 on the key.** Every call sits behind `trait Decider`, selected by
+**Do not block WP-03 on the key.** Every THX-01 call is optional and selected by
 `BLOO_DECIDER=thx|local|off` (default: `thx` when a key is present, `local` otherwise):
 
 | Capability | `thx` | `local` fallback |
@@ -354,7 +354,7 @@ context into readable prose. It never sees the whole corpus, never decides what 
 and never produces citations — those come from THX-01 offsets.
 
 `LLM_BASE_URL` is a **base** (`https://host/v1`); Bloo appends `/chat/completions`.
-`Config::chat_url` also accepts a pasted full endpoint, so that mistake cannot break a demo.
+`Config.chat_url` also accepts a pasted full endpoint, so that mistake cannot break a demo.
 
 | Provider | `LLM_BASE_URL` | Model example |
 |---|---|---|
@@ -411,17 +411,16 @@ image or ship it in git LFS** so the demo works offline.
 Why not an embeddings API? No key, no per-query cost, no network dependency during a viva,
 and 384 d keeps the index tiny (~220 MB for 150 k chunks).
 
-**Decision (locked):** embeddings stay local. The remote backend exists in
-`bloo_rag::embed::OpenAiCompatEmbedder` (Jina / Mistral / OpenAI) but is **dormant** — it is
-only constructed when `BLOO_EMBED_PROVIDER=openai`. The contract is `Embedder`:
+**Decision (locked):** embeddings stay local. The remote backend exists as
+`OpenAiCompatEmbedder` in `py/bloo/rag/embed.py` (Jina / Mistral / OpenAI) but is **dormant** —
+it is only constructed when `BLOO_EMBED_PROVIDER=openai`. The contract is `Embedder`:
 
-```rust
-trait Embedder {
-    fn dim(&self) -> usize;
-    fn name(&self) -> &'static str;
-    async fn embed_documents(&self, texts: &[String]) -> Result<Vec<Embedding>>;
-    async fn embed_query(&self, text: &str) -> Result<Embedding>;
-}
+```python
+class Embedder:
+    def dim(self) -> int: ...
+    def name(self) -> str: ...
+    async def embed_documents(self, texts: list[str]) -> list[Embedding]: ...
+    async def embed_query(self, text: str) -> Embedding: ...
 ```
 
 | Provider | Dims | RAM | Notes |

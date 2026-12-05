@@ -145,7 +145,7 @@ then sync again.
 ## Next session
 
 1. **WP-06 — crawler**: `content/` sync exists; the crawler adds URL sources with change
-   detection. Reuse `ingest::sync` semantics (path identity, version on change, archive on
+   detection. Reuse `py/bloo/ingest/sync.py` semantics (path identity, version on change, archive on
    removal). Growing the corpus also makes the retrieval metrics meaningful again.
 2. **Generation eval** — once an LLM key works, run
    `uv run python -m bloo.eval --suite generation` and record faithfulness, answer
