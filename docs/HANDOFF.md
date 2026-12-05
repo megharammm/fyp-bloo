@@ -1,6 +1,6 @@
 # Bloo AI — handoff
 
-Last updated: 2026-12-05 (WP-07 eval harness) · `main` @ `dc182bd`
+Last updated: 2026-12-05 (Rust removed) · `wp-10-python-only` stacked on `wp-07-eval-harness`
 
 Read this first, then `PLAYBOOK.md` for the work packages. This file is the short version:
 what exists, how to run it, what bit us, what is next.
@@ -31,9 +31,10 @@ Current corpus: 5 published documents, 26 chunks (the five `content/seed/*.md` f
 > returns `429 FreeUsageLimitError`. `/api/chat` therefore returns 502 until a paid key is
 > configured. Retrieval and the whole eval retrieval suite are unaffected.
 
-> **Open PRs:** #23 `wp-09-python-runtime` (Python cutover) and #24
-> `wp-07-eval-harness` (eval harness, stacked on #23). Both are CI-green and waiting on
-> owner review; neither may be merged by an agent.
+> **Open PRs:** #23 `wp-09-python-runtime` (Python cutover), #24
+> `wp-07-eval-harness` (eval harness, stacked on #23), and #25 `wp-10-python-only`
+> (Rust removed, stacked on #24). All three are waiting on owner review; none may be
+> merged by an agent. Merge in order: #23 → #24 → #25.
 
 ---
 
