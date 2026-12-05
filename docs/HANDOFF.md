@@ -22,7 +22,7 @@ what exists, how to run it, what bit us, what is next.
 | P7 eval harness | ✅ | retrieval baseline: hit@5 1.0, MRR 1.0, refusal 0.80 (20 questions) |
 
 **Python tests:** 68 passed · **ruff:** clean · **pyright:** 0 errors · **CI:** Python gate
-(green on `0d17dac`, run 46934248415).
+(green on `57e5f86`, run 47500641217).
 
 Current corpus: 5 published documents, 26 chunks (the five `content/seed/*.md` files).
 
@@ -32,9 +32,10 @@ Current corpus: 5 published documents, 26 chunks (the five `content/seed/*.md` f
 > configured. Retrieval and the whole eval retrieval suite are unaffected.
 
 > **Open PRs:** #23 `wp-09-python-runtime` (Python cutover), #24
-> `wp-07-eval-harness` (eval harness, stacked on #23), and #25 `wp-10-python-only`
-> (Rust removed, stacked on #24). All three are waiting on owner review; none may be
-> merged by an agent. Merge in order: #23 → #24 → #25.
+> `wp-07-eval-harness` (eval harness, stacked on #23), #25 `wp-10-python-only`
+> (Rust removed, stacked on #24), and #26 `wp-06-crawler` (crawler, stacked on #25).
+> All four are waiting on owner review; none may be merged by an agent. Merge in
+> order: #23 → #24 → #25 → #26.
 
 ---
 
