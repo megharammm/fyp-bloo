@@ -1,6 +1,6 @@
 # Bloo AI — handoff
 
-Last updated: 2026-12-05 (WP-06 crawler) · `wp-06-crawler` stacked on `wp-10-python-only`
+Last updated: 2026-12-05 (main) · Python-only stack merged
 
 Read this first, then `PLAYBOOK.md` for the work packages. This file is the short version:
 what exists, how to run it, what bit us, what is next.
@@ -18,11 +18,12 @@ what exists, how to run it, what bit us, what is next.
 | P4 chat UI | ✅ | streaming, citations, feedback, a11y pass |
 | P5 admin console | ✅ | smoke 20/20 |
 | Python port | ✅ | runtime on 27810: WP-02 14/14, WP-05 20/20; WP-03 22/22 on 27811 pre-outage |
+| Rust removal | ✅ | 0 `.rs` files; `Cargo.toml`/`Cargo.lock`/`crates/` gone |
 | P6 crawler | ✅ | 20-page acceptance in `py/tests/test_crawl.py`; robots denial returns 400 |
 | P7 eval harness | ✅ | retrieval baseline: hit@5 1.0, MRR 1.0, refusal 0.80 (20 questions) |
 
 **Python tests:** 68 passed · **ruff:** clean · **pyright:** 0 errors · **CI:** Python gate
-(green on `57e5f86`, run 47500641217).
+(green on `834981b`, run 47504507630).
 
 Current corpus: 5 published documents, 26 chunks (the five `content/seed/*.md` files).
 
@@ -31,11 +32,10 @@ Current corpus: 5 published documents, 26 chunks (the five `content/seed/*.md` f
 > returns `429 FreeUsageLimitError`. `/api/chat` therefore returns 502 until a paid key is
 > configured. Retrieval and the whole eval retrieval suite are unaffected.
 
-> **Open PRs:** #23 `wp-09-python-runtime` (Python cutover), #24
-> `wp-07-eval-harness` (eval harness, stacked on #23), #25 `wp-10-python-only`
-> (Rust removed, stacked on #24), and #26 `wp-06-crawler` (crawler, stacked on #25).
-> All four are waiting on owner review; none may be merged by an agent. Merge in
-> order: #23 → #24 → #25 → #26.
+> **PRs:** #23 (Python runtime) and #27 (eval harness + Rust removal + crawler)
+> are merged. #24/#25/#26 were superseded by #27 after GitHub auto-closed #24 when
+> its base branch was deleted. #22 (`wp-08-rag-explainer`) is an independent docs PR
+> and remains open.
 
 ---
 
@@ -138,6 +138,9 @@ reason instead of crashing.
    `402`, which looks like "no credits". `scripts\check-llm.ps1` diagnoses it.
 5. **Hash uniqueness must exclude archived rows.** Otherwise a changed or re-added file fails
    with a duplicate key (fixed in migration 0004).
+6. **Deleting a stacked PR's base branch closes the child PR.** GitHub does not retarget
+   automatically on delete. Retarget or merge bottom-up first, or consolidate the stack
+   onto a fresh branch from `main` as #27 did.
 
 ---
 
