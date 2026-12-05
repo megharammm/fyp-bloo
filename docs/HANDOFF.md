@@ -1,6 +1,6 @@
 # Bloo AI — handoff
 
-Last updated: 2026-12-05 (main) · Python-only stack merged
+Last updated: 2026-12-05 (main) · Python-only stack merged; GitHub reports Python
 
 Read this first, then `PLAYBOOK.md` for the work packages. This file is the short version:
 what exists, how to run it, what bit us, what is next.
@@ -19,11 +19,15 @@ what exists, how to run it, what bit us, what is next.
 | P5 admin console | ✅ | smoke 20/20 |
 | Python port | ✅ | runtime on 27810: WP-02 14/14, WP-05 20/20; WP-03 22/22 on 27811 pre-outage |
 | Rust removal | ✅ | 0 `.rs` files; `Cargo.toml`/`Cargo.lock`/`crates/` gone |
+| GitHub language | ✅ | Python 59.4% (210,285 B), no Rust; primary language `Python` |
 | P6 crawler | ✅ | 20-page acceptance in `py/tests/test_crawl.py`; robots denial returns 400 |
-| P7 eval harness | ✅ | retrieval baseline: hit@5 1.0, MRR 1.0, refusal 0.80 (20 questions) |
+| P7 eval harness | ✅ retrieval · ⏳ generation | retrieval baseline: hit@5 1.0, MRR 1.0, refusal 0.80 (20 questions); generation suite waits on an LLM key |
 
 **Python tests:** 68 passed · **ruff:** clean · **pyright:** 0 errors · **CI:** Python gate
-(green on `834981b`, run 47504507630).
+(green on `60c3ab2`, run 47506534628).
+
+GitHub now reports **Python 59.4%** (210,285 bytes) and **no Rust**; the repository's
+primary language is Python.
 
 Current corpus: 5 published documents, 26 chunks (the five `content/seed/*.md` files).
 
@@ -32,10 +36,9 @@ Current corpus: 5 published documents, 26 chunks (the five `content/seed/*.md` f
 > returns `429 FreeUsageLimitError`. `/api/chat` therefore returns 502 until a paid key is
 > configured. Retrieval and the whole eval retrieval suite are unaffected.
 
-> **PRs:** #23 (Python runtime) and #27 (eval harness + Rust removal + crawler)
-> are merged. #24/#25/#26 were superseded by #27 after GitHub auto-closed #24 when
-> its base branch was deleted. #22 (`wp-08-rag-explainer`) was closed as superseded:
-> the Python version of the explainer is already on `main`.
+> **PRs:** #23 (Python runtime), #27 (eval harness + Rust removal + crawler),
+> #28 (final handoff), #29 (Linguist rule), and #30 (Python docstring) are merged.
+> #22/#24/#25/#26 were closed as superseded. No PRs are open.
 
 ---
 
@@ -141,6 +144,11 @@ reason instead of crashing.
 6. **Deleting a stacked PR's base branch closes the child PR.** GitHub does not retarget
    automatically on delete. Retarget or merge bottom-up first, or consolidate the stack
    onto a fresh branch from `main` as #27 did.
+7. **GitHub's language job can be dropped after a big squash merge.** The `languages`
+   API kept the pre-merge Rust bytes (`Last-Modified` frozen at 2026-11-03) through
+   normal pushes. It only refreshed after a default-branch toggle with a push on the
+   new default branch, then restoring `main`. Check `Last-Modified` before trusting
+   the language bar.
 
 ---
 
