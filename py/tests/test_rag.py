@@ -4,6 +4,7 @@ from bloo.rag.prompt import REFUSAL, build_context, sanitize, user_prompt
 from bloo.rag.retrieve import (
     chunk_body,
     citation_for,
+    is_refusal,
     pick_quote,
     used_indices,
 )
@@ -96,6 +97,12 @@ def test_pick_quote_falls_back_to_the_first_240_chars():
 def test_pick_quote_caps_a_matching_sentence_at_320_chars():
     quote = pick_quote("hostel " + "y" * 500 + ".", "hostel")
     assert len(quote) == 320
+
+
+def test_refusal_detection_ignores_the_apostrophe():
+    assert is_refusal(REFUSAL)
+    assert is_refusal("I couldn’t find that in the campus documents. Please check.")
+    assert not is_refusal("The hostel fee is Rs 48,000 per semester [1].")
 
 
 def test_refusal_text_is_stable():

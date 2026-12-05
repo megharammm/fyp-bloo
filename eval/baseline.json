@@ -11,5 +11,18 @@
       "mrr": 1.0,
       "refusal_accuracy": 0.8
     }
+  },
+  "generation": {
+    "created_at": "2026-12-05T11:16:31+00:00",
+    "corpus": {
+      "documents": 5,
+      "chunks": 26
+    },
+    "metrics": {
+      "refusal_accuracy": 1.0,
+      "faithfulness": 0.8630625,
+      "answer_relevance": 0.8363655188822784,
+      "citation_precision": 1.0
+    }
   }
 }

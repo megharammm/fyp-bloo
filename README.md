@@ -98,6 +98,11 @@ uv run python -m bloo.eval --suite retrieval --update-baseline
 uv run python -m bloo.eval --suite retrieval --check
 ```
 
+The chat model only needs to be OpenAI-compatible. NVIDIA NIM works on the free tier:
+`LLM_BASE_URL=https://integrate.api.nvidia.com/v1`, `LLM_MODEL=minimaxai/minimax-m3.1-flash`
+and `LLM_DISABLE_THINKING=1` (NIM reasoning models otherwise spend the whole token
+budget thinking and return an empty answer). `scripts\check-llm.ps1` verifies the trio.
+
 Each run writes `eval/snapshots/<suite>-<utc>.json` and prints a
 `metric  previous → current  Δ` table. Baseline targets: **hit@5 ≥ 0.85**, **MRR ≥ 0.7**.
 
@@ -106,6 +111,12 @@ treat the current baseline as a wiring check, not a quality claim. The useful si
 **refusal accuracy 0.80**: all four out-of-corpus questions scored 0.54–0.67 similarity,
 above the 0.40 cutoff, so retrieval alone would answer them. The generation suite measures
 the real refusal decision, plus faithfulness, answer relevance and citation precision.
+
+With the NIM chat model (`minimaxai/minimax-m3.1-flash`, thinking off) and the THX-01
+sidecar for faithfulness, the generation baseline is **refusal accuracy 1.00**,
+**faithfulness 0.86**, **answer relevance 0.84**, **citation precision 1.00** over the
+same 20 questions. The four out-of-corpus questions are refused by the model even though
+retrieval scores them above the cutoff.
 
 ---
 
@@ -168,7 +179,7 @@ Steady-state RAM ≈ 510 MB with API + worker (each holds an ONNX embedding sess
 | P4 chat UI | ✅ done |
 | P5 admin console | ✅ done |
 | P6 crawler | ✅ httpx + robots.txt, URL sources, change detection |
-| P7 eval | ✅ 20-question baseline committed (generation pending an LLM key) |
+| P7 eval | ✅ 20-question baseline committed; generation: faithfulness 0.86, citation precision 1.00 |
 | P8 hardening + demo | ⬜ |
 | Python runtime parity (port) | ✅ smokes 14/14 · 22/22 · 20/20 |
 

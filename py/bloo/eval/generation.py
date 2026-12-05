@@ -55,7 +55,7 @@ async def run_generation(
             "citation_precision": None,
         }
 
-        if question.should_refuse or refused:
+        if refused:
             rows.append(row)
             continue
 
@@ -64,6 +64,11 @@ async def run_generation(
         row["citations"] = len(out.citations)
         if out.refused:
             predicted[-1] = True
+            rows.append(row)
+            continue
+        if question.should_refuse:
+            # The pipeline answered an out-of-corpus question. refusal_accuracy
+            # already records the miss; scoring the invented content would reward it.
             rows.append(row)
             continue
 

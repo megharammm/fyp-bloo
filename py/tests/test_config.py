@@ -23,6 +23,15 @@ def test_flags_accept_1_and_true():
     assert Config(_env_file=None, BLOO_THX_CITATIONS="0").thx_citations is False
 
 
+def test_llm_token_budget_and_thinking_flag():
+    cfg = Config(_env_file=None, LLM_MAX_TOKENS="1200", LLM_DISABLE_THINKING="1")
+    assert cfg.llm_max_tokens == 1200
+    assert cfg.llm_disable_thinking is True
+    assert Config(_env_file=None, LLM_DISABLE_THINKING="0").llm_disable_thinking is False
+    assert Config(_env_file=None, LLM_DISABLE_THINKING="true").llm_disable_thinking is True
+    assert Config(_env_file=None).llm_max_tokens == 500
+
+
 def test_missing_keys_raise_with_a_clear_message():
     cfg = Config(_env_file=None, LLM_API_KEY="", HALX_API_KEY="")
     with pytest.raises(RuntimeError, match="LLM_API_KEY"):
