@@ -65,6 +65,8 @@ Team workflow — branches, reviews, agent rules: **[docs/CONTRIBUTING.md](docs/
 | `scripts\check-llm.ps1` | Verify the chat LLM base URL + key with a one-token request |
 | `scripts\fetch-pdfium.ps1` | Install the native PDFium library into `data/pdfium/` |
 | `uv run python -m bloo.worker` | Run the ingestion worker (claims jobs from Postgres) |
+| `uv run python -m bloo.eval --suite retrieval` | Retrieval metrics: hit@5, recall@10, MRR, refusal accuracy |
+| `uv run python -m bloo.eval --suite generation` | Generation metrics: faithfulness, answer relevance, citation precision |
 | `uv run ruff check py` · `uv run pyright` · `uv run pytest -q` | Lint, type-check, unit tests |
 | `scripts\make-test-pdfs.ps1` | Generate synthetic campus PDFs for testing |
 | `scripts\smoke-wp02.ps1` | End-to-end ingestion test: 30 uploads, dedupe, delete, crash recovery |
@@ -74,6 +76,36 @@ Team workflow — branches, reviews, agent rules: **[docs/CONTRIBUTING.md](docs/
 | `scripts\start-thx01.ps1` | Run THX-01 as a host process (recommended; avoids Docker/WSL memory) |
 | `scripts\reset-db.ps1` | Wipe local data and re-run migrations (fixes a checksum mismatch) |
 | `uv run pytest -q` | Unit tests (chunker, parsers, prompt, citations, config) |
+
+---
+
+## Evaluation
+
+WP-07 measures retrieval and generation instead of guessing. The golden set is
+`eval/golden.yaml`: 20 starter questions over the five seed documents, to be grown towards
+150 as the corpus grows.
+
+```powershell
+# Retrieval only: no LLM, no THX-01, runs in milliseconds.
+uv run python -m bloo.eval --suite retrieval
+
+# Generation: the real pipeline plus THX-01 faithfulness; needs a working chat LLM.
+uv run python -m bloo.eval --suite generation
+uv run python -m bloo.eval --suite generation --no-thx   # offline / CI
+
+# Record the committed baseline, then fail on a hit@5 drop greater than 0.05.
+uv run python -m bloo.eval --suite retrieval --update-baseline
+uv run python -m bloo.eval --suite retrieval --check
+```
+
+Each run writes `eval/snapshots/<suite>-<utc>.json` and prints a
+`metric  previous → current  Δ` table. Baseline targets: **hit@5 ≥ 0.85**, **MRR ≥ 0.7**.
+
+With only five published documents the retrieval ranks saturate (hit@5 1.0, MRR 1.0), so
+treat the current baseline as a wiring check, not a quality claim. The useful signal is
+**refusal accuracy 0.80**: all four out-of-corpus questions scored 0.54–0.67 similarity,
+above the 0.40 cutoff, so retrieval alone would answer them. The generation suite measures
+the real refusal decision, plus faithfulness, answer relevance and citation precision.
 
 ---
 
@@ -119,7 +151,7 @@ and never run `docker system prune` — `D:\Trivya-Data-Pipeline` shares this ma
 | Routing / rerank / citations | HAL-X **THX-01** (typed decisions, ~10 ms) |
 | Generation | OpenAI-compatible chat API, streamed |
 | Queue | Postgres `SKIP LOCKED`, `python -m bloo.worker` |
-| Eval | ⬜ P7 · retrieval metrics + THX-01 faithfulness |
+| Eval | ✅ P7 · retrieval + generation metrics, snapshots, CI baseline check |
 
 Steady-state RAM ≈ 510 MB with API + worker (each holds an ONNX embedding session).
 
@@ -136,7 +168,7 @@ Steady-state RAM ≈ 510 MB with API + worker (each holds an ONNX embedding sess
 | P4 chat UI | ✅ done |
 | P5 admin console | ✅ done |
 | P6 crawler | ⬜ |
-| P7 eval | ⬜ |
+| P7 eval | ✅ 20-question baseline committed |
 | P8 hardening + demo | ⬜ |
 | Python runtime parity (port) | ✅ smokes 14/14 · 22/22 · 20/20 |
 

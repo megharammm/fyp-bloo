@@ -1,0 +1,429 @@
+{
+  "suite": "retrieval",
+  "created_at": "2026-12-05T07:24:21+00:00",
+  "elapsed_ms": 324,
+  "corpus": {
+    "documents": 5,
+    "chunks": 26
+  },
+  "metrics": {
+    "hit@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 1.0,
+    "refusal_accuracy": 0.8
+  },
+  "questions": [
+    {
+      "id": "q001",
+      "question": "What is the tuition fee for the B.Tech programme?",
+      "category": "fees",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.9458,
+      "gold_docs": [
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd"
+      ],
+      "ranked_docs": [
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd",
+        "46eee6d9-85e8-4e76-907f-8061c2040dee",
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789",
+        "95d32832-0244-4183-b0e3-aa93b4d55a66",
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q002",
+      "question": "How much is the hostel fee per semester?",
+      "category": "fees",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.9123,
+      "gold_docs": [
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd"
+      ],
+      "ranked_docs": [
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd",
+        "46eee6d9-85e8-4e76-907f-8061c2040dee",
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708",
+        "95d32832-0244-4183-b0e3-aa93b4d55a66",
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q003",
+      "question": "How do I apply for a hostel refund?",
+      "category": "fees",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.834,
+      "gold_docs": [
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd"
+      ],
+      "ranked_docs": [
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd",
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708",
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789",
+        "46eee6d9-85e8-4e76-907f-8061c2040dee",
+        "95d32832-0244-4183-b0e3-aa93b4d55a66"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q004",
+      "question": "When do merit scholarship applications close?",
+      "category": "fees",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7909,
+      "gold_docs": [
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd"
+      ],
+      "ranked_docs": [
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd",
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789",
+        "95d32832-0244-4183-b0e3-aa93b4d55a66",
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708",
+        "46eee6d9-85e8-4e76-907f-8061c2040dee"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q005",
+      "question": "What are the quiet hours in the hostel?",
+      "category": "hostel",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8932,
+      "gold_docs": [
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708"
+      ],
+      "ranked_docs": [
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708",
+        "46eee6d9-85e8-4e76-907f-8061c2040dee",
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd",
+        "95d32832-0244-4183-b0e3-aa93b4d55a66",
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q006",
+      "question": "What time must day visitors leave the hostel?",
+      "category": "hostel",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8437,
+      "gold_docs": [
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708"
+      ],
+      "ranked_docs": [
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708",
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd",
+        "46eee6d9-85e8-4e76-907f-8061c2040dee",
+        "95d32832-0244-4183-b0e3-aa93b4d55a66",
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q007",
+      "question": "What are the mess timings?",
+      "category": "hostel",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7749,
+      "gold_docs": [
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708"
+      ],
+      "ranked_docs": [
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708",
+        "95d32832-0244-4183-b0e3-aa93b4d55a66",
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789",
+        "46eee6d9-85e8-4e76-907f-8061c2040dee",
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q008",
+      "question": "How do I report a plumbing fault in the hostel?",
+      "category": "hostel",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7593,
+      "gold_docs": [
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708"
+      ],
+      "ranked_docs": [
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708",
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd",
+        "46eee6d9-85e8-4e76-907f-8061c2040dee",
+        "95d32832-0244-4183-b0e3-aa93b4d55a66",
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q009",
+      "question": "What are the central library timings on Saturdays?",
+      "category": "library",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8856,
+      "gold_docs": [
+        "95d32832-0244-4183-b0e3-aa93b4d55a66"
+      ],
+      "ranked_docs": [
+        "95d32832-0244-4183-b0e3-aa93b4d55a66",
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708",
+        "46eee6d9-85e8-4e76-907f-8061c2040dee",
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789",
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q010",
+      "question": "How many books can an undergraduate borrow at a time?",
+      "category": "library",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.9008,
+      "gold_docs": [
+        "95d32832-0244-4183-b0e3-aa93b4d55a66"
+      ],
+      "ranked_docs": [
+        "95d32832-0244-4183-b0e3-aa93b4d55a66",
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708",
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd",
+        "46eee6d9-85e8-4e76-907f-8061c2040dee",
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q011",
+      "question": "How do I access IEEE Xplore from off campus?",
+      "category": "library",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8252,
+      "gold_docs": [
+        "95d32832-0244-4183-b0e3-aa93b4d55a66"
+      ],
+      "ranked_docs": [
+        "95d32832-0244-4183-b0e3-aa93b4d55a66",
+        "46eee6d9-85e8-4e76-907f-8061c2040dee",
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708",
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd",
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q012",
+      "question": "Which bus route goes to the north campus?",
+      "category": "transport",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8463,
+      "gold_docs": [
+        "46eee6d9-85e8-4e76-907f-8061c2040dee"
+      ],
+      "ranked_docs": [
+        "46eee6d9-85e8-4e76-907f-8061c2040dee",
+        "95d32832-0244-4183-b0e3-aa93b4d55a66",
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708",
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd",
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q013",
+      "question": "How much does a semester bus pass cost?",
+      "category": "transport",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.922,
+      "gold_docs": [
+        "46eee6d9-85e8-4e76-907f-8061c2040dee"
+      ],
+      "ranked_docs": [
+        "46eee6d9-85e8-4e76-907f-8061c2040dee",
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd",
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789",
+        "95d32832-0244-4183-b0e3-aa93b4d55a66",
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q014",
+      "question": "When do end semester examinations begin?",
+      "category": "exams",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.9098,
+      "gold_docs": [
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789"
+      ],
+      "ranked_docs": [
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789",
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708",
+        "95d32832-0244-4183-b0e3-aa93b4d55a66",
+        "46eee6d9-85e8-4e76-907f-8061c2040dee",
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q015",
+      "question": "What is the revaluation fee per paper?",
+      "category": "exams",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8367,
+      "gold_docs": [
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789"
+      ],
+      "ranked_docs": [
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789",
+        "95d32832-0244-4183-b0e3-aa93b4d55a66",
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd",
+        "46eee6d9-85e8-4e76-907f-8061c2040dee",
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q016",
+      "question": "How do I register for a backlog examination?",
+      "category": "exams",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.857,
+      "gold_docs": [
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789"
+      ],
+      "ranked_docs": [
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789",
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd",
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708",
+        "46eee6d9-85e8-4e76-907f-8061c2040dee",
+        "95d32832-0244-4183-b0e3-aa93b4d55a66"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q017",
+      "question": "What is the WiFi password for the hostel?",
+      "category": "general",
+      "should_refuse": true,
+      "refused": false,
+      "best_similarity": 0.6631,
+      "gold_docs": [],
+      "ranked_docs": [
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708",
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd",
+        "46eee6d9-85e8-4e76-907f-8061c2040dee",
+        "95d32832-0244-4183-b0e3-aa93b4d55a66",
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789"
+      ],
+      "hit@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q018",
+      "question": "Who is the Vice Chancellor of the university?",
+      "category": "general",
+      "should_refuse": true,
+      "refused": false,
+      "best_similarity": 0.5867,
+      "gold_docs": [],
+      "ranked_docs": [
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708",
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789",
+        "95d32832-0244-4183-b0e3-aa93b4d55a66",
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd",
+        "46eee6d9-85e8-4e76-907f-8061c2040dee"
+      ],
+      "hit@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q019",
+      "question": "What is on the canteen menu today?",
+      "category": "general",
+      "should_refuse": true,
+      "refused": false,
+      "best_similarity": 0.6699,
+      "gold_docs": [],
+      "ranked_docs": [
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708",
+        "95d32832-0244-4183-b0e3-aa93b4d55a66",
+        "46eee6d9-85e8-4e76-907f-8061c2040dee",
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789",
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd"
+      ],
+      "hit@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q020",
+      "question": "How do I apply for a passport?",
+      "category": "general",
+      "should_refuse": true,
+      "refused": false,
+      "best_similarity": 0.5447,
+      "gold_docs": [],
+      "ranked_docs": [
+        "bfb3a7a6-2b0d-4d2d-8ad8-f2585cbceabd",
+        "46eee6d9-85e8-4e76-907f-8061c2040dee",
+        "8a5c7a24-70b6-44a0-b5d3-38d3a9097789",
+        "f8cf068d-f4c0-4e66-85a4-0e714ffea708",
+        "95d32832-0244-4183-b0e3-aa93b4d55a66"
+      ],
+      "hit@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0
+    }
+  ]
+}
