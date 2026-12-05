@@ -1,13 +1,13 @@
 # Contributing to Bloo AI
 
-Four people, one Rust workspace, one laptop each. This file is the workflow contract.
+Four people, one Python project, one laptop each. This file is the workflow contract.
 `AGENTS.md` is the technical contract. `PLAYBOOK.md` is the specification.
 
 ---
 
 ## 1. First run (once per laptop)
 
-Prerequisites: **Rust ≥ 1.85**, **Docker Desktop**, **git**, **git-lfs**.
+Prerequisites: **uv** (Python 3.12+), **Docker Desktop**, **git**, **git-lfs**.
 
 ```powershell
 git clone https://github.com/megharammm/fyp-bloo.git D:\BLOO
@@ -17,7 +17,8 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 ```
 
 `setup.ps1` checks the toolchain, starts Docker, writes `.env`, prompts for the two API keys,
-creates the database, builds, launches, and opens <http://127.0.0.1:27810>.
+syncs the Python environment, creates the database, launches, and opens
+<http://127.0.0.1:27810>.
 
 Daily start: **double-click `START-BLOO.cmd`** (or `scripts\start.ps1`).
 Stop: `STOP-BLOO.cmd` or `Ctrl+C`.

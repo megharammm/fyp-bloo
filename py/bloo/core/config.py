@@ -1,7 +1,7 @@
 """Runtime configuration.
 
-Reads exactly the same environment variables as the Rust `Config` so a single
-`.env` drives both implementations during the port.
+Reads every setting from the environment (or `.env`) so the API, the worker and
+the tests share one configuration object.
 """
 
 from __future__ import annotations

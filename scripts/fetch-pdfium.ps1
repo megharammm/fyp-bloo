@@ -1,4 +1,4 @@
-# Bloo AI - install the native PDFium library used by crates/bloo-parse.
+# Bloo AI - install the native PDFium library used by py/bloo/parse.
 #
 #   scripts\fetch-pdfium.ps1
 #
@@ -46,4 +46,4 @@ if ($found.FullName -ne $dll) {
 Remove-Item $tgz -Force -ErrorAction SilentlyContinue
 
 Write-Host "installed: $dll" -ForegroundColor Green
-Write-Host 'crates/bloo-parse will pick it up automatically.' -ForegroundColor DarkGray
+Write-Host 'py/bloo/parse will pick it up automatically.' -ForegroundColor DarkGray

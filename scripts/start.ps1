@@ -75,8 +75,8 @@ if (-not $Fast) {
 
 $env:BLOO_BIND = '127.0.0.1:27810'
 
-# The worker is a second process, mirroring the old Rust layout. It shares the
-# console so Ctrl+C stops both; its output is kept for support.
+# The worker is a second process. It shares the console so Ctrl+C stops both;
+# its output is kept for support.
 $logDir = Join-Path $repo 'data\logs'
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 $workerLog = Join-Path $logDir 'worker.log'

@@ -101,7 +101,7 @@
       st.className = 'badge b-' + d.status;
       st.textContent = d.status;
       $('d-meta').textContent = [
-        d.kind, d.source_path || 'uploaded', d.version ? 'v' + d.version : '',
+        d.kind, d.canonical_url || d.source_path || 'uploaded', d.version ? 'v' + d.version : '',
         d.chunks + ' chunks', d.page_count == null ? '' : d.page_count + ' pages'
       ].filter(Boolean).join(' · ');
       $('m-title').value = d.title;
@@ -316,7 +316,103 @@
     }
   }
 
-  // ── wiring ───────────────────────────────────────────────────────────
+  // ── crawl sources ─────────────────────────────────────────────────
+  async function loadSources() {
+    const el = $('sources');
+    try {
+      const body = await api('/api/admin/sources');
+      $('source-count').textContent = body.sources.length + ' source' +
+        (body.sources.length === 1 ? '' : 's');
+      if (!body.sources.length) {
+        el.innerHTML = '<p class="muted small">No crawl sources yet. Add one below.</p>';
+        return;
+      }
+      el.innerHTML = body.sources.map((s) => {
+        const cfg = s.config || {};
+        const start = (cfg.start || []).join(', ');
+        return '<div class="source-row">' +
+          '<div class="s-meta">' +
+            '<strong>' + esc(s.name) + '</strong>' +
+            '<span class="muted small s-url">' + esc(start || 'no start URL') + '</span>' +
+            '<span class="muted small">' + s.live_documents + ' live &middot; last sync ' +
+              fmtDate(s.last_synced_at) + '</span>' +
+          '</div>' +
+          '<div class="s-actions">' +
+            '<button class="ghost" type="button" data-crawl="' + esc(s.id) + '">Crawl</button>' +
+            '<button class="ghost danger" type="button" data-del="' + esc(s.id) + '">Delete</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    } catch (e) {
+      el.innerHTML = '<p class="muted small">Cannot load sources: ' + esc(e.message) + '</p>';
+    }
+  }
+
+  function sourceOut(text) {
+    const out = $('crawlOut');
+    out.classList.remove('hidden');
+    out.textContent = text;
+  }
+
+  async function crawlSource(id) {
+    sourceOut('crawling... one request per second, this can take a while');
+    try {
+      const r = await api('/api/admin/sources/' + id + '/crawl', { method: 'POST' });
+      const lines = [
+        'new ' + r.new + '  changed ' + r.changed +
+        '  unchanged ' + r.unchanged + '  removed ' + r.removed +
+        '  (pages ' + r.pages + ', queued ' + r.queued + ')'
+      ];
+      if (r.errors && r.errors.length) lines.push('errors:\n' + r.errors.join('\n'));
+      sourceOut(lines.join('\n'));
+      pollUntilIdle();
+      refreshAll();
+      loadSources();
+    } catch (e) {
+      sourceOut('crawl failed: ' + e.message);
+    }
+  }
+
+  async function deleteSource(id) {
+    if (!confirm('Delete this crawl source? Its live documents are archived, never deleted.')) return;
+    try {
+      const r = await api('/api/admin/sources/' + id, { method: 'DELETE' });
+      sourceOut('source deleted, ' + r.archived + ' document(s) archived');
+      await loadSources();
+      await refreshAll();
+    } catch (e) {
+      sourceOut('delete failed: ' + e.message);
+    }
+  }
+
+  async function addSource(ev) {
+    ev.preventDefault();
+    const lines = (id) => $(id).value.split(/\r?\n/)
+      .map((s) => s.trim()).filter(Boolean);
+    const config = {
+      start: lines('s-start'),
+      allow: lines('s-allow'),
+      deny: lines('s-deny'),
+      max_depth: Number($('s-depth').value || 2),
+      max_pages: Number($('s-pages').value || 200)
+    };
+    const selector = $('s-selector').value.trim();
+    if (selector) config.selector = selector;
+    try {
+      await api('/api/admin/sources', {
+        method: 'POST',
+        body: JSON.stringify({ name: $('s-name').value.trim(), config: config })
+      });
+      $('source-form').reset();
+      $('s-depth').value = '2';
+      $('s-pages').value = '200';
+      sourceOut('source added');
+      await loadSources();
+    } catch (e) {
+      sourceOut('add source failed: ' + e.message);
+    }
+  }
+
   async function refreshAll() {
     await Promise.all([loadStats(), loadDocs()]);
   }
@@ -368,6 +464,14 @@
 
   $('syncBtn').addEventListener('click', sync);
 
+  $('sources').addEventListener('click', (e) => {
+    const crawlBtn = e.target.closest('[data-crawl]');
+    if (crawlBtn) { crawlSource(crawlBtn.getAttribute('data-crawl')); return; }
+    const delBtn = e.target.closest('[data-del]');
+    if (delBtn) deleteSource(delBtn.getAttribute('data-del'));
+  });
+  $('source-form').addEventListener('submit', addSource);
+
   function debounce(fn, ms) {
     let t = null;
     return function () {
@@ -382,5 +486,6 @@
     const id = params.get('doc');
     if (id) selectDoc(id);
   });
+  loadSources();
   setInterval(loadStats, 15000);
 })();

@@ -19,7 +19,7 @@ OVERLAP_TOKENS = 60
 
 
 def estimate_tokens(text: str) -> int:
-    """`chars / 4`, rounded up. Same approximation as the Rust chunker."""
+    """`chars / 4`, rounded up. Deliberately cheap and model-free."""
     return (len(text) + 3) // 4
 
 

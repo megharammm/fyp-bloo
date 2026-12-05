@@ -31,7 +31,7 @@ def test_missing_keys_raise_with_a_clear_message():
         cfg.require_halx()
 
 
-def test_defaults_match_the_rust_config():
+def test_defaults_match_the_documented_config():
     cfg = Config(_env_file=None, HALX_API_KEY="", LLM_API_KEY="")
     assert cfg.bind == "127.0.0.1:27810"
     assert cfg.embed_model == "BAAI/bge-small-en-v1.5"

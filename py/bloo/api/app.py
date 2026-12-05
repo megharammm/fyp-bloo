@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from bloo.api.routes import admin, chat, documents, thx01
+from bloo.api.routes import admin, chat, documents, sources, thx01
 from bloo.api.state import AppState
 from bloo.core.config import load_config
 from bloo.core.db import connect, migrate
@@ -49,6 +49,7 @@ app = FastAPI(title="Bloo AI", version="0.1.0", lifespan=lifespan)
 app.include_router(chat.router)
 app.include_router(admin.router)
 app.include_router(documents.router)
+app.include_router(sources.router)
 app.include_router(thx01.router)
 
 _static = Path(__file__).resolve().parents[3] / "static"

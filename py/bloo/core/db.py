@@ -1,9 +1,8 @@
 """Postgres pool and migrations.
 
-Migrations are the existing sqlx files, byte-for-byte. The runner reuses
-`_sqlx_migrations` so Rust and Python can alternate against one database, and it
-refuses a migration whose checksum changed after it was applied (the Windows
-line-ending bug that cost us a morning).
+Migrations are plain SQL files, applied in version order. The runner stores
+sha384 checksums in `_bloo_migrations` and refuses a migration whose checksum
+changed after it was applied (the Windows line-ending bug that cost us a morning).
 """
 
 from __future__ import annotations
@@ -55,7 +54,7 @@ async def _migrate_locked(
 ) -> None:
     await conn.execute(
         """
-        create table if not exists _sqlx_migrations (
+        create table if not exists _bloo_migrations (
             version bigint primary key,
             description text not null,
             installed_on timestamptz not null default now(),
@@ -68,7 +67,7 @@ async def _migrate_locked(
 
     applied = {
         row["version"]: bytes(row["checksum"])
-        for row in await conn.fetch("select version, checksum from _sqlx_migrations")
+        for row in await conn.fetch("select version, checksum from _bloo_migrations")
     }
 
     for version, description, body in _migration_files(directory):
@@ -85,7 +84,7 @@ async def _migrate_locked(
             await conn.execute(body.decode("utf-8"))
             await conn.execute(
                 """
-                insert into _sqlx_migrations
+                insert into _bloo_migrations
                     (version, description, success, checksum, execution_time)
                 values ($1, $2, true, $3, $4)
                 """,

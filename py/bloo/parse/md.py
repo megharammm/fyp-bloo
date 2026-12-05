@@ -1,7 +1,7 @@
 """Markdown: headings, paragraphs, list items and pipe tables.
 
-Uses the markdown-it token stream so behaviour tracks `pulldown-cmark` in the
-Rust implementation rather than a regex approximation.
+Uses the markdown-it token stream, so nesting, emphasis and tables follow the
+CommonMark spec rather than a regex approximation.
 """
 
 from __future__ import annotations
@@ -22,9 +22,8 @@ def _push(blocks: list[Block], kind: str | None, level: int, buf: str) -> None:
 def _inline_text(token) -> str:
     """Plain text of an inline token, with emphasis markers removed.
 
-    pulldown-cmark emits `Text` events, so `**bold**` loses its markers. The
-    markdown-it inline token keeps them in `.content`; walking its children
-    reproduces the Rust parser exactly.
+    The markdown-it inline token keeps emphasis markers in `.content`; walking
+    its children gives the plain text a reader would see.
     """
     parts: list[str] = []
     for child in token.children or []:
@@ -79,7 +78,8 @@ def parse_markdown(data: bytes) -> ParsedDoc:
             kind = None
         elif ttype == "paragraph_open":
             # markdown-it wraps even tight list items in a hidden paragraph;
-            # pulldown-cmark (the Rust oracle) does not, so keep the list kind.
+            # The tight-list flag is not part of the block model, so keep the
+            # list kind and drop the marker.
             if token.hidden and in_item:
                 continue
             if not in_table:

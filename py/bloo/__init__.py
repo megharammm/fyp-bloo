@@ -1,7 +1,8 @@
-"""Bloo AI - Python implementation.
+"""Bloo AI - Python runtime.
 
-The serving path. Package layout mirrors the Rust crates one-to-one; the crates
-are kept as the frozen parity oracle (same API, same SQL, same chunking).
+FastAPI + Jinja2 + asyncpg. Python is the only runtime in this repository; the
+module boundaries (core, parse, ingest, rag, api) keep each layer independently
+testable.
 """
 
 __version__ = "0.1.0"

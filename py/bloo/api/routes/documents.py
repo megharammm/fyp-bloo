@@ -169,6 +169,7 @@ async def list_documents(
         """
         select d.id, d.title, d.status, d.kind, d.category, d.page_count,
                d.created_at, d.updated_at, d.error, d.source_path, d.version,
+               d.canonical_url, d.source_id,
                (select count(*) from chunks c where c.document_id = d.id) as chunks
           from documents d
          where ($1 = '' or d.title ilike $2)
@@ -198,6 +199,8 @@ async def list_documents(
             "chunks": row["chunks"],
             "error": row["error"],
             "source_path": row["source_path"],
+            "canonical_url": row["canonical_url"],
+            "source_id": row["source_id"],
             "version": row["version"],
             "created_at": row["created_at"],
             "updated_at": row["updated_at"],
@@ -215,7 +218,8 @@ async def detail(request: Request, document_id: UUID):
         """
         select d.id, d.title, d.status, d.kind, d.category, d.page_count,
                d.created_at, d.updated_at, d.error, d.source_path, d.version,
-               d.valid_until, d.last_verified_at, d.file_hash,
+               d.valid_until, d.last_verified_at, d.file_hash, d.file_path,
+               d.canonical_url, d.source_id,
                (select count(*) from chunks c where c.document_id = d.id) as chunks
           from documents d where d.id = $1
         """,
@@ -244,8 +248,11 @@ async def detail(request: Request, document_id: UUID):
         "chunks": row["chunks"],
         "error": row["error"],
         "source_path": row["source_path"],
+        "canonical_url": row["canonical_url"],
+        "source_id": row["source_id"],
         "version": row["version"],
         "file_hash": row["file_hash"],
+        "file_path": row["file_path"],
         "valid_until": row["valid_until"].isoformat() if row["valid_until"] else None,
         "last_verified_at": (
             row["last_verified_at"].isoformat() if row["last_verified_at"] else None
@@ -498,13 +505,31 @@ async def delete(request: Request, document_id: UUID):
             409, "a job is running for this document; wait or archive it first"
         )
 
-    file_hash = await state.pool.fetchval(
-        "select file_hash from documents where id = $1", document_id
+    row = await state.pool.fetchrow(
+        "select file_hash, file_path from documents where id = $1", document_id
     )
-    if file_hash is None:
+    if row is None:
         return _error(404, "document not found")
 
+    file_path = row["file_path"]
+    shared = 0
+    if file_path:
+        shared = await state.pool.fetchval(
+            "select count(*) from documents where file_path = $1 and id <> $2",
+            file_path,
+            document_id,
+        )
+
     await state.pool.execute("delete from documents where id = $1", document_id)
-    storage = Storage(state.cfg.data_dir / "raw")
-    files_removed = storage.delete(file_hash)
+
+    files_removed = 0
+    if file_path and not shared:
+        path = state.cfg.data_dir / file_path
+        if path.is_file():
+            path.unlink()
+            files_removed = 1
+    elif not file_path:
+        storage = Storage(state.cfg.data_dir / "raw")
+        files_removed = storage.delete(row["file_hash"])
+
     return {"deleted": document_id, "files_removed": files_removed}
