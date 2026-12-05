@@ -2,7 +2,7 @@
 #
 #   scripts\start.ps1            start (pulls nothing, keeps your local state)
 #   scripts\start.ps1 -Pull      git pull --ff-only first
-#   scripts\start.ps1 -Fast      skip the build step
+#   scripts\start.ps1 -Fast      skip the dependency sync step
 
 [CmdletBinding()]
 param(
@@ -59,19 +59,30 @@ do {
 } while ($s -ne 'healthy' -and (Get-Date) -lt $deadline)
 if ($s -ne 'healthy') { throw 'Postgres did not become healthy. Run: docker logs blooai-db' }
 
-if (-not $Fast) {
-    Write-Host '  building...' -ForegroundColor DarkGray
-    # PowerShell 5.1 turns a native command's stderr into a TERMINATING error when
-    # $ErrorActionPreference is Stop and the stream is redirected. cargo writes its
-    # progress to stderr, so `cargo build 2>&1 | ...` aborts before the exit code is read.
-    # Never redirect cargo here; check $LASTEXITCODE on a Continue preference instead.
-    $prevEap = $ErrorActionPreference
-    $ErrorActionPreference = 'Continue'
-    & cargo build -p bloo_api --quiet
-    $buildCode = $LASTEXITCODE
-    $ErrorActionPreference = $prevEap
-    if ($buildCode -ne 0) { throw 'cargo build failed' }
+$python = Join-Path $repo '.venv\Scripts\python.exe'
+$worker = $null
+
+if (-not (Test-Path $python)) {
+    $Fast = $false
 }
+
+if (-not $Fast) {
+    Write-Host '  syncing python environment...' -ForegroundColor DarkGray
+    & uv sync --quiet
+    if ($LASTEXITCODE -ne 0) { throw 'uv sync failed' }
+    if (-not (Test-Path $python)) { throw 'python venv missing after uv sync' }
+}
+
+$env:BLOO_BIND = '127.0.0.1:27810'
+
+# The worker is a second process, mirroring the old Rust layout. It shares the
+# console so Ctrl+C stops both; its output is kept for support.
+$logDir = Join-Path $repo 'data\logs'
+New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+$workerLog = Join-Path $logDir 'worker.log'
+$workerErr = Join-Path $logDir 'worker.err.log'
+$worker = Start-Process -FilePath $python -ArgumentList '-m', 'bloo.worker' -PassThru `
+    -NoNewWindow -RedirectStandardOutput $workerLog -RedirectStandardError $workerErr
 
 Start-Job -ScriptBlock {
     for ($i = 0; $i -lt 60; $i++) {
@@ -85,4 +96,10 @@ Start-Job -ScriptBlock {
 
 Write-Host "`nBloo AI live at http://127.0.0.1:27810  (Ctrl+C to stop)`n" -ForegroundColor Green
 $ErrorActionPreference = 'Continue'
-& cargo run --quiet -p bloo_api --bin bloo_api
+try {
+    & $python -m bloo.api
+} finally {
+    if ($worker -and -not $worker.HasExited) {
+        Stop-Process -Id $worker.Id -Force -ErrorAction SilentlyContinue
+    }
+}

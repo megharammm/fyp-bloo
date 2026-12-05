@@ -1,5 +1,5 @@
-# Bloo AI - dev loop. Postgres in Docker, API on the host (fast rebuilds).
-# Frontend and backend are one Rust binary; there is no Node process anywhere.
+# Bloo AI - dev loop. Postgres in Docker, Python API + worker on the host.
+# Frontend, API and worker are all Python; there is no Node process anywhere.
 
 [CmdletBinding()]
 param()
@@ -28,6 +28,8 @@ do {
 if ($s -ne 'healthy') { throw 'Postgres did not start. Run: docker logs blooai-db' }
 
 Write-Host "`npostgres ready on 27432" -ForegroundColor Green
+& uv sync --quiet
+if ($LASTEXITCODE -ne 0) { throw 'uv sync failed' }
+
 Write-Host 'running API on http://127.0.0.1:27810' -ForegroundColor Green
-$ErrorActionPreference = 'Continue'
-& cargo run --quiet -p bloo_api --bin bloo_api
+& (Join-Path $PSScriptRoot 'start.ps1') -Fast

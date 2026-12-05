@@ -12,7 +12,9 @@
 [CmdletBinding()]
 param(
     [string]$BaseUrl = 'http://127.0.0.1:27810',
-    [int]$P95BudgetMs = 12000
+    [int]$P95BudgetMs = 12000,
+    # Set when the Python API/worker are already running at -BaseUrl.
+    [switch]$UseRunning
 )
 
 $ErrorActionPreference = 'Continue'
@@ -64,22 +66,34 @@ Write-Host "`n== reset and ingest ==" -ForegroundColor Cyan
 Sql "truncate table chunks, jobs, documents restart identity cascade;" | Out-Null
 Get-ChildItem 'data\raw' -File -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
 
-Get-Process bloo_api, worker -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-Start-Sleep -Milliseconds 600
+if (-not $UseRunning) {
+    if (-not (Test-Path '.\.venv\Scripts\python.exe')) {
+        throw 'Python venv missing - run: uv sync'
+    }
+    Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -like 'python*' -and $_.CommandLine -match '-m bloo\.(api|worker)' } |
+        ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+    Start-Sleep -Milliseconds 600
 
-$apiLog = Join-Path $env:TEMP 'bloo-api-wp03.log'
-$apiErr = Join-Path $env:TEMP 'bloo-api-wp03.err'
-$wkLog = Join-Path $env:TEMP 'bloo-worker-wp03.log'
-$wkErr = Join-Path $env:TEMP 'bloo-worker-wp03.err'
-$api = Start-Process .\target\debug\bloo_api.exe -PassThru -NoNewWindow -RedirectStandardOutput $apiLog -RedirectStandardError $apiErr
-$wk = Start-Process .\target\debug\worker.exe -PassThru -NoNewWindow -RedirectStandardOutput $wkLog -RedirectStandardError $wkErr
+    $env:BLOO_BIND = ([uri]$BaseUrl).Authority
+    $apiLog = Join-Path $env:TEMP 'bloo-api-wp03.log'
+    $apiErr = Join-Path $env:TEMP 'bloo-api-wp03.err'
+    $wkLog = Join-Path $env:TEMP 'bloo-worker-wp03.log'
+    $wkErr = Join-Path $env:TEMP 'bloo-worker-wp03.err'
+    $api = Start-Process .\.venv\Scripts\python.exe -ArgumentList '-m', 'bloo.api' -PassThru -NoNewWindow -RedirectStandardOutput $apiLog -RedirectStandardError $apiErr
+    $wk = Start-Process .\.venv\Scripts\python.exe -ArgumentList '-m', 'bloo.worker' -PassThru -NoNewWindow -RedirectStandardOutput $wkLog -RedirectStandardError $wkErr
+} else {
+    $api = $null
+    $wk = $null
+    Write-Host '  using the already-running API/worker' -ForegroundColor DarkGray
+}
 
 $deadline = (Get-Date).AddSeconds(60)
 do {
     Start-Sleep -Milliseconds 800
     try { $h = Invoke-RestMethod "$BaseUrl/health" -TimeoutSec 3 } catch { $h = $null }
 } while (-not $h -and (Get-Date) -lt $deadline)
-if (-not $h) { throw "API did not start; see $apiErr" }
+if (-not $h) { throw "API did not start at $BaseUrl" }
 
 $docs = Get-ChildItem content\seed\*.md | Where-Object { $_.Name -ne 'README.md' }
 foreach ($doc in $docs) {
@@ -162,12 +176,22 @@ try {
     $avg = ($latencies | Measure-Object -Average).Average
     Check 'p95 within budget' ($p95 -le $P95BudgetMs) "avg $([math]::Round($avg))ms, p95 $([math]::Round($p95))ms (budget ${P95BudgetMs}ms)"
 }
+catch {
+    Check 'smoke script completed without an exception' $false $_.Exception.Message
+}
 finally {
-    Stop-Process -Id $api.Id -Force -ErrorAction SilentlyContinue
-    Stop-Process -Id $wk.Id -Force -ErrorAction SilentlyContinue
+    if (-not $UseRunning) {
+        Stop-Process -Id $api.Id -Force -ErrorAction SilentlyContinue
+        Stop-Process -Id $wk.Id -Force -ErrorAction SilentlyContinue
+    }
 }
 
+$expectedChecks = 22
 $failed = ($results | Where-Object { -not $_.Ok }).Count
+if ($results.Count -ne $expectedChecks) {
+    Write-Host "  incomplete: ran $($results.Count) of $expectedChecks checks" -ForegroundColor Red
+    $failed++
+}
 Write-Host "`n== verdict ==" -ForegroundColor Cyan
 $results | Format-Table -AutoSize | Out-String | Write-Host
 if ($failed -eq 0) {

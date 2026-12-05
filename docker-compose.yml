@@ -49,7 +49,6 @@ services:
       BLOO_DATA_DIR: /data
       BLOO_CONTENT_DIR: /content
       BLOO_AUTO_MIGRATE: "1"
-      RUST_LOG: info,bloo_api=debug,bloo_core=debug
     env_file:
       - path: .env
         required: false

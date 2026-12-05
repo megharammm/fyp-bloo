@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -16,22 +17,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: astral-sh/setup-uv@v5
         with:
-          components: rustfmt, clippy
+          version: "0.11.x"
+          enable-cache: true
 
-      - uses: Swatinem/rust-cache@v2
+      - name: sync
+        run: uv sync --frozen
 
-      - name: rustfmt
-        run: cargo fmt --all --check
+      - name: ruff
+        run: uv run ruff check py
 
-      - name: clippy
-        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: pyright
+        run: uv run pyright
 
-      - name: tests
-        run: cargo test --workspace
-
-      # Release build catches `#[cfg(not(debug_assertions))]` breakage and
-      # proves the binary still links with the trimmed profile.
-      - name: release build
-        run: cargo build --release -p bloo_api
+      - name: pytest
+        run: uv run pytest -q
