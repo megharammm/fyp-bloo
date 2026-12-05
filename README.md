@@ -167,12 +167,21 @@ Steady-state RAM ≈ 510 MB with API + worker (each holds an ONNX embedding sess
 | P3 retrieval + THX-01 + chat | ✅ done |
 | P4 chat UI | ✅ done |
 | P5 admin console | ✅ done |
-| P6 crawler | ⬜ |
+| P6 crawler | ✅ httpx + robots.txt, URL sources, change detection |
 | P7 eval | ✅ 20-question baseline committed (generation pending an LLM key) |
 | P8 hardening + demo | ⬜ |
 | Python runtime parity (port) | ✅ smokes 14/14 · 22/22 · 20/20 |
 
 Work package detail, acceptance criteria and the agent protocol: **[PLAYBOOK.md](PLAYBOOK.md)**.
+
+Crawler acceptance runs against the local database and a temporary `http.server` site:
+
+```powershell
+uv run pytest py/tests/test_crawl.py -q
+```
+
+The unit tests run anywhere; the local-site tests skip when `blooai-db` is not
+reachable.
 
 ---
 

@@ -1,6 +1,6 @@
 # Bloo AI — handoff
 
-Last updated: 2026-12-05 (Rust removed) · `wp-10-python-only` stacked on `wp-07-eval-harness`
+Last updated: 2026-12-05 (WP-06 crawler) · `wp-06-crawler` stacked on `wp-10-python-only`
 
 Read this first, then `PLAYBOOK.md` for the work packages. This file is the short version:
 what exists, how to run it, what bit us, what is next.
@@ -18,10 +18,10 @@ what exists, how to run it, what bit us, what is next.
 | P4 chat UI | ✅ | streaming, citations, feedback, a11y pass |
 | P5 admin console | ✅ | smoke 20/20 |
 | Python port | ✅ | runtime on 27810: WP-02 14/14, WP-05 20/20; WP-03 22/22 on 27811 pre-outage |
-| P6 crawler | ⬜ | next backend task |
+| P6 crawler | ✅ | 20-page acceptance in `py/tests/test_crawl.py`; robots denial returns 400 |
 | P7 eval harness | ✅ | retrieval baseline: hit@5 1.0, MRR 1.0, refusal 0.80 (20 questions) |
 
-**Python tests:** 54 passed · **ruff:** clean · **pyright:** 0 errors · **CI:** Python gate
+**Python tests:** 68 passed · **ruff:** clean · **pyright:** 0 errors · **CI:** Python gate
 (green on `0d17dac`, run 46934248415).
 
 Current corpus: 5 published documents, 26 chunks (the five `content/seed/*.md` files).
@@ -66,6 +66,27 @@ scripts\start-thx01.ps1    # 127.0.0.1:8095
 
 Without it, routing degrades and answers still work.
 
+### Crawl a site
+
+The admin console has a **Crawl sources** panel (add a source, then Crawl). The API
+is the same control surface:
+
+```powershell
+$config = @{
+  start = @('https://campus.example.edu/admissions/')
+  allow = @('/admissions/.*'); deny = @('/login')
+  max_depth = 2; max_pages = 200; selector = 'main'
+}
+$body = @{ name = 'Admissions'; config = $config } | ConvertTo-Json -Depth 4
+$source = Invoke-RestMethod -Uri http://127.0.0.1:27810/api/admin/sources `
+  -Method Post -ContentType application/json -Body $body
+Invoke-RestMethod -Uri "http://127.0.0.1:27810/api/admin/sources/$($source.source.id)/crawl" -Method Post
+```
+
+The report is `{new, changed, unchanged, removed}`; only new/changed pages are
+queued for ingestion. A robots.txt denial or a page cap returns a 400 with the
+reason instead of crashing.
+
 ---
 
 ## Measured numbers (for the report)
@@ -96,6 +117,10 @@ Without it, routing degrades and answers still work.
 - **Ports are frozen:** Postgres `27432`, app `27810`, THX sidecar `27812`. Compose project
   `blooai`. Never touch `D:\Trivya-Data-Pipeline`.
 - **Nothing is answerable until `published`.** Retrieval reads `searchable_chunks` only.
+- **Crawl identity is `(source_id, canonical_url)`.** `documents.file_hash` is the
+  sha256 of the normalised text, so navigation/script changes do not bump a version.
+  Migration 0005 relaxes the live hash guard for crawl rows; uploads and `content/`
+  files keep the old one-row-per-hash rule.
 
 ---
 
@@ -144,17 +169,14 @@ then sync again.
 
 ## Next session
 
-1. **WP-06 — crawler**: `content/` sync exists; the crawler adds URL sources with change
-   detection. Reuse `py/bloo/ingest/sync.py` semantics (path identity, version on change, archive on
-   removal). Growing the corpus also makes the retrieval metrics meaningful again.
-2. **Generation eval** — once an LLM key works, run
+1. **Generation eval** — once an LLM key works, run
    `uv run python -m bloo.eval --suite generation` and record faithfulness, answer
    relevance and citation precision. Re-run `scripts\smoke-wp03.ps1` for the 22/22
    confirmation that the outage interrupted.
-3. **WP-08 — hardening + demo**: offline demo mode (cached answers when the LLM fails),
+2. **WP-08 — hardening + demo**: offline demo mode (cached answers when the LLM fails),
    RAM/latency/index benchmarks, diagrams and the 90-second demo. This is the clean
    workaround for the paused subscription.
-4. **Frontend/UX pass** — the owner is taking this; keep the contract: SSE event names
+3. **Frontend/UX pass** — the owner is taking this; keep the contract: SSE event names
    `token` / `citations` / `done`, citation shape `{title, section_path, page_label, quote, url}`,
    and no PDF links.
 
@@ -165,7 +187,7 @@ then sync again.
 ```
 py/bloo/core        config, db, migrations (runtime)
 py/bloo/parse       pdfium/docx/html/md -> blocks (runtime)
-py/bloo/ingest      chunk, queue, storage, pipeline, sync (runtime)
+py/bloo/ingest      chunk, queue, storage, pipeline, sync, crawl (runtime)
 py/bloo/rag         embed, store (hybrid), thx, prompt, llm, retrieve (runtime)
 py/bloo/eval        golden set, metrics, retrieval/generation suites, snapshots (runtime)
 py/bloo/api         FastAPI app + routes (runtime)

@@ -32,9 +32,24 @@ def _table_text(table: Tag) -> str | None:
     return "\n".join(rows) if rows else None
 
 
-def parse_html(data: bytes) -> ParsedDoc:
+def content_root(soup: BeautifulSoup, selector: str | None = None) -> Tag:
+    """Pick the element that holds the readable content.
+
+    A configured selector wins when it matches; otherwise the usual
+    article/main/body heuristic applies. Falling back instead of failing keeps a
+    stale selector from breaking a whole crawl.
+    """
+
+    if selector:
+        selected = soup.select_one(selector)
+        if selected is not None:
+            return selected
+    return soup.find(["article", "main"]) or soup.body or soup
+
+
+def parse_html(data: bytes, selector: str | None = None) -> ParsedDoc:
     soup = BeautifulSoup(data.decode("utf-8", errors="replace").lstrip("\ufeff"), "lxml")
-    root = soup.find(["article", "main"]) or soup.body or soup
+    root = content_root(soup, selector)
 
     title_tag = soup.find("title")
     title = collapse(title_tag.get_text()) if title_tag else None

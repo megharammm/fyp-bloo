@@ -84,6 +84,62 @@
 
 <div class="panel">
   <div class="row-between">
+    <h2>Crawl sources</h2>
+    <span class="muted small" id="source-count">-</span>
+  </div>
+  <p class="muted">Point Bloo at a department site. The crawler checks robots.txt, waits one second between requests, and only queues pages that are new or changed.</p>
+
+  <div class="source-list" id="sources">
+    <p class="muted small">loading...</p>
+  </div>
+
+  <form id="source-form" class="meta-form">
+    <div class="two">
+      <div>
+        <label class="lbl" for="s-name">Name</label>
+        <input class="input" id="s-name" placeholder="Admissions" required />
+      </div>
+      <div>
+        <label class="lbl" for="s-selector">Content selector (optional)</label>
+        <input class="input" id="s-selector" placeholder="main" />
+      </div>
+    </div>
+
+    <label class="lbl" for="s-start">Start URLs, one per line</label>
+    <textarea class="input" id="s-start" rows="2" placeholder="https://campus.example.edu/admissions/" required></textarea>
+
+    <div class="two">
+      <div>
+        <label class="lbl" for="s-allow">Allow patterns (regex, one per line)</label>
+        <textarea class="input" id="s-allow" rows="2" placeholder="/admissions/.*"></textarea>
+      </div>
+      <div>
+        <label class="lbl" for="s-deny">Deny patterns (regex, one per line)</label>
+        <textarea class="input" id="s-deny" rows="2" placeholder="/login"></textarea>
+      </div>
+    </div>
+
+    <div class="two">
+      <div>
+        <label class="lbl" for="s-depth">Max depth</label>
+        <input class="input" id="s-depth" type="number" min="0" max="10" value="2" />
+      </div>
+      <div>
+        <label class="lbl" for="s-pages">Max pages</label>
+        <input class="input" id="s-pages" type="number" min="1" max="1000" value="200" />
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit">Add source</button>
+    </div>
+  </form>
+
+  <pre class="out hidden" id="crawlOut"></pre>
+</div>
+
+<div class="panel">
+  <div class="row-between">
     <h2>Documents</h2>
     <span class="muted small" id="total">–</span>
   </div>

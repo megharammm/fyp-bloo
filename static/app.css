@@ -653,6 +653,33 @@ details.cites > summary:hover { color: var(--text); }
 
 .sync-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
 
+.source-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.source-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.source-row .s-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.source-row .s-url {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 60ch;
+}
+.source-row .s-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.source-row .s-actions button { margin-top: 0; font-size: 12px; padding: 7px 10px; }
+
+textarea.input {
+  min-height: 62px;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
 .meta-form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
