@@ -6,3 +6,7 @@
 # The migration runner checksums files byte for byte. CRLF checkouts make an
 # applied migration look "modified" and block startup, so pin these to LF.
 *.sql text eol=lf
+
+# Python is the only runtime. Keep it in the language bar explicitly so an old
+# Linguist cache cannot keep reporting the removed Rust tree.
+*.py linguist-detectable=true
