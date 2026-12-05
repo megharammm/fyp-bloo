@@ -151,7 +151,7 @@ and never run `docker system prune` — `D:\Trivya-Data-Pipeline` shares this ma
 | Routing / rerank / citations | HAL-X **THX-01** (typed decisions, ~10 ms) |
 | Generation | OpenAI-compatible chat API, streamed |
 | Queue | Postgres `SKIP LOCKED`, `python -m bloo.worker` |
-| Eval | ✅ P7 · retrieval + generation metrics, snapshots, CI baseline check |
+| Eval | ✅ P7 · retrieval + generation metrics, snapshots, regression check |
 
 Steady-state RAM ≈ 510 MB with API + worker (each holds an ONNX embedding session).
 
