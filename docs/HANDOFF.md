@@ -31,6 +31,10 @@ Current corpus: 5 published documents, 26 chunks (the five `content/seed/*.md` f
 > returns `429 FreeUsageLimitError`. `/api/chat` therefore returns 502 until a paid key is
 > configured. Retrieval and the whole eval retrieval suite are unaffected.
 
+> **Open PRs:** #23 `wp-09-python-runtime` (Python cutover) and #24
+> `wp-07-eval-harness` (eval harness, stacked on #23). Both are CI-green and waiting on
+> owner review; neither may be merged by an agent.
+
 ---
 
 ## Running it
