@@ -1,8 +1,8 @@
 """PDF: glyphs with coordinates collapsed into words, then layout reconstruction.
 
-pypdfium2 wraps the same PDFium C++ library as `pdfium-render`, so the source of
-truth for text and positions is identical. One document handle per call; the
-library itself is process-wide inside pypdfium2.
+pypdfium2 exposes the PDFium C++ library, so text and glyph positions come from
+the same engine Chrome uses. One document handle per call; the library itself
+is process-wide inside pypdfium2.
 """
 
 from __future__ import annotations

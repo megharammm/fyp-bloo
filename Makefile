@@ -10,7 +10,7 @@
 COMPOSE := docker compose -p blooai -f docker-compose.yml
 PS := powershell -NoProfile -ExecutionPolicy Bypass -File
 
-.PHONY: db dev full down logs upgrade sync check fmt clippy test seed
+.PHONY: db dev full down logs upgrade sync check fmt typecheck test seed
 
 db:
 	$(COMPOSE) up -d db
@@ -36,12 +36,12 @@ sync:
 seed:
 	$(PS) scripts/seed.ps1
 
-check: fmt clippy test
+check: fmt typecheck test
 
 fmt:
 	uv run ruff check py
 
-clippy:
+typecheck:
 	uv run pyright
 
 test:

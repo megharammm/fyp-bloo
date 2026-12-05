@@ -1,8 +1,7 @@
 """Layout reconstruction from positioned text runs.
 
-Direct port of `crates/bloo-parse/src/layout.rs`: lines, column gutters,
-heading sizes, paragraph merging and table detection. Kept pure so the
-heuristics are testable without PDFium.
+Lines, column gutters, heading sizes, paragraph merging and table detection.
+Kept pure so the heuristics are testable without PDFium.
 """
 
 from __future__ import annotations

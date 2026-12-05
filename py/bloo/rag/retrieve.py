@@ -105,9 +105,11 @@ async def answer(
     thx: ThxClient,
     llm: LlmClient,
     question: str,
+    prepared: Prepared | None = None,
 ) -> AnswerOut:
     started = time.perf_counter()
-    prepared = await prepare(pool, cfg, embedder, thx, question)
+    if prepared is None:
+        prepared = await prepare(pool, cfg, embedder, thx, question)
 
     if prepared.refusal is not None:
         return AnswerOut(

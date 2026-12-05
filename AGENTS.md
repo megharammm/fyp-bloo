@@ -5,8 +5,7 @@ Everything below is binding. Read `PLAYBOOK.md` before touching code.
 
 ## Hard rules
 
-1. **Python runtime.** No Node, no npm. UI is server-rendered Jinja2 + htmx.
-   The Rust crates are kept as a frozen parity oracle, not the serving path.
+1. **Python runtime.** No Node, no npm, no Rust. UI is server-rendered Jinja2 + htmx.
 2. **One Postgres.** No Redis, no Qdrant, no S3, no vector service. Vectors live in
    Postgres via `pgvector`. Files live in `./data/` on disk.
 3. **Ports are frozen:** Postgres `27432`, app `27810`. Never bind 3000/8000/5432/6379/6333.

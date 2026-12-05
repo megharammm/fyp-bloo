@@ -743,9 +743,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:80px}
           <a class="btn ghost" href="#why">Why it is built this way</a>
         </div>
         <div class="hero-meta">
-          <span><i></i>Rust · one image</span>
+          <span><i></i>Python · one image</span>
           <span><i></i>Postgres 16 + pgvector</span>
-          <span><i></i>250 MB steady</span>
+          <span><i></i>~510 MB steady</span>
         </div>
       </div>
 
@@ -891,7 +891,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:80px}
         <div class="flow">
           <div class="fnode"><i>01</i><b>Receive</b><span>multipart → sha256 → dedupe against <code>file_hash</code></span></div>
           <div class="fnode"><i>02</i><b>Queue</b><span>a <code>jobs</code> row; worker claims with SKIP LOCKED</span></div>
-          <div class="fnode"><i>03</i><b>Parse</b><span>pdfium · docx-rs · scraper · pulldown-cmark</span></div>
+          <div class="fnode"><i>03</i><b>Parse</b><span>pypdfium2 · python-docx · bs4 · markdown-it-py</span></div>
           <div class="fnode"><i>04</i><b>Chunk</b><span>heading-aware, 450 target / 600 hard cap</span></div>
           <div class="fnode"><i>05</i><b>Embed</b><span>bge-small, 384-d, batched on CPU</span></div>
           <div class="fnode"><i>06</i><b>Write</b><span>chunks + vectors in one transaction</span></div>
@@ -899,7 +899,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:80px}
         </div>
         <div class="lane-note">
           <span>↳</span>
-          <span>The worker is the same binary with <code>--role worker</code>. Progress is written to the job row:
+          <span>The worker is a second process, <code>python -m bloo.worker</code>. Progress is written to the job row:
           <code>15 parsing → 40 chunking → 55 embedding → 85 writing → 100 done</code>.</span>
         </div>
       </div>
@@ -923,8 +923,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:80px}
         </div>
         <div class="lane-note">
           <span>↳</span>
-          <span>Routing and retrieval are independent, so <code>tokio::join!</code> runs them together.
-          A routing timeout cannot break answering: <code>route()</code> returns <code>Option</code>.</span>
+          <span>Routing and retrieval are independent, so <code>asyncio.gather</code> runs them together.
+          A routing timeout cannot break answering: <code>route()</code> returns <code>None</code>.</span>
         </div>
       </div>
     </div>
@@ -1020,12 +1020,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;margin-top:80px}
         </p>
         <div class="vstrip" id="vector-strip" aria-hidden="true"></div>
         <div class="vlegend"><span>dim 0</span><span>384 floats · normalized</span><span>dim 383</span></div>
-        <div class="codeblock"><span class="c">// crates/bloo-rag/src/embed.rs</span>
-<span class="k">trait</span> Embedder {
-    <span class="k">fn</span> dim(&self) -&gt; usize;              <span class="c">// 384 — must match vector(384)</span>
-    <span class="k">async fn</span> embed_documents(&amp;self, texts: &amp;[String]) -&gt; Result&lt;Vec&lt;Embedding&gt;&gt;;
-    <span class="k">async fn</span> embed_query(&amp;self, text: &amp;str) -&gt; Result&lt;Embedding&gt;;
-}</div>
+        <div class="codeblock"><span class="c"># py/bloo/rag/embed.py</span>
+<span class="k">class</span> Embedder:
+    <span class="k">def</span> dim(self) -&gt; int: ...          <span class="c"># 384 — must match vector(384)</span>
+    <span class="k">async def</span> embed_documents(self, texts: list[str]) -&gt; list[Embedding]: ...
+    <span class="k">async def</span> embed_query(self, text: str) -&gt; Embedding: ...</div>
       </div>
 
       <div class="reveal" style="--d:.08s">
@@ -1338,8 +1337,8 @@ Question: What is the hostel refund policy?</div>
           The quote is a slice of stored text. It is not generated, so it cannot be fabricated.
           The unit test asserts exactly that:
         </p>
-        <div class="codeblock"><span class="c">// crates/bloo-rag/src/retrieve.rs</span>
-<span class="k">assert!</span>(chunk.text.contains(&amp;quote));
+        <div class="codeblock"><span class="c"># py/bloo/rag/retrieve.py</span>
+<span class="k">assert</span> quote <span class="k">in</span> chunk.text
 <span class="c">// and: kind == "pdf" ⇒ url is None</span></div>
       </div>
 
@@ -1384,14 +1383,13 @@ Question: What is the hostel refund policy?</div>
           <div class="stopquote">I couldn't find that in the campus documents. Please check with the admin office.</div>
         </div>
         <div class="card">
-          <div class="mini-head"><span>gate, in code</span><span>retrieve.rs</span></div>
-          <div class="codeblock" style="margin:0"><span class="k">const</span> MIN_SIMILARITY: f32 = <span class="n">0.40</span>;
-<span class="k">const</span> CONTEXT_CHUNKS: usize = <span class="n">4</span>;
-<span class="k">const</span> MAX_CITATIONS: usize = <span class="n">4</span>;
+          <div class="mini-head"><span>gate, in code</span><span>retrieve.py</span></div>
+          <div class="codeblock" style="margin:0"><span class="k">MIN_SIMILARITY</span> = <span class="n">0.40</span>
+<span class="k">MAX_CITATIONS</span> = <span class="n">4</span>
+<span class="c"># context_chunks comes from config (default 4)</span>
 
-<span class="k">if</span> !fused_nonempty || best_similarity &lt; MIN_SIMILARITY {
-    <span class="k">return</span> Ok(Prepared { refusal: <span class="k">Some</span>(REFUSAL), .. })
-}
+<span class="k">if</span> <span class="k">not</span> hits <span class="k">or</span> best_similarity &lt; MIN_SIMILARITY:
+    <span class="k">return</span> Prepared(REFUSAL, [], route, topic, best_similarity, latency)
 <span class="c">// chitchat ≥ 0.8 returns a greeting before this</span></div>
           <p style="font-size:11.5px;color:var(--dim);line-height:1.65;margin:14px 0 0">
             The threshold is a product decision, not a model output. It trades recall for
@@ -1427,7 +1425,7 @@ Question: What is the hostel refund policy?</div>
         a two-store consistency problem — and the backup is the database backup.</p>
         <dl>
           <dt>rejected</dt><dd>Qdrant: ~200 MB, a second port and a second backup.</dd>
-          <dt>cost</dt><dd>One index, HNSW; revisit at ~1M chunks — retrieval is isolated in <span class="mono">store.rs</span>.</dd>
+          <dt>cost</dt><dd>One index, HNSW; revisit at ~1M chunks — retrieval is isolated in <span class="mono">store.py</span>.</dd>
         </dl>
       </div>
 
@@ -1553,7 +1551,7 @@ Question: What is the hostel refund policy?</div>
         <b>The 1.5 s target was not reachable through this gateway.</b> Time to first token is
         3.1 s at a realistic context size; the pipeline contributes ~0.2 s. Dropping context from
         6 to 4 chunks bought ~0.4 s with no quality loss. End-to-end p95 on the smoke suite is
-        3.8 s. The next honest lever is the model or its region — not more Rust.
+        3.8 s. The next honest lever is the model or its region — not more code.
       </div>
       <div class="callout reveal" style="margin-top:0;border-left-color:var(--mint);background:rgba(87,217,163,.045)">
         <b>Refusal is the fastest path:</b> ~250 ms, because the LLM is never called. Small talk is
@@ -1690,7 +1688,7 @@ Question: What is the hostel refund policy?</div>
       <div class="qa-card reveal" style="--d:.03s">
         <p class="q">What breaks at ten times the corpus?</p>
         <p class="a">HNSW recall and RAM, and CPU-bound embedding during ingest. Retrieval is
-        isolated in <span class="mono">store.rs</span>, so a dedicated vector service would replace
+        isolated in <span class="mono">store.py</span>, so a dedicated vector service would replace
         that module, not the pipeline. The 384-d index is roughly 220 MB at 150k chunks — one
         Postgres still fits.</p>
       </div>
@@ -1718,8 +1716,8 @@ Question: What is the hostel refund policy?</div>
       <p class="foot-note" style="margin:8px 0 0">Campus knowledge, grounded.</p>
     </div>
     <div class="foot-note">
-      <b>Sources</b> · <span class="mono">PLAYBOOK.md</span> §4, §8 · <span class="mono">docs/HANDOFF.md</span> (measured numbers) · <span class="mono">crates/bloo-rag/{retrieve,store,prompt,thx}.rs</span><br>
-      <span class="mono">crates/bloo-ingest/{pipeline,chunk}.rs</span> · <span class="mono">migrations/0001_init.sql</span><br>
+      <b>Sources</b> · <span class="mono">PLAYBOOK.md</span> §4, §8 · <span class="mono">docs/HANDOFF.md</span> (measured numbers) · <span class="mono">py/bloo/rag/{retrieve,store,prompt,thx}.py</span><br>
+      <span class="mono">py/bloo/ingest/{pipeline,chunk}.py</span> · <span class="mono">migrations/0001_init.sql</span><br>
       Numbers marked “measured” were taken on the dev laptop, CPU only. Retrieval scores in the
       trace are illustrative. Current demo corpus: 5 documents, 31 chunks; 150k is the design
       target, not today's index.<br>
@@ -1977,7 +1975,7 @@ Question: What is the hostel refund policy?</div>
       '<div class="tl">' +
       '<div class="tl-row"><span class="tl-lab">route</span><span class="tl-track"><span class="tl-fill" style="width:100%"></span></span><span class="tl-val">230 ms</span></div>' +
       '<div class="tl-row"><span class="tl-lab">embed + retrieve</span><span class="tl-track"><span class="tl-fill mint" style="width:83%"></span></span><span class="tl-val">191 ms</span></div>' +
-      '<div class="tl-note">wall time = max(230, 191) ≈ 230 ms — routing still sets the pace; <span class="mono">tokio::join!</span> hides the retrieval branch behind it.</div>' +
+      '<div class="tl-note">wall time = max(230, 191) ≈ 230 ms — routing still sets the pace; <span class="mono">asyncio.gather</span> hides the retrieval branch behind it.</div>' +
       '</div>' +
       '<p class="disclaimer">230 ms wall / 96 ms model on this laptop · concurrent with embed + retrieve · a failed call returns <span class="mono">None</span>, never an error.</p>';
   };

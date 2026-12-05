@@ -32,7 +32,7 @@ Evidence (command output, test name, or screenshot path):
 
 ## Constraints (reject the PR if any is false)
 
-- [ ] Python runtime — no Node, npm, or JS framework added; Rust crates stay oracle-only
+- [ ] Python runtime — no Node, npm, JS framework, Rust, or Cargo added
 - [ ] One Postgres — no Redis, Qdrant, MinIO, or second datastore
 - [ ] Ports unchanged: 27432 / 27810
 - [ ] No `.pdf` link or `file_path` exposed in `/api/chat` responses

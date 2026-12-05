@@ -1,0 +1,148 @@
+# Bloo AI golden set - starter corpus (5 seed documents, 20 questions).
+#
+# Grow this towards 150 questions students actually ask. Keep the shape:
+#   gold_docs: document titles (file names or uuids also work once published)
+#   should_refuse: true only when the corpus genuinely cannot answer
+#   category: fees, hostel, library, transport, exams, general
+#
+# Mix to aim for: 60% lookup / 30% procedure / 10% refusal.
+
+- id: q001
+  question: "What is the tuition fee for the B.Tech programme?"
+  gold_answer: "Rs 1,20,000 per year, payable in two installments of Rs 60,000."
+  gold_docs: ["fees.md"]
+  should_refuse: false
+  category: fees
+
+- id: q002
+  question: "How much is the hostel fee per semester?"
+  gold_answer: "Rs 48,000 per semester, payable before 15 August 2026."
+  gold_docs: ["fees.md"]
+  should_refuse: false
+  category: fees
+
+- id: q003
+  question: "How do I apply for a hostel refund?"
+  gold_answer: "Send a written application to the hostel warden within 30 days of vacating the room."
+  gold_docs: ["fees.md"]
+  should_refuse: false
+  category: fees
+
+- id: q004
+  question: "When do merit scholarship applications close?"
+  gold_answer: "30 September 2026, at the administrative office."
+  gold_docs: ["fees.md"]
+  should_refuse: false
+  category: fees
+
+- id: q005
+  question: "What are the quiet hours in the hostel?"
+  gold_answer: "22:00 to 06:00 every day."
+  gold_docs: ["hostel.md"]
+  should_refuse: false
+  category: hostel
+
+- id: q006
+  question: "What time must day visitors leave the hostel?"
+  gold_answer: "By 21:00."
+  gold_docs: ["hostel.md"]
+  should_refuse: false
+  category: hostel
+
+- id: q007
+  question: "What are the mess timings?"
+  gold_answer: "Breakfast 07:30-09:30, lunch 12:30-14:00, dinner 19:30-21:00."
+  gold_docs: ["hostel.md"]
+  should_refuse: false
+  category: hostel
+
+- id: q008
+  question: "How do I report a plumbing fault in the hostel?"
+  gold_answer: "Report it at the maintenance desk on the ground floor; urgent issues are attended within four hours."
+  gold_docs: ["hostel.md"]
+  should_refuse: false
+  category: hostel
+
+- id: q009
+  question: "What are the central library timings on Saturdays?"
+  gold_answer: "10:00 to 17:00. The library is closed on Sundays and public holidays."
+  gold_docs: ["library.md"]
+  should_refuse: false
+  category: library
+
+- id: q010
+  question: "How many books can an undergraduate borrow at a time?"
+  gold_answer: "Four books for fourteen days, with a seven-day renewal if not reserved."
+  gold_docs: ["library.md"]
+  should_refuse: false
+  category: library
+
+- id: q011
+  question: "How do I access IEEE Xplore from off campus?"
+  gold_answer: "Request a VPN account from the IT helpdesk; on-campus access works over the campus network."
+  gold_docs: ["library.md"]
+  should_refuse: false
+  category: library
+
+- id: q012
+  question: "Which bus route goes to the north campus?"
+  gold_answer: "Route 4, which also serves the railway station every 30 minutes."
+  gold_docs: ["transport.md"]
+  should_refuse: false
+  category: transport
+
+- id: q013
+  question: "How much does a semester bus pass cost?"
+  gold_answer: "Rs 1,800 for students, issued at the transport office with a student ID and a photograph."
+  gold_docs: ["transport.md"]
+  should_refuse: false
+  category: transport
+
+- id: q014
+  question: "When do end semester examinations begin?"
+  gold_answer: "20 November 2026; they run until 5 December 2026."
+  gold_docs: ["exams.md"]
+  should_refuse: false
+  category: exams
+
+- id: q015
+  question: "What is the revaluation fee per paper?"
+  gold_answer: "Rs 500 per paper."
+  gold_docs: ["exams.md"]
+  should_refuse: false
+  category: exams
+
+- id: q016
+  question: "How do I register for a backlog examination?"
+  gold_answer: "Register at least fifteen days in advance through the examination portal."
+  gold_docs: ["exams.md"]
+  should_refuse: false
+  category: exams
+
+- id: q017
+  question: "What is the WiFi password for the hostel?"
+  gold_answer: ""
+  gold_docs: []
+  should_refuse: true
+  category: general
+
+- id: q018
+  question: "Who is the Vice Chancellor of the university?"
+  gold_answer: ""
+  gold_docs: []
+  should_refuse: true
+  category: general
+
+- id: q019
+  question: "What is on the canteen menu today?"
+  gold_answer: ""
+  gold_docs: []
+  should_refuse: true
+  category: general
+
+- id: q020
+  question: "How do I apply for a passport?"
+  gold_answer: ""
+  gold_docs: []
+  should_refuse: true
+  category: general

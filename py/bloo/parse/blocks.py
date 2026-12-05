@@ -1,7 +1,7 @@
 """Page-aware blocks shared by every parser.
 
-Mirrors `crates/bloo-parse/src/lib.rs`. A block is a heading (with a 1-based
-level), a paragraph, a table row group, or a list item.
+A block is a heading (with a 1-based level), a paragraph, a table row group, or a
+list item. Every parser emits this same shape, so chunking is format-blind.
 """
 
 from __future__ import annotations

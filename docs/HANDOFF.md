@@ -1,6 +1,6 @@
 # Bloo AI — handoff
 
-Last updated: 2026-12-02 (Python runtime cutover) · `main` @ `dc182bd`
+Last updated: 2026-12-05 (main) · Python-only stack merged
 
 Read this first, then `PLAYBOOK.md` for the work packages. This file is the short version:
 what exists, how to run it, what bit us, what is next.
@@ -18,18 +18,24 @@ what exists, how to run it, what bit us, what is next.
 | P4 chat UI | ✅ | streaming, citations, feedback, a11y pass |
 | P5 admin console | ✅ | smoke 20/20 |
 | Python port | ✅ | runtime on 27810: WP-02 14/14, WP-05 20/20; WP-03 22/22 on 27811 pre-outage |
-| P6 crawler | ⬜ | next backend task |
-| P7 eval harness | ⬜ | needed for the report |
+| Rust removal | ✅ | 0 `.rs` files; `Cargo.toml`/`Cargo.lock`/`crates/` gone |
+| P6 crawler | ✅ | 20-page acceptance in `py/tests/test_crawl.py`; robots denial returns 400 |
+| P7 eval harness | ✅ | retrieval baseline: hit@5 1.0, MRR 1.0, refusal 0.80 (20 questions) |
 
-**Python tests:** 30 passed · **ruff:** clean · **pyright:** 0 errors · **CI:** Python gate
-(green on `0d17dac`, run 46934248415).
+**Python tests:** 68 passed · **ruff:** clean · **pyright:** 0 errors · **CI:** Python gate
+(green on `834981b`, run 47504507630).
 
 Current corpus: 5 published documents, 26 chunks (the five `content/seed/*.md` files).
 
-> **Provider outage (2026-12-02):** the OpenCode Go subscription behind `LLM_API_KEY`
-> returns `403 permission_error` (payment authorization) for every model, so `/api/chat`
-> and the answer half of WP-03 cannot run until it is renewed. Retrieval is unaffected
-> (hit@5 6/6 re-checked on 27810).
+> **LLM path paused (2026-12-05).** The Go subscription is parked (`403`), the Console
+> balance is empty (`402`), and OpenCode free models are client-only: a direct API call
+> returns `429 FreeUsageLimitError`. `/api/chat` therefore returns 502 until a paid key is
+> configured. Retrieval and the whole eval retrieval suite are unaffected.
+
+> **PRs:** #23 (Python runtime) and #27 (eval harness + Rust removal + crawler)
+> are merged. #24/#25/#26 were superseded by #27 after GitHub auto-closed #24 when
+> its base branch was deleted. #22 (`wp-08-rag-explainer`) is an independent docs PR
+> and remains open.
 
 ---
 
@@ -61,6 +67,27 @@ scripts\start-thx01.ps1    # 127.0.0.1:8095
 
 Without it, routing degrades and answers still work.
 
+### Crawl a site
+
+The admin console has a **Crawl sources** panel (add a source, then Crawl). The API
+is the same control surface:
+
+```powershell
+$config = @{
+  start = @('https://campus.example.edu/admissions/')
+  allow = @('/admissions/.*'); deny = @('/login')
+  max_depth = 2; max_pages = 200; selector = 'main'
+}
+$body = @{ name = 'Admissions'; config = $config } | ConvertTo-Json -Depth 4
+$source = Invoke-RestMethod -Uri http://127.0.0.1:27810/api/admin/sources `
+  -Method Post -ContentType application/json -Body $body
+Invoke-RestMethod -Uri "http://127.0.0.1:27810/api/admin/sources/$($source.source.id)/crawl" -Method Post
+```
+
+The report is `{new, changed, unchanged, removed}`; only new/changed pages are
+queued for ingestion. A robots.txt denial or a page cap returns a 400 with the
+reason instead of crashing.
+
 ---
 
 ## Measured numbers (for the report)
@@ -73,13 +100,15 @@ Without it, routing degrades and answers still work.
 | THX-01 choice+number+cite+excerpt | 4.99 s |
 | chunk size | avg 265 / max 448 tokens (cap 600) |
 | RAM | ~509 MB with API + worker (each holds an ONNX session) |
+| eval retrieval suite | 324 ms for 20 questions, after the embedding model loads |
+| eval baseline | hit@5 1.0 · recall@10 1.0 · MRR 1.0 · refusal accuracy 0.80 (5 docs / 26 chunks) |
 
 ---
 
 ## Decisions worth remembering
 
 - **Python runtime.** FastAPI + Jinja2 + vanilla JS, `uv` + Python 3.12+.
-  The Rust crates are frozen as the parity oracle; they are not on the serving path.
+  Python is the only runtime in the repository; Rust was removed in December 2026.
 - **One Postgres.** pgvector + `tsvector` + RRF. No Redis, no Qdrant, no object store.
 - **THX-01 is an accelerator, not a dependency.** Self-hosted (`doofz/THX-01`, Apache-2.0),
   used for routing at query time; citation spans use a local sentence picker
@@ -89,25 +118,29 @@ Without it, routing degrades and answers still work.
 - **Ports are frozen:** Postgres `27432`, app `27810`, THX sidecar `27812`. Compose project
   `blooai`. Never touch `D:\Trivya-Data-Pipeline`.
 - **Nothing is answerable until `published`.** Retrieval reads `searchable_chunks` only.
+- **Crawl identity is `(source_id, canonical_url)`.** `documents.file_hash` is the
+  sha256 of the normalised text, so navigation/script changes do not bump a version.
+  Migration 0005 relaxes the live hash guard for crawl rows; uploads and `content/`
+  files keep the old one-row-per-hash rule.
 
 ---
 
 ## Things that bit us (don't repeat)
 
 1. **PowerShell 5.1 + native stderr.** `$ErrorActionPreference = 'Stop'` plus `2>&1` turns
-   cargo/psql progress lines into terminating errors. Never redirect native output; check
+   `uv`/psql progress lines into terminating errors. Never redirect native output; check
    `$LASTEXITCODE`.
 2. **Migrations must stay LF.** `.gitattributes` pins `*.sql text eol=lf`. CRLF checkouts change
-   the sqlx checksum and block startup.
-3. **Cargo does not watch `migrations/`.** `crates/bloo-core/build.rs` emits
-   `rerun-if-changed=../../migrations`; without it a new migration is silently skipped.
-4. **PDFium binds once per process.** Cache the `Pdfium` instance; rebinding fails with
+   the sha384 checksum and block startup.
+3. **PDFium binds once per process.** Cache the `Pdfium` instance; rebinding fails with
    `PdfiumLibraryBindingsAlreadyInitialized`.
-5. **OpenCode Go vs Console use different base paths.** Go key on the Console path returns
+4. **OpenCode Go vs Console use different base paths.** Go key on the Console path returns
    `402`, which looks like "no credits". `scripts\check-llm.ps1` diagnoses it.
-6. **Hash uniqueness must exclude archived rows.** Otherwise a changed or re-added file fails
+5. **Hash uniqueness must exclude archived rows.** Otherwise a changed or re-added file fails
    with a duplicate key (fixed in migration 0004).
-7. **`cargo run` is ambiguous** with two binaries; `default-run = "bloo_api"` is set.
+6. **Deleting a stacked PR's base branch closes the child PR.** GitHub does not retarget
+   automatically on delete. Retarget or merge bottom-up first, or consolidate the stack
+   onto a fresh branch from `main` as #27 did.
 
 ---
 
@@ -119,9 +152,9 @@ scripts\smoke-wp03.ps1    # retrieval/answers: 22 checks
 scripts\smoke-wp05.ps1    # admin console: 20 checks
 
 # Against a running Python API (no Rust binaries):
-scripts\smoke-wp05.ps1 -BaseUrl http://127.0.0.1:27811
-scripts\smoke-wp03.ps1 -BaseUrl http://127.0.0.1:27811 -UseRunning
-scripts\smoke-wp02.ps1 -BaseUrl http://127.0.0.1:27811 -UseRunning
+scripts\smoke-wp05.ps1 -BaseUrl http://127.0.0.1:27810
+scripts\smoke-wp03.ps1 -BaseUrl http://127.0.0.1:27810 -UseRunning
+scripts\smoke-wp02.ps1 -BaseUrl http://127.0.0.1:27810 -UseRunning
 ```
 
 Each resets the database and leaves a mutated corpus. Afterwards restore the demo state:
@@ -140,11 +173,13 @@ then sync again.
 
 ## Next session
 
-1. **WP-06 — crawler**: `content/` sync exists; the crawler adds URL sources with change
-   detection. Reuse `ingest::sync` semantics (path identity, version on change, archive on
-   removal).
-2. **WP-07 — eval harness**: golden set (~150 questions), retrieval metrics (hit@5, MRR),
-   generation metrics via THX-01 judge, snapshots and deltas. This produces the report numbers.
+1. **Generation eval** — once an LLM key works, run
+   `uv run python -m bloo.eval --suite generation` and record faithfulness, answer
+   relevance and citation precision. Re-run `scripts\smoke-wp03.ps1` for the 22/22
+   confirmation that the outage interrupted.
+2. **WP-08 — hardening + demo**: offline demo mode (cached answers when the LLM fails),
+   RAM/latency/index benchmarks, diagrams and the 90-second demo. This is the clean
+   workaround for the paused subscription.
 3. **Frontend/UX pass** — the owner is taking this; keep the contract: SSE event names
    `token` / `citations` / `done`, citation shape `{title, section_path, page_label, quote, url}`,
    and no PDF links.
@@ -156,16 +191,13 @@ then sync again.
 ```
 py/bloo/core        config, db, migrations (runtime)
 py/bloo/parse       pdfium/docx/html/md -> blocks (runtime)
-py/bloo/ingest      chunk, queue, storage, pipeline, sync (runtime)
+py/bloo/ingest      chunk, queue, storage, pipeline, sync, crawl (runtime)
 py/bloo/rag         embed, store (hybrid), thx, prompt, llm, retrieve (runtime)
+py/bloo/eval        golden set, metrics, retrieval/generation suites, snapshots (runtime)
 py/bloo/api         FastAPI app + routes (runtime)
 py/bloo/worker.py   ingest loop (runtime)
-crates/bloo-core    config, db, models
-crates/bloo-parse   pdfium/docx/html/md -> blocks
-crates/bloo-ingest  chunk, queue, storage, pipeline, sync
-crates/bloo-rag     embed, store (hybrid), thx, prompt, llm, retrieve
-crates/bloo-api     Axum app + worker binary + templates
 content/seed        demo corpus (markdown)
+eval/               golden.yaml, baseline.json, snapshots/
 scripts/            dev, start, upgrade, sync, smoke tests, pdfium, reset-db
 migrations/         LF only
 templates/          base, chat, admin, thx01
