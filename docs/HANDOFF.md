@@ -34,8 +34,8 @@ Current corpus: 5 published documents, 26 chunks (the five `content/seed/*.md` f
 
 > **PRs:** #23 (Python runtime) and #27 (eval harness + Rust removal + crawler)
 > are merged. #24/#25/#26 were superseded by #27 after GitHub auto-closed #24 when
-> its base branch was deleted. #22 (`wp-08-rag-explainer`) is an independent docs PR
-> and remains open.
+> its base branch was deleted. #22 (`wp-08-rag-explainer`) was closed as superseded:
+> the Python version of the explainer is already on `main`.
 
 ---
 
