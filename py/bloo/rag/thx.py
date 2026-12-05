@@ -21,9 +21,10 @@ class Route:
 
 
 class ThxClient:
-    def __init__(self, cfg: Config) -> None:
+    def __init__(self, cfg: Config, enabled: bool = True) -> None:
         self._base = cfg.halx_base_url.strip().rstrip("/")
         self._key = (cfg.halx_api_key or "").strip() or None
+        self._enabled = enabled
         self._client = httpx.AsyncClient(
             timeout=6.0,
             headers={"User-Agent": "BlooAI/0.1.0"},
@@ -43,6 +44,8 @@ class ThxClient:
         return response.json()
 
     async def route(self, question: str) -> Route | None:
+        if not self._enabled:
+            return None
         body = {
             "model": "thx-01",
             "state": question,
@@ -87,6 +90,8 @@ class ThxClient:
             return None
 
     async def excerpt(self, text: str, question: str) -> str | None:
+        if not self._enabled:
+            return None
         body = {
             "model": "thx-01",
             "state": {"document": text},
@@ -103,6 +108,37 @@ class ThxClient:
             quote = (out["answers"]["support"]["text"] or "").strip()
             if len(quote) > 8 and quote in text:
                 return quote
+        except Exception:
+            pass
+        return None
+
+    async def noul(self, context: str, answer: str) -> float | None:
+        """THX-01 grounding check: probability that every claim is supported.
+
+        `None` means the sidecar is unavailable or the answer shape was not
+        understood; callers must treat that as "not measured", never as
+        "supported".
+        """
+        if not self._enabled:
+            return None
+        body = {
+            "model": "thx-01",
+            "state": {"document": f"CONTEXT:\n{context}\n\nANSWER:\n{answer}"},
+            "questions": {
+                "supported": {
+                    "type": "noul",
+                    "question": "Is every factual claim in ANSWER supported by CONTEXT?",
+                }
+            },
+        }
+
+        try:
+            out = await self._post(body)
+            value = out["answers"]["supported"]
+            if isinstance(value, dict):
+                value = value.get("noul", value.get("probability"))
+            if isinstance(value, (int, float)):
+                return max(0.0, min(1.0, float(value)))
         except Exception:
             pass
         return None

@@ -1,6 +1,6 @@
 # Bloo AI — handoff
 
-Last updated: 2026-12-02 (Python runtime cutover) · `main` @ `dc182bd`
+Last updated: 2026-12-05 (WP-07 eval harness) · `main` @ `dc182bd`
 
 Read this first, then `PLAYBOOK.md` for the work packages. This file is the short version:
 what exists, how to run it, what bit us, what is next.
@@ -19,17 +19,21 @@ what exists, how to run it, what bit us, what is next.
 | P5 admin console | ✅ | smoke 20/20 |
 | Python port | ✅ | runtime on 27810: WP-02 14/14, WP-05 20/20; WP-03 22/22 on 27811 pre-outage |
 | P6 crawler | ⬜ | next backend task |
-| P7 eval harness | ⬜ | needed for the report |
+| P7 eval harness | ✅ | retrieval baseline: hit@5 1.0, MRR 1.0, refusal 0.80 (20 questions) |
 
-**Python tests:** 30 passed · **ruff:** clean · **pyright:** 0 errors · **CI:** Python gate
+**Python tests:** 54 passed · **ruff:** clean · **pyright:** 0 errors · **CI:** Python gate
 (green on `0d17dac`, run 46934248415).
 
 Current corpus: 5 published documents, 26 chunks (the five `content/seed/*.md` files).
 
-> **Provider outage (2026-12-02):** the OpenCode Go subscription behind `LLM_API_KEY`
-> returns `403 permission_error` (payment authorization) for every model, so `/api/chat`
-> and the answer half of WP-03 cannot run until it is renewed. Retrieval is unaffected
-> (hit@5 6/6 re-checked on 27810).
+> **LLM path paused (2026-12-05).** The Go subscription is parked (`403`), the Console
+> balance is empty (`402`), and OpenCode free models are client-only: a direct API call
+> returns `429 FreeUsageLimitError`. `/api/chat` therefore returns 502 until a paid key is
+> configured. Retrieval and the whole eval retrieval suite are unaffected.
+
+> **Open PRs:** #23 `wp-09-python-runtime` (Python cutover) and #24
+> `wp-07-eval-harness` (eval harness, stacked on #23). Both are CI-green and waiting on
+> owner review; neither may be merged by an agent.
 
 ---
 
@@ -73,6 +77,8 @@ Without it, routing degrades and answers still work.
 | THX-01 choice+number+cite+excerpt | 4.99 s |
 | chunk size | avg 265 / max 448 tokens (cap 600) |
 | RAM | ~509 MB with API + worker (each holds an ONNX session) |
+| eval retrieval suite | 324 ms for 20 questions, after the embedding model loads |
+| eval baseline | hit@5 1.0 · recall@10 1.0 · MRR 1.0 · refusal accuracy 0.80 (5 docs / 26 chunks) |
 
 ---
 
@@ -116,9 +122,9 @@ scripts\smoke-wp03.ps1    # retrieval/answers: 22 checks
 scripts\smoke-wp05.ps1    # admin console: 20 checks
 
 # Against a running Python API (no Rust binaries):
-scripts\smoke-wp05.ps1 -BaseUrl http://127.0.0.1:27811
-scripts\smoke-wp03.ps1 -BaseUrl http://127.0.0.1:27811 -UseRunning
-scripts\smoke-wp02.ps1 -BaseUrl http://127.0.0.1:27811 -UseRunning
+scripts\smoke-wp05.ps1 -BaseUrl http://127.0.0.1:27810
+scripts\smoke-wp03.ps1 -BaseUrl http://127.0.0.1:27810 -UseRunning
+scripts\smoke-wp02.ps1 -BaseUrl http://127.0.0.1:27810 -UseRunning
 ```
 
 Each resets the database and leaves a mutated corpus. Afterwards restore the demo state:
@@ -139,10 +145,15 @@ then sync again.
 
 1. **WP-06 — crawler**: `content/` sync exists; the crawler adds URL sources with change
    detection. Reuse `ingest::sync` semantics (path identity, version on change, archive on
-   removal).
-2. **WP-07 — eval harness**: golden set (~150 questions), retrieval metrics (hit@5, MRR),
-   generation metrics via THX-01 judge, snapshots and deltas. This produces the report numbers.
-3. **Frontend/UX pass** — the owner is taking this; keep the contract: SSE event names
+   removal). Growing the corpus also makes the retrieval metrics meaningful again.
+2. **Generation eval** — once an LLM key works, run
+   `uv run python -m bloo.eval --suite generation` and record faithfulness, answer
+   relevance and citation precision. Re-run `scripts\smoke-wp03.ps1` for the 22/22
+   confirmation that the outage interrupted.
+3. **WP-08 — hardening + demo**: offline demo mode (cached answers when the LLM fails),
+   RAM/latency/index benchmarks, diagrams and the 90-second demo. This is the clean
+   workaround for the paused subscription.
+4. **Frontend/UX pass** — the owner is taking this; keep the contract: SSE event names
    `token` / `citations` / `done`, citation shape `{title, section_path, page_label, quote, url}`,
    and no PDF links.
 
@@ -155,9 +166,11 @@ py/bloo/core        config, db, migrations (runtime)
 py/bloo/parse       pdfium/docx/html/md -> blocks (runtime)
 py/bloo/ingest      chunk, queue, storage, pipeline, sync (runtime)
 py/bloo/rag         embed, store (hybrid), thx, prompt, llm, retrieve (runtime)
+py/bloo/eval        golden set, metrics, retrieval/generation suites, snapshots (runtime)
 py/bloo/api         FastAPI app + routes (runtime)
 py/bloo/worker.py   ingest loop (runtime)
 content/seed        demo corpus (markdown)
+eval/               golden.yaml, baseline.json, snapshots/
 scripts/            dev, start, upgrade, sync, smoke tests, pdfium, reset-db
 migrations/         LF only
 templates/          base, chat, admin, thx01
