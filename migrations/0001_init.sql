@@ -1,6 +1,6 @@
 -- Bloo AI · schema v1
 -- Postgres is the source of truth. pgvector holds the derived index.
--- Safe to re-run only through the migration runner (never by hand against prod).
+-- Safe to re-run only through sqlx migrations (never by hand against prod).
 
 CREATE EXTENSION IF NOT EXISTS vector;
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
