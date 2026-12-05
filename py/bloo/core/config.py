@@ -42,6 +42,8 @@ class Config(BaseSettings):
     llm_base_url: str = Field("https://api.openai.com/v1", validation_alias="LLM_BASE_URL")
     llm_api_key: str | None = Field(None, validation_alias="LLM_API_KEY")
     llm_model: str = Field("gpt-4o-mini", validation_alias="LLM_MODEL")
+    llm_max_tokens: int = Field(500, validation_alias="LLM_MAX_TOKENS")
+    llm_disable_thinking_raw: str = Field("0", validation_alias="LLM_DISABLE_THINKING")
 
     embed_model: str = Field(
         "BAAI/bge-small-en-v1.5", validation_alias="BLOO_EMBED_MODEL"
@@ -64,6 +66,10 @@ class Config(BaseSettings):
     @property
     def thx_citations(self) -> bool:
         return self.thx_citations_raw.strip() in ("1", "true", "True", "yes")
+
+    @property
+    def llm_disable_thinking(self) -> bool:
+        return self.llm_disable_thinking_raw.strip() in ("1", "true", "True", "yes")
 
     @property
     def decider(self) -> str:

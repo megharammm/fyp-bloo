@@ -17,6 +17,7 @@ from bloo.rag.thx import ThxClient
 
 MIN_SIMILARITY = 0.40
 MAX_CITATIONS = 4
+REFUSAL_MARKER = "find that in the campus documents"
 
 
 @dataclass(slots=True)
@@ -126,7 +127,7 @@ async def answer(
 
     user = user_prompt(question, prepared.chunks)
     answer_text = await llm.complete(SYSTEM_PROMPT, user)
-    refused = "couldn't find that in the campus documents" in answer_text
+    refused = is_refusal(answer_text)
 
     indices = used_indices(answer_text)
     if not indices:
@@ -158,6 +159,12 @@ async def answer(
         latency_ms=int((time.perf_counter() - started) * 1000),
         model=llm.model(),
     )
+
+
+def is_refusal(text: str) -> bool:
+    """Match the phrase, not the apostrophe: models emit both ' and ’."""
+
+    return REFUSAL_MARKER in text.lower()
 
 
 def used_indices(answer: str) -> list[int]:
