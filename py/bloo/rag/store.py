@@ -1,8 +1,8 @@
 """Hybrid retrieval against Postgres.
 
 Dense (pgvector cosine) and lexical (`tsvector`) candidates are fused with
-Reciprocal Rank Fusion in one SQL statement. The SQL is the same string as the
-Rust implementation; an ORM must not rewrite it.
+Reciprocal Rank Fusion in one SQL statement. The SQL is written out by hand and
+parameterised; an ORM must not rewrite it.
 """
 
 from __future__ import annotations

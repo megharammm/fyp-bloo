@@ -1,5 +1,6 @@
-# Bloo AI - API + worker in one image (UI + JSON API + ingest loop).# Devs run `uv run python -m bloo.api` on the host; this image is for the
-# demo/review build. The Rust crates are not part of the runtime image.
+# Bloo AI - API + worker in one image (UI + JSON API + ingest loop).
+# Devs run `uv run python -m bloo.api` on the host; this image is for the
+# demo/review build.
 
 FROM python:3.12-slim
 

@@ -1,8 +1,7 @@
 """Embedding providers.
 
-Default is local ONNX `BAAI/bge-small-en-v1.5` (384 dimensions), the same model
-and ONNX file as the Rust implementation. The remote OpenAI-compatible backend
-stays dormant behind `BLOO_EMBED_PROVIDER=openai`.
+Default is local ONNX `BAAI/bge-small-en-v1.5` (384 dimensions). The remote
+OpenAI-compatible backend stays dormant behind `BLOO_EMBED_PROVIDER=openai`.
 """
 
 from __future__ import annotations

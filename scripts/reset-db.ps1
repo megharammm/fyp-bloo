@@ -3,7 +3,7 @@
 #   scripts\reset-db.ps1          asks for confirmation
 #   scripts\reset-db.ps1 -Force   no prompt
 #
-# Use this if sqlx reports "migration N was previously applied but has been modified"
+# Use this if the migration runner reports "migration N was previously applied but has been modified"
 # (happens when line endings of a migration file change after it was applied), or when
 # you simply want a clean demo. It deletes documents, chunks, chat history and uploads.
 
@@ -26,7 +26,6 @@ if (-not $Force) {
 Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
     Where-Object { $_.Name -like 'python*' -and $_.CommandLine -match '(-m bloo\.(api|worker)|bloo\.api:app)' } |
     ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
-Get-Process bloo_api, worker -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 
 & docker exec blooai-db psql -U bloo -d blooai -v ON_ERROR_STOP=1 `
     -c "drop schema public cascade;" -c "create schema public;" 2>&1 | Select-Object -Last 3

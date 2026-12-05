@@ -4,8 +4,8 @@ Internal smart-campus assistant. Ask a question in plain English, get an answer 
 from published campus documents — with the exact sentence it came from.
 
 Runtime is Python 3.12+ (FastAPI + asyncpg + fastembed) with server-rendered Jinja
-templates. One Postgres. No Node, no vector service. The Rust crates are kept as the
-parity oracle and are no longer on the serving path.
+templates. One Postgres. No Node, no vector service, no Rust — Python is the only
+runtime in the repository.
 
 ```
 question ──► route ──► retrieve (dense + lexical) ──► rerank ──► generate ──► verify
@@ -119,7 +119,7 @@ and never run `docker system prune` — `D:\Trivya-Data-Pipeline` shares this ma
 | Routing / rerank / citations | HAL-X **THX-01** (typed decisions, ~10 ms) |
 | Generation | OpenAI-compatible chat API, streamed |
 | Queue | Postgres `SKIP LOCKED`, `python -m bloo.worker` |
-| Eval | ⬜ P7 · retrieval metrics + THX-01 faithfulness |
+| Eval | ✅ P7 · retrieval baseline + generation harness |
 
 Steady-state RAM ≈ 510 MB with API + worker (each holds an ONNX embedding session).
 
@@ -130,13 +130,13 @@ Steady-state RAM ≈ 510 MB with API + worker (each holds an ONNX embedding sess
 | Phase | State |
 |---|---|
 | P0 scaffold — workspace, schema, compose, UI shells, scripts | ✅ done |
-| P1 parsing (`bloo-parse`) | ✅ done |
+| P1 parsing (`py/bloo/parse`) | ✅ done |
 | P2 ingestion + queue | ✅ done |
 | P3 retrieval + THX-01 + chat | ✅ done |
 | P4 chat UI | ✅ done |
 | P5 admin console | ✅ done |
 | P6 crawler | ⬜ |
-| P7 eval | ⬜ |
+| P7 eval | ✅ harness + baseline (generation pending an LLM key) |
 | P8 hardening + demo | ⬜ |
 | Python runtime parity (port) | ✅ smokes 14/14 · 22/22 · 20/20 |
 
@@ -154,8 +154,8 @@ py/bloo/rag        embed · retrieve · thx · llm    ✅ runtime
 py/bloo/api        FastAPI app + routes            ✅ runtime
 py/bloo/worker.py  ingest loop                     ✅ runtime
 templates/         Jinja2 pages
-migrations/        schema (shared with the Rust oracle)
-crates/            Rust implementation — legacy parity oracle only
+migrations/        schema (plain SQL, applied by py/bloo/core/db.py)
+eval/              golden set, baseline, snapshots
 content/seed/      demo corpus (git LFS)
 data/              runtime files (gitignored)
 ```

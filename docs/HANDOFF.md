@@ -79,7 +79,7 @@ Without it, routing degrades and answers still work.
 ## Decisions worth remembering
 
 - **Python runtime.** FastAPI + Jinja2 + vanilla JS, `uv` + Python 3.12+.
-  The Rust crates are frozen as the parity oracle; they are not on the serving path.
+  Python is the only runtime in the repository; Rust was removed in December 2026.
 - **One Postgres.** pgvector + `tsvector` + RRF. No Redis, no Qdrant, no object store.
 - **THX-01 is an accelerator, not a dependency.** Self-hosted (`doofz/THX-01`, Apache-2.0),
   used for routing at query time; citation spans use a local sentence picker
@@ -95,19 +95,16 @@ Without it, routing degrades and answers still work.
 ## Things that bit us (don't repeat)
 
 1. **PowerShell 5.1 + native stderr.** `$ErrorActionPreference = 'Stop'` plus `2>&1` turns
-   cargo/psql progress lines into terminating errors. Never redirect native output; check
+   `uv`/psql progress lines into terminating errors. Never redirect native output; check
    `$LASTEXITCODE`.
 2. **Migrations must stay LF.** `.gitattributes` pins `*.sql text eol=lf`. CRLF checkouts change
-   the sqlx checksum and block startup.
-3. **Cargo does not watch `migrations/`.** `crates/bloo-core/build.rs` emits
-   `rerun-if-changed=../../migrations`; without it a new migration is silently skipped.
-4. **PDFium binds once per process.** Cache the `Pdfium` instance; rebinding fails with
+   the sha384 checksum and block startup.
+3. **PDFium binds once per process.** Cache the `Pdfium` instance; rebinding fails with
    `PdfiumLibraryBindingsAlreadyInitialized`.
-5. **OpenCode Go vs Console use different base paths.** Go key on the Console path returns
+4. **OpenCode Go vs Console use different base paths.** Go key on the Console path returns
    `402`, which looks like "no credits". `scripts\check-llm.ps1` diagnoses it.
-6. **Hash uniqueness must exclude archived rows.** Otherwise a changed or re-added file fails
+5. **Hash uniqueness must exclude archived rows.** Otherwise a changed or re-added file fails
    with a duplicate key (fixed in migration 0004).
-7. **`cargo run` is ambiguous** with two binaries; `default-run = "bloo_api"` is set.
 
 ---
 
@@ -160,11 +157,6 @@ py/bloo/ingest      chunk, queue, storage, pipeline, sync (runtime)
 py/bloo/rag         embed, store (hybrid), thx, prompt, llm, retrieve (runtime)
 py/bloo/api         FastAPI app + routes (runtime)
 py/bloo/worker.py   ingest loop (runtime)
-crates/bloo-core    config, db, models
-crates/bloo-parse   pdfium/docx/html/md -> blocks
-crates/bloo-ingest  chunk, queue, storage, pipeline, sync
-crates/bloo-rag     embed, store (hybrid), thx, prompt, llm, retrieve
-crates/bloo-api     Axum app + worker binary + templates
 content/seed        demo corpus (markdown)
 scripts/            dev, start, upgrade, sync, smoke tests, pdfium, reset-db
 migrations/         LF only
