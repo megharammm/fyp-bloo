@@ -102,6 +102,9 @@ uv run python -m bloo.eval --suite retrieval --update-baseline
 uv run python -m bloo.eval --suite retrieval --check
 ```
 
+CI runs the same retrieval gate on every pull request against a pgvector service,
+seeding the 18-document corpus first.
+
 Each run writes `eval/snapshots/<suite>-<utc>.json` and prints a
 `metric  previous → current  Δ` table. Baseline targets: **hit@5 ≥ 0.85**, **MRR ≥ 0.7**.
 
