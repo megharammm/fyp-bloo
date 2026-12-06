@@ -126,8 +126,10 @@ try {
     Write-Host "`n== B. list, detail, chunks ==" -ForegroundColor Cyan
     $all = Api '/api/admin/documents'
     Check 'list returns total' ($all.total -eq $expected) "total=$($all.total) expected=$expected"
-    $filtered = Api '/api/admin/documents?status=ready&q=hostel'
-    Check 'filters narrow the list' ($filtered.total -eq 1 -and $filtered.documents[0].title -eq 'hostel.md') "total=$($filtered.total)"
+    # "hostel" now matches both hostel.md and hostel_rules.md, so filter on a
+    # unique name instead of relying on the corpus staying small.
+    $filtered = Api '/api/admin/documents?status=ready&q=library'
+    Check 'filters narrow the list' ($filtered.total -eq 1 -and $filtered.documents[0].title -eq 'library.md') "total=$($filtered.total)"
 
     $feesId = (Sql "select id from documents where source_path like '%fees.md';")
     $detail = Api "/api/admin/documents/$feesId"
@@ -209,7 +211,7 @@ finally {
 }
 
 $expectedChecks = 20
-$failed = ($results | Where-Object { -not $_.Ok }).Count
+$failed = @($results | Where-Object { -not $_.Ok }).Count
 if ($results.Count -ne $expectedChecks) {
     Write-Host "  incomplete: ran $($results.Count) of $expectedChecks checks" -ForegroundColor Red
     $failed++
