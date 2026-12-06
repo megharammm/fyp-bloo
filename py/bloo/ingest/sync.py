@@ -151,6 +151,24 @@ async def sync_content(pool: asyncpg.Pool, cfg: Config) -> SyncReport:
             report.changed += 1
             report.queued += 1
         else:
+            # The same bytes may already exist as an upload or under an older
+            # path. Adopt that live document instead of inserting a duplicate;
+            # the unique index on file_hash is deliberate.
+            existing = await pool.fetchval(
+                "select id from documents "
+                "where file_hash = $1 and status <> 'archived' limit 1",
+                stored.hash,
+            )
+            if existing is not None:
+                await pool.execute(
+                    "update documents set source_path = $2, updated_at = now() "
+                    "where id = $1",
+                    existing,
+                    rel,
+                )
+                report.unchanged += 1
+                continue
+
             previous = await pool.fetchval(
                 "select coalesce(max(version), 0) from documents where source_path = $1",
                 rel,
