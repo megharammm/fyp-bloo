@@ -16,8 +16,10 @@ Everything below is binding. Read `PLAYBOOK.md` before touching code.
 6. **Nothing is answerable until `documents.status = 'published'`.** The `searchable_chunks`
    view is the only read path for retrieval.
 7. **No secrets in git.** `.env` is ignored. Use `.env.example` for shape only.
-8. **Never push to `main`.** Work on `wp-<n>-<slug>`, open a PR, owner reviews, squash merge.
-   No force-push on a branch under review. Never merge your own PR.
+8. **Never push to `main`.** Work on `wp-<n>-<slug>` and open a PR. The repository owner
+   (`megharammm`) reviews and squash-merges every PR. Agents must never merge — including
+   with `--admin` — unless the owner explicitly authorizes that specific merge in the
+   current session. No force-push on a branch under review.
 
 ## Before you write code
 
