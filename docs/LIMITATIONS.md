@@ -3,7 +3,7 @@
 This page owns the gaps instead of hiding them. Each item says what is missing,
 why it matters, and what the workaround is today.
 
-_Last updated: 2026-12-05._
+_Last updated: 2026-12-06._
 
 ## Product scope
 
@@ -46,11 +46,16 @@ _Last updated: 2026-12-05._
 
 ## Retrieval and answering
 
-- **The demo corpus is tiny.** Five documents and 26 chunks make `hit@5` look
-  perfect: with so few chunks, almost everything is in the top five. Treat the
-  retrieval score as a smoke signal, not a benchmark. The golden set is being
-  grown beyond the 20 starter questions before the number is quoted in the
-  report.
+- **The demo corpus is small.** Eighteen documents and 106 chunks still make
+  `hit@5` look perfect: with so few chunks, almost everything is in the top five.
+  Treat the retrieval score as a smoke signal, not a benchmark. The 150-question
+  golden set is written by the team against the same corpus, so it measures
+  regressions rather than the distribution of real student questions.
+- **hit@5 is document-level, the prompt is chunk-level.** The generator sees
+  only the top four chunks. A document can rank in the top five while the chunk
+  that actually answers the question is not in the prompt; the model then
+  refuses a question the corpus can answer. One of the 150 golden questions
+  fails exactly this way.
 - **No cross-encoder reranker.** Dense and lexical candidates are fused with
   Reciprocal Rank Fusion in one SQL statement. RRF is cheap and robust, but it
   cannot re-read a passage the way a cross-encoder can. A reranker is the first
@@ -98,9 +103,10 @@ _Last updated: 2026-12-05._
 
 ## Evaluation
 
-- **The golden set is a starter set.** It began with 20 questions across five
-  documents. The target is 150 questions with a 60/30/10 lookup / procedure /
-  refusal mix; until that lands, generation metrics have wide error bars.
+- **The golden set is self-authored.** It has 150 questions with a 60/30/10
+  lookup / procedure / refusal mix, but the team wrote both the corpus and the
+  questions. It is a regression gate; real student questions will be harder and
+  more varied, so generation metrics still have wide error bars.
 - **Generation scoring is partly automatic.** Faithfulness uses THX-01 when
   available and lexical overlap otherwise; relevance is an embedding-similarity
   proxy. Neither replaces a human reading the answers.

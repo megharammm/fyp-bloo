@@ -151,20 +151,22 @@ async def run(runs: int, base_url: str) -> dict[str, Any]:
             await prepare(pool, cfg, embedder, thx, question)
             phases["prepare"].append((time.perf_counter() - started) * 1000)
 
-        http_questions = QUESTIONS[:3]
+        # All eight questions give a 24-sample tail at the default runs=3.
+        # Count each request once: the server-reported first_token_ms is the
+        # same measurement as the client-side one and would double-weight an
+        # outlier.
+        http_questions = QUESTIONS
         first_token: list[float] = []
         total: list[float] = []
         async with httpx.AsyncClient(timeout=180.0) as client:
             for question in http_questions:
                 for _ in range(max(1, min(runs, 3))):
-                    first, elapsed, done = await _sse_once(
+                    first, elapsed, _done = await _sse_once(
                         client, f"{base_url.rstrip('/')}/api/chat", question
                     )
                     if first is not None:
                         first_token.append(first)
                     total.append(elapsed)
-                    if done is not None and done.get("first_token_ms"):
-                        first_token.append(float(done["first_token_ms"]))
 
         return {
             "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

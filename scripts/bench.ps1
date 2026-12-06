@@ -111,6 +111,15 @@ $idleDb = Container-MB 'blooai-db'
 $idleApp = Container-MB 'blooai-app'
 $idleLocal = Local-MB
 
+# Index size of the shipped corpus, measured before the stress re-ingest.
+# Re-ingest creates a new document version and archives the old one, so
+# pg_total_relation_size('chunks') afterwards counts both copies and would
+# overstate what a fresh demo actually stores.
+$indexParts = (Sql "select pg_total_relation_size('chunks'), pg_total_relation_size('documents'), pg_database_size(current_database());") -split '\|'
+$chunksBytes = [long]$indexParts[0]
+$documentsBytes = [long]$indexParts[1]
+$databaseBytes = [long]$indexParts[2]
+
 # -- peak RAM during a full re-ingest --------------------------------------
 $peakDb = $idleDb; $peakApp = $idleApp; $peakApi = $idleLocal.Api; $peakWorker = $idleLocal.Worker
 $ingestSeconds = $null
@@ -200,9 +209,9 @@ $tt = $bench.http_ms.total
 $latencyRows += "| first token (SSE) | $($ft.p50) | $($ft.p95) | $($ft.min) | $($ft.max) |"
 $latencyRows += "| total (SSE) | $($tt.p50) | $($tt.p95) | $($tt.min) | $($tt.max) |"
 
-$chunksMB = [math]::Round($bench.index.chunks_bytes / 1MB, 2)
-$docsMB = [math]::Round($bench.index.documents_bytes / 1MB, 2)
-$dbMB = [math]::Round($bench.index.database_bytes / 1MB, 2)
+$chunksMB = [math]::Round($chunksBytes / 1MB, 2)
+$docsMB = [math]::Round($documentsBytes / 1MB, 2)
+$dbMB = [math]::Round($databaseBytes / 1MB, 2)
 
 $template = @'
 # Benchmarks
@@ -215,7 +224,7 @@ Measured on the local demo stack. Every number below was produced by
 - Host: __HOSTCPU__, __HOSTRAM__ GB RAM
 - Corpus: __DOCS__ published documents, __CHUNKS__ chunks
 - LLM: __MODEL__ via NVIDIA NIM (network latency dominates first token)
-- Runs: __RUNS__ samples per question for route/embed/retrieve/prompt, 3 questions x __SSERUNS__ samples for SSE
+- Runs: __RUNS__ samples per question for route/embed/retrieve/prompt, 8 questions x __SSERUNS__ samples for SSE
 __INGEST__
 
 ## RAM
@@ -249,6 +258,10 @@ included in `retrieve` rather than reported as a separate row.
 | `chunks` (table + indexes + TOAST) | __CHUNKSMB__ MB |
 | `documents` (table + indexes + TOAST) | __DOCSMB__ MB |
 | Whole database | __DBMB__ MB |
+
+Index size is measured on the seeded corpus before the re-ingest stress pass,
+so it describes the demo database, not the temporary duplicate versions that
+re-ingest leaves behind.
 
 ## Notes
 

@@ -51,6 +51,22 @@ If `/health` says `llm_configured: false`, `.env` is missing `LLM_API_KEY`.
 If answers refuse everything, check that the documents are `published` and the
 worker is running (`scripts\start.ps1` starts both).
 
+## Fresh-clone acceptance
+
+Measured on 2026-12-06 with the database volume removed first:
+
+```text
+clone            1.7 s
+upgrade.ps1     84.3 s   (warm Docker layer cache; includes 18-doc seed)
+first answer     1.4 s   (live NIM, 1 citation)
+total           85.7 s
+```
+
+The first answer was "The hostel fee is Rs 48,000 per semester, payable before
+15 August 2026 [1]." with one citation and `route=lookup`. A cold image build
+adds a few minutes for the base image and Python wheels; the 10-minute budget
+still holds.
+
 ## Reset between rehearsals
 
 ```powershell
