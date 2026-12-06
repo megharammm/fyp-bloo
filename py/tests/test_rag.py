@@ -4,6 +4,7 @@ from bloo.rag.prompt import REFUSAL, build_context, sanitize, user_prompt
 from bloo.rag.retrieve import (
     chunk_body,
     citation_for,
+    is_refusal,
     pick_quote,
     used_indices,
 )
@@ -102,3 +103,16 @@ def test_refusal_text_is_stable():
     assert REFUSAL == (
         "I couldn't find that in the campus documents. Please check with the admin office."
     )
+
+
+def test_is_refusal_accepts_a_typographic_apostrophe():
+    assert is_refusal('I couldn\u2019t find that in the campus documents. Please check with the admin office.')
+
+
+def test_is_refusal_accepts_the_expanded_contraction():
+    assert is_refusal('I could not find that in the campus documents.')
+
+
+def test_is_refusal_rejects_a_grounded_answer():
+    assert not is_refusal('The hostel fee is Rs 48,000 per semester [1].')
+

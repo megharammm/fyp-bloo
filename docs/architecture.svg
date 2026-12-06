@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" role="img" aria-labelledby="title desc">
+  <title id="title">Bloo AI architecture</title>
+  <desc id="desc">Browser talks to a FastAPI service over HTTP and SSE. The API reads Postgres with pgvector, calls NVIDIA NIM for chat completions, and optionally calls a THX-01 sidecar for routing and faithfulness. A worker claims ingest jobs from Postgres and reads files from content and data.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c8cff"/>
+    </marker>
+    <marker id="arrow-dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b93a7"/>
+    </marker>
+    <style>
+      .bg { fill: #0f1117; }
+      .box { fill: #171a22; stroke: #2a3040; stroke-width: 1.5; rx: 10; }
+      .box-accent { fill: #171a22; stroke: #57d9a3; stroke-width: 1.5; rx: 10; }
+      .box-warm { fill: #171a22; stroke: #e8c46b; stroke-width: 1.5; rx: 10; }
+      .h { fill: #f2f4f8; font: 600 15px ui-sans-serif, system-ui, sans-serif; }
+      .t { fill: #c7ccd8; font: 12px ui-sans-serif, system-ui, sans-serif; }
+      .m { fill: #8b93a7; font: 11px ui-sans-serif, system-ui, sans-serif; }
+      .tag { fill: #7c8cff; font: 600 10px ui-monospace, SFMono-Regular, monospace; letter-spacing: 0.08em; }
+      .edge { stroke: #7c8cff; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .edge-dim { stroke: #8b93a7; stroke-width: 1.4; fill: none; stroke-dasharray: 5 4; marker-end: url(#arrow-dim); }
+      .label { fill: #9aa3b5; font: 11px ui-monospace, SFMono-Regular, monospace; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1100" height="640" rx="14"/>
+
+  <!-- Browser -->
+  <rect class="box" x="40" y="48" width="220" height="120"/>
+  <text class="tag" x="56" y="72">CLIENT</text>
+  <text class="h" x="56" y="96">Browser</text>
+  <text class="t" x="56" y="118">Chat UI (Jinja2 + JS)</text>
+  <text class="t" x="56" y="136">Admin console</text>
+  <text class="m" x="56" y="156">SSE: token, citations, done</text>
+
+  <!-- API -->
+  <rect class="box-accent" x="420" y="48" width="260" height="150"/>
+  <text class="tag" x="436" y="72">PYTHON</text>
+  <text class="h" x="436" y="96">FastAPI service</text>
+  <text class="t" x="436" y="118">/api/chat  /api/search</text>
+  <text class="t" x="436" y="136">/api/admin/*  /health</text>
+  <text class="m" x="436" y="158">retrieve → prompt → generate</text>
+  <text class="m" x="436" y="176">citation = verbatim quote</text>
+
+  <!-- NIM -->
+  <rect class="box" x="840" y="48" width="220" height="110"/>
+  <text class="tag" x="856" y="72">PROVIDER</text>
+  <text class="h" x="856" y="96">NVIDIA NIM</text>
+  <text class="t" x="856" y="118">minimax-m3.1-flash</text>
+  <text class="m" x="856" y="138">OpenAI-compatible API</text>
+
+  <!-- THX -->
+  <rect class="box-warm" x="420" y="470" width="260" height="120"/>
+  <text class="tag" x="436" y="494">OPTIONAL</text>
+  <text class="h" x="436" y="518">THX-01 sidecar</text>
+  <text class="t" x="436" y="540">route: fees / hostel / exams</text>
+  <text class="t" x="436" y="558">faithfulness + excerpt</text>
+  <text class="m" x="436" y="578">127.0.0.1:8095, CPU</text>
+
+  <!-- Postgres -->
+  <rect class="box" x="840" y="250" width="220" height="210"/>
+  <text class="tag" x="856" y="274">STORAGE</text>
+  <text class="h" x="856" y="298">Postgres 16</text>
+  <text class="t" x="856" y="320">pgvector + tsvector</text>
+  <text class="t" x="856" y="342">documents  chunks</text>
+  <text class="t" x="856" y="360">jobs  messages  citations</text>
+  <text class="t" x="856" y="378">app_settings</text>
+  <text class="m" x="856" y="400">searchable_chunks view</text>
+  <text class="m" x="856" y="418">HNSW + GIN indexes</text>
+  <text class="m" x="856" y="440">port 27432</text>
+
+  <!-- Worker -->
+  <rect class="box" x="420" y="270" width="260" height="120"/>
+  <text class="tag" x="436" y="294">PYTHON</text>
+  <text class="h" x="436" y="318">Worker</text>
+  <text class="t" x="436" y="340">claim job → parse → chunk</text>
+  <text class="t" x="436" y="358">embed → status ready</text>
+  <text class="m" x="436" y="378">SKIP LOCKED queue, no Redis</text>
+
+  <!-- Files -->
+  <rect class="box" x="40" y="270" width="220" height="120"/>
+  <text class="tag" x="56" y="294">FILES</text>
+  <text class="h" x="56" y="318">content/ + data/</text>
+  <text class="t" x="56" y="340">content/seed/*.md</text>
+  <text class="t" x="56" y="358">data/raw, data/uploads</text>
+  <text class="m" x="56" y="378">hash-addressed copies</text>
+
+  <!-- Edges -->
+  <path class="edge" d="M 260 92 L 410 92"/>
+  <text class="label" x="276" y="82">HTTP / SSE</text>
+
+  <path class="edge" d="M 680 100 L 830 100"/>
+  <text class="label" x="696" y="90">chat completions</text>
+
+  <path class="edge" d="M 680 176 L 830 268"/>
+  <text class="label" x="700" y="230">SQL (asyncpg)</text>
+
+  <path class="edge" d="M 550 198 L 550 260"/>
+  <text class="label" x="560" y="234">enqueue</text>
+
+  <path class="edge" d="M 680 300 L 830 300"/>
+  <text class="label" x="700" y="290">claim / write chunks</text>
+
+  <path class="edge-dim" d="M 420 330 L 270 330"/>
+  <text class="label" x="300" y="320">read files</text>
+
+  <path class="edge-dim" d="M 550 390 L 550 460"/>
+  <text class="label" x="560" y="430">route / excerpt</text>
+
+  <path class="edge-dim" d="M 260 168 L 420 200"/>
+  <text class="label" x="282" y="196">admin API</text>
+
+  <!-- Legend -->
+  <text class="m" x="40" y="616">Solid: request path. Dashed: optional or file access. The API and worker share one Postgres; there is no Redis, no vector service and no object store.</text>
+</svg>

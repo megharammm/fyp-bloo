@@ -16,7 +16,14 @@ from bloo.rag.offline import OFFLINE_MODEL, CachedAnswer
 from bloo.rag.offline import enabled as offline_enabled
 from bloo.rag.offline import lookup as cached_answer
 from bloo.rag.prompt import SYSTEM_PROMPT, user_prompt
-from bloo.rag.retrieve import answer, citation_for, pick_quote, prepare, used_indices
+from bloo.rag.retrieve import (
+    answer,
+    citation_for,
+    is_refusal,
+    pick_quote,
+    prepare,
+    used_indices,
+)
 from bloo.rag.store import hybrid_search
 from bloo.rag.thx import ThxClient
 
@@ -367,15 +374,20 @@ async def _stream_chat(state: AppState, question: str):
                 yield event
             return
 
-        indices = used_indices(full)
-        if not indices:
-            indices = list(range(min(len(prepared.chunks), 2)))
-        indices = [index for index in indices if index < len(prepared.chunks)][:4]
-
-        citations = [
-            citation_for(prepared.chunks[index], pick_quote(prepared.chunks[index].text, question))
-            for index in indices
-        ]
+        refused = is_refusal(full)
+        citations: list[dict] = []
+        if not refused:
+            indices = used_indices(full)
+            if not indices:
+                indices = list(range(min(len(prepared.chunks), 2)))
+            indices = [index for index in indices if index < len(prepared.chunks)][:4]
+            citations = [
+                citation_for(
+                    prepared.chunks[index],
+                    pick_quote(prepared.chunks[index].text, question),
+                )
+                for index in indices
+            ]
         yield _sse("citations", {"citations": citations})
 
         message_id = await _persist_exchange(
@@ -392,7 +404,7 @@ async def _stream_chat(state: AppState, question: str):
             {
                 "latency_ms": int((time.perf_counter() - started) * 1000),
                 "first_token_ms": first_token_ms,
-                "refused": False,
+                "refused": refused,
                 "message_id": str(message_id) if message_id else None,
             },
         )

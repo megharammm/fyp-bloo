@@ -45,7 +45,14 @@ async def run() -> None:
                     int((time.perf_counter() - started) * 1000),
                 )
             except Exception as error:
-                retry = await queue.fail(pool, job["id"], str(error))
+                try:
+                    retry = await queue.fail(pool, job["id"], str(error))
+                except Exception as fail_error:
+                    # A failure while recording a failure must not kill the worker.
+                    retry = None
+                    log.error(
+                        "could not record failure job=%s error=%s", job["id"], fail_error
+                    )
                 log.warning(
                     "job failed job=%s retry=%s error=%s", job["id"], retry, error
                 )
