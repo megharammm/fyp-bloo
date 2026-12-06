@@ -1,6 +1,6 @@
 # Bloo AI — handoff
 
-Last updated: 2026-12-05 (main) · Python-only stack merged; GitHub reports Python
+Last updated: 2026-12-06 (main) · WP-07 + WP-08 merged; Python-only stack
 
 Read this first, then `PLAYBOOK.md` for the work packages. This file is the short version:
 what exists, how to run it, what bit us, what is next.
@@ -17,28 +17,31 @@ what exists, how to run it, what bit us, what is next.
 | P3 retrieval + chat API | ✅ | smoke 22/22 |
 | P4 chat UI | ✅ | streaming, citations, feedback, a11y pass |
 | P5 admin console | ✅ | smoke 20/20 |
-| Python port | ✅ | runtime on 27810: WP-02 14/14, WP-05 20/20; WP-03 22/22 on 27811 pre-outage |
+| Python port | ✅ | runtime on 27810: WP-02 14/14, WP-03 22/22, WP-05 20/20 |
 | Rust removal | ✅ | 0 `.rs` files; `Cargo.toml`/`Cargo.lock`/`crates/` gone |
-| GitHub language | ✅ | Python 59.4% (210,285 B), no Rust; primary language `Python` |
+| GitHub language | ✅ | primary language `Python`, no Rust (Linguist refreshes asynchronously) |
 | P6 crawler | ✅ | 20-page acceptance in `py/tests/test_crawl.py`; robots denial returns 400 |
-| P7 eval harness | ✅ retrieval · ⏳ generation | retrieval baseline: hit@5 1.0, MRR 1.0, refusal 0.80 (20 questions); generation suite waits on an LLM key |
+| P7 eval harness | ✅ | 150 questions: retrieval hit@5 1.00, MRR 0.95, 1.8 s; generation refusal 0.993, faithfulness 0.86, relevance 0.81, citation 1.00 |
+| P8 hardening + demo | ✅ | offline mode, measured benchmarks, diagrams, 8 screenshots, fresh clone 86 s |
 
-**Python tests:** 68 passed · **ruff:** clean · **pyright:** 0 errors · **CI:** Python gate
-(green on `60c3ab2`, run 47506534628).
+**Python tests:** 80 passed · **ruff:** clean · **pyright:** 0 errors · **CI:** `gate`
+and `retrieval gate` (green on `30bf618`).
 
-GitHub now reports **Python 59.4%** (210,285 bytes) and **no Rust**; the repository's
-primary language is Python.
+GitHub reports **Python** as the primary language and **no Rust**. The language job is
+asynchronous; check the `languages` API if the bar looks stale after a large merge.
 
-Current corpus: 5 published documents, 26 chunks (the five `content/seed/*.md` files).
+Current corpus: 18 published documents, 106 chunks, all in `content/seed/`
+(`README.md` and `manifest.json` are excluded).
 
-> **LLM path paused (2026-12-05).** The Go subscription is parked (`403`), the Console
-> balance is empty (`402`), and OpenCode free models are client-only: a direct API call
-> returns `429 FreeUsageLimitError`. `/api/chat` therefore returns 502 until a paid key is
-> configured. Retrieval and the whole eval retrieval suite are unaffected.
+> **Chat model.** Any OpenAI-compatible endpoint works. The demo uses NVIDIA NIM
+> (`LLM_BASE_URL=https://integrate.api.nvidia.com/v1`,
+> `LLM_MODEL=minimaxai/minimax-m3.1-flash`, `LLM_DISABLE_THINKING=1`). The free tier is
+> 40 rpm, so one answer can occasionally wait out a `Retry-After`; the client retries
+> 429/503 and empty answers. `scripts\check-llm.ps1` verifies the trio.
 
-> **PRs:** #23 (Python runtime), #27 (eval harness + Rust removal + crawler),
-> #28 (final handoff), #29 (Linguist rule), and #30 (Python docstring) are merged.
-> #22/#24/#25/#26 were closed as superseded. No PRs are open.
+> **PRs:** #31 (handoff language state), #32 (owner-authorized merge rule) and #34
+> (WP-07 + WP-08) are merged; #33 (NIM client) is contained in #34 and closed as
+> superseded. No PRs are open.
 
 ---
 
@@ -95,16 +98,22 @@ reason instead of crashing.
 
 ## Measured numbers (for the report)
 
+Full p50/p95/min/max, methodology and raw JSON: **`docs/BENCHMARKS.md`**.
+
 | Metric | Value |
 |---|---|
-| search (embed + hybrid RRF) | 11 ms avg / 12 ms p95, Python on 27810 |
-| answer p95 (WP-03 smoke, Python) | 5.33 s |
-| THX-01 route (CPU) | 96 ms |
-| THX-01 choice+number+cite+excerpt | 4.99 s |
+| embed p95 | 11.7 ms |
+| retrieve p95 (dense + lexical + RRF, no separate rerank) | 8.1 ms |
+| prepare p95 (concurrent route + retrieve) | 609.5 ms |
+| route p50 / p95 (THX-01) | 546.3 / 614.4 ms |
+| first token p50 / p95 (SSE, NIM) | 1.72 / 30.42 s |
+| total p50 / p95 (SSE, NIM) | 2.17 / 33.69 s |
+| RAM idle / during ingest | 592.9 / 593.0 MB (Postgres 47.7, app 545.2) |
+| index size | chunks 0.77 MB, documents 0.19 MB, database 9.04 MB |
+| re-ingest | 8.2 s for 18 documents / 106 chunks |
+| eval retrieval | 1.8 s for 150 questions |
+| eval generation | 801 s for 150 questions (LLM-bound) |
 | chunk size | avg 265 / max 448 tokens (cap 600) |
-| RAM | ~509 MB with API + worker (each holds an ONNX session) |
-| eval retrieval suite | 324 ms for 20 questions, after the embedding model loads |
-| eval baseline | hit@5 1.0 · recall@10 1.0 · MRR 1.0 · refusal accuracy 0.80 (5 docs / 26 chunks) |
 
 ---
 
@@ -121,6 +130,17 @@ reason instead of crashing.
 - **Ports are frozen:** Postgres `27432`, app `27810`, THX sidecar `27812`. Compose project
   `blooai`. Never touch `D:\Trivya-Data-Pipeline`.
 - **Nothing is answerable until `published`.** Retrieval reads `searchable_chunks` only.
+- **The chat model is an OpenAI-compatible endpoint.** NIM + MiniMax needs
+  `LLM_DISABLE_THINKING=1` (sent as `chat_template_kwargs.thinking=false`), otherwise the
+  model spends the token budget on hidden reasoning and returns an empty answer.
+- **Offline demo is explicit, never silent.** `app_settings.offline_demo` serves ten
+  hand-checked answers with `meta.offline=true`, `model="offline-cache"` and an amber
+  badge; uncached questions still return HTTP 502.
+- **The eval gate is real.** `bloo.eval --suite retrieval --check` exits 1 when hit@5
+  drops by more than 0.05. CI seeds and publishes the 18-document corpus first.
+- **Benchmarks are measured, never estimated.** `scripts\bench.ps1` writes
+  `docs/BENCHMARKS.md`; RRF lives inside the retrieval SQL, so there is no separate
+  rerank row.
 - **Crawl identity is `(source_id, canonical_url)`.** `documents.file_hash` is the
   sha256 of the normalised text, so navigation/script changes do not bump a version.
   Migration 0005 relaxes the live hash guard for crawl rows; uploads and `content/`
@@ -149,6 +169,12 @@ reason instead of crashing.
    normal pushes. It only refreshed after a default-branch toggle with a push on the
    new default branch, then restoring `main`. Check `Last-Modified` before trusting
    the language bar.
+8. **PowerShell `>` writes UTF-16.** `git show ... > eval/baseline.json` wrote UTF-16LE
+   with a BOM; the eval reads UTF-8, so the CI gate crashed before printing the check.
+   Use `Set-Content -Encoding utf8` or write the file through Python.
+9. **A free-tier `Retry-After` tail is not a regression.** One 429 with a 15 s
+   `Retry-After` pushes an answer past 12 s. The WP-03 p95 budget is 20 s for six
+   samples so provider noise does not fail the oracle.
 
 ---
 
@@ -165,14 +191,15 @@ scripts\smoke-wp03.ps1 -BaseUrl http://127.0.0.1:27810 -UseRunning
 scripts\smoke-wp02.ps1 -BaseUrl http://127.0.0.1:27810 -UseRunning
 ```
 
-Each resets the database and leaves a mutated corpus. Afterwards restore the demo state:
+Each resets the database and leaves a mutated corpus. Afterwards restore the demo state
+with the same one-command seed that `upgrade.ps1` uses:
 
 ```powershell
-# start API + worker, then
-curl -X POST localhost:27810/api/admin/sync
-# publish everything that is ready
-docker exec blooai-db psql -U bloo -d blooai -c "update documents set status='published' where status='ready';"
+scripts\seed.ps1
 ```
+
+It syncs `content/`, waits for the worker, publishes only `source_path like 'seed/*'`
+and prints the final 18 documents / 106 chunks.
 
 If startup fails with a migration checksum error: `scripts\reset-db.ps1` (type `RESET`),
 then sync again.
@@ -181,13 +208,12 @@ then sync again.
 
 ## Next session
 
-1. **Generation eval** — once an LLM key works, run
-   `uv run python -m bloo.eval --suite generation` and record faithfulness, answer
-   relevance and citation precision. Re-run `scripts\smoke-wp03.ps1` for the 22/22
-   confirmation that the outage interrupted.
-2. **WP-08 — hardening + demo**: offline demo mode (cached answers when the LLM fails),
-   RAM/latency/index benchmarks, diagrams and the 90-second demo. This is the clean
-   workaround for the paused subscription.
+1. **Rehearse the demo** — follow `docs/DEMO.md`; the preflight warms the model, verifies
+   THX-01 and turns offline mode off. Pull the network cable to prove the cached-answer
+   path.
+2. **Own the gaps** — `docs/LIMITATIONS.md` lists what is deliberately out of scope:
+   single admin, English-only, no OCR, no ACL, pypdfium2 table fidelity, free-tier
+   latency tail. Do not hide them in the report.
 3. **Frontend/UX pass** — the owner is taking this; keep the contract: SSE event names
    `token` / `citations` / `done`, citation shape `{title, section_path, page_label, quote, url}`,
    and no PDF links.
@@ -200,13 +226,14 @@ then sync again.
 py/bloo/core        config, db, migrations (runtime)
 py/bloo/parse       pdfium/docx/html/md -> blocks (runtime)
 py/bloo/ingest      chunk, queue, storage, pipeline, sync, crawl (runtime)
-py/bloo/rag         embed, store (hybrid), thx, prompt, llm, retrieve (runtime)
-py/bloo/eval        golden set, metrics, retrieval/generation suites, snapshots (runtime)
+py/bloo/rag         embed, store (hybrid), thx, prompt, llm, retrieve, offline (runtime)
+py/bloo/eval        golden set, metrics, retrieval/generation/bench suites, snapshots (runtime)
 py/bloo/api         FastAPI app + routes (runtime)
 py/bloo/worker.py   ingest loop (runtime)
-content/seed        demo corpus (markdown)
-eval/               golden.yaml, baseline.json, snapshots/
-scripts/            dev, start, upgrade, sync, smoke tests, pdfium, reset-db
+content/seed        18 demo documents (markdown; README/manifest excluded)
+docs/               BENCHMARKS, DEMO, LIMITATIONS, diagrams, screenshots, HANDOFF
+eval/               golden.yaml (150), baseline.json, snapshots/
+scripts/            dev, start, upgrade, seed, bench, smoke tests, pdfium, reset-db
 migrations/         LF only
 templates/          base, chat, admin, thx01
 static/             app.css, admin.js
