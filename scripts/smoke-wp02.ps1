@@ -86,7 +86,9 @@ if ($pdfs.Count -lt $Count) { throw "need $Count PDFs in $PdfDir, found $($pdfs.
 
 Write-Host "`n== reset ==" -ForegroundColor Cyan
 Sql "truncate table chunks, jobs, documents restart identity cascade;" | Out-Null
-Get-ChildItem 'data\raw' -File -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+Get-ChildItem 'data\raw' -File -ErrorAction SilentlyContinue |
+    Where-Object { $_.Name -ne '.gitkeep' } |
+    Remove-Item -Force -ErrorAction SilentlyContinue
 Write-Host '  database and data/raw cleared' -ForegroundColor DarkGray
 
 if (-not $KeepRunning -and -not $UseRunning) {

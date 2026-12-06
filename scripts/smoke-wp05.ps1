@@ -71,7 +71,9 @@ function Wait-Jobs([int]$Seconds = 120) {
 
 Write-Host "`n== reset ==" -ForegroundColor Cyan
 Sql "truncate table chunks, jobs, documents restart identity cascade;" | Out-Null
-Get-ChildItem 'data\raw' -File -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+Get-ChildItem 'data\raw' -File -ErrorAction SilentlyContinue |
+    Where-Object { $_.Name -ne '.gitkeep' } |
+    Remove-Item -Force -ErrorAction SilentlyContinue
 
 # Mirror the sync scanner: supported extensions, minus README/manifest/dotfiles.
 # The count is derived, not hardcoded, so adding seed documents does not break
