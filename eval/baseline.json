@@ -1,15 +1,28 @@
 {
   "retrieval": {
-    "created_at": "2026-12-05T07:24:21+00:00",
+    "created_at": "2026-12-06T07:34:31+00:00",
     "corpus": {
-      "documents": 5,
-      "chunks": 26
+      "documents": 18,
+      "chunks": 106
     },
     "metrics": {
       "hit@5": 1.0,
       "recall@10": 1.0,
-      "mrr": 1.0,
-      "refusal_accuracy": 0.8
+      "mrr": 0.9496296296296295,
+      "refusal_accuracy": 0.9
+    }
+  },
+  "generation": {
+    "created_at": "2026-12-06T07:55:36+00:00",
+    "corpus": {
+      "documents": 18,
+      "chunks": 106
+    },
+    "metrics": {
+      "refusal_accuracy": 0.9933333333333333,
+      "faithfulness": 0.857944776119403,
+      "answer_relevance": 0.8135452231843656,
+      "citation_precision": 1.0
     }
   }
 }

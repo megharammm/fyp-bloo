@@ -10,3 +10,6 @@
 # Python is the only runtime. Keep it in the language bar explicitly so an old
 # Linguist cache cannot keep reporting the removed Rust tree.
 *.py linguist-detectable=true
+# Content is hashed byte for byte by the sync command. A CRLF checkout on
+# Windows would look like a new version, so keep the corpus LF everywhere.
+content/** text eol=lf

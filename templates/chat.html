@@ -105,6 +105,10 @@ function renderFeedback(messageId) {
     '<span class="fb-note small muted"></span></div>';
 }
 
+function offlineBadge() {
+  return '<p class="offline-badge" role="status">Offline demo answer — the language model was unreachable. This reply is cached, not generated.</p>';
+}
+
 function metaNote(ms) {
   if (!ms) return '';
   return '<p class="meta-note muted small">' + Math.round(ms) + ' ms to first token</p>';
@@ -145,7 +149,8 @@ async function askJson(question, bubble) {
   });
   const j = await res.json();
   if (!res.ok) throw new Error(j.error || ('HTTP ' + res.status));
-  bubble.innerHTML = render(j.answer) +
+  const offline = j.meta && j.meta.offline ? offlineBadge() : '';
+  bubble.innerHTML = offline + render(j.answer) +
     renderCitations(j.citations) +
     renderFeedback(j.message_id);
   scrollDown();
@@ -165,7 +170,7 @@ async function ask(question) {
   stopBtn.classList.remove('hidden');
   sendBtn.disabled = true;
 
-  const state = { text: '', citations: [], done: null, first: null };
+  const state = { text: '', citations: [], done: null, first: null, offline: false };
 
   try {
     const res = await fetch('/api/chat', {
@@ -205,13 +210,15 @@ async function ask(question) {
         } else if (ev.event === 'done') {
           state.done = ev.data;
           state.first = ev.data.first_token_ms || null;
+          state.offline = !!ev.data.offline;
         } else if (ev.event === 'error') {
           throw new Error(ev.data.error || 'stream failed');
         }
       }
     }
 
-    bubble.innerHTML = render(state.text || 'No answer.') +
+    bubble.innerHTML = (state.offline ? offlineBadge() : '') +
+      render(state.text || 'No answer.') +
       renderCitations(state.citations) +
       metaNote(state.first) +
       renderFeedback(state.done && state.done.message_id);

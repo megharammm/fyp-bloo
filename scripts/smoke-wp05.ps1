@@ -3,7 +3,7 @@
 #   scripts\smoke-wp05.ps1
 #
 # Exercises the admin API end to end against a real database:
-#   A. sync creates 5 documents, and a second sync is a no-op
+#   A. sync creates one document per content file, and a second sync is a no-op
 #   B. filters, detail and paginated chunks
 #   C. metadata patch
 #   D. publish -> searchable, unpublish -> not searchable
@@ -71,7 +71,18 @@ function Wait-Jobs([int]$Seconds = 120) {
 
 Write-Host "`n== reset ==" -ForegroundColor Cyan
 Sql "truncate table chunks, jobs, documents restart identity cascade;" | Out-Null
-Get-ChildItem 'data\raw' -File -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+Get-ChildItem 'data\raw' -File -ErrorAction SilentlyContinue |
+    Where-Object { $_.Name -ne '.gitkeep' } |
+    Remove-Item -Force -ErrorAction SilentlyContinue
+
+# Mirror the sync scanner: supported extensions, minus README/manifest/dotfiles.
+# The count is derived, not hardcoded, so adding seed documents does not break
+# this oracle.
+$expected = @(Get-ChildItem 'content' -Recurse -File | Where-Object {
+    $_.Name -notin @('README.md', 'manifest.json') -and
+    -not ($_.Name.StartsWith('.')) -and
+    $_.Extension -in @('.pdf', '.docx', '.html', '.md', '.txt')
+}).Count
 
 if (-not $UseRunning) {
     try {
@@ -106,19 +117,21 @@ if (-not $h) { throw 'API did not start' }
 try {
     Write-Host "`n== A. sync ==" -ForegroundColor Cyan
     $s1 = Api '/api/admin/sync' 'POST'
-    Check 'first sync finds 5 documents' ($s1.new -eq 5) "new=$($s1.new) queued=$($s1.queued)"
+    Check 'first sync finds every content document' ($s1.new -eq $expected) "new=$($s1.new) expected=$expected queued=$($s1.queued)"
     $s2 = Api '/api/admin/sync' 'POST'
     Check 'second sync is a no-op' ($s2.new -eq 0 -and $s2.changed -eq 0) "new=$($s2.new) changed=$($s2.changed) unchanged=$($s2.unchanged)"
 
     $pending = Wait-Jobs
     $ready = [int](Sql "select count(*) from documents where status = 'ready';")
-    Check 'all synced documents ready' ($pending -eq 0 -and $ready -eq 5) "pending=$pending ready=$ready"
+    Check 'all synced documents ready' ($pending -eq 0 -and $ready -eq $expected) "pending=$pending ready=$ready expected=$expected"
 
     Write-Host "`n== B. list, detail, chunks ==" -ForegroundColor Cyan
     $all = Api '/api/admin/documents'
-    Check 'list returns total' ($all.total -eq 5) "total=$($all.total)"
-    $filtered = Api '/api/admin/documents?status=ready&q=hostel'
-    Check 'filters narrow the list' ($filtered.total -eq 1 -and $filtered.documents[0].title -eq 'hostel.md') "total=$($filtered.total)"
+    Check 'list returns total' ($all.total -eq $expected) "total=$($all.total) expected=$expected"
+    # "hostel" now matches both hostel.md and hostel_rules.md, so filter on a
+    # unique name instead of relying on the corpus staying small.
+    $filtered = Api '/api/admin/documents?status=ready&q=library'
+    Check 'filters narrow the list' ($filtered.total -eq 1 -and $filtered.documents[0].title -eq 'library.md') "total=$($filtered.total)"
 
     $feesId = (Sql "select id from documents where source_path like '%fees.md';")
     $detail = Api "/api/admin/documents/$feesId"
@@ -177,7 +190,9 @@ try {
 
     Write-Host "`n== H. stats ==" -ForegroundColor Cyan
     $st = Api '/api/admin/stats'
-    Check 'stats counts documents' ($st.documents -eq 5) "documents=$($st.documents) chunks=$($st.chunks) published=$($st.published)"
+    # One document was archived then re-added, and one was deleted, so the
+    # total row count returns to the starting count.
+    Check 'stats counts documents' ($st.documents -eq $expected) "documents=$($st.documents) expected=$expected chunks=$($st.chunks) published=$($st.published)"
 
     Write-Host "`n== I. admin page ==" -ForegroundColor Cyan
     $page = Invoke-WebRequest "$BaseUrl/admin" -UseBasicParsing -TimeoutSec 15
@@ -198,7 +213,7 @@ finally {
 }
 
 $expectedChecks = 20
-$failed = ($results | Where-Object { -not $_.Ok }).Count
+$failed = @($results | Where-Object { -not $_.Ok }).Count
 if ($results.Count -ne $expectedChecks) {
     Write-Host "  incomplete: ran $($results.Count) of $expectedChecks checks" -ForegroundColor Red
     $failed++

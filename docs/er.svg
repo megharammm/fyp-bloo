@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Bloo AI entity relationship diagram</title>
+  <desc id="desc">Nine tables: sources, documents, chunks, citations, jobs, conversations, messages, feedback and app_settings. Documents belong to sources; chunks belong to documents; citations join messages to chunks and documents; jobs ingest documents; messages belong to conversations; feedback belongs to messages.</desc>
+
+  <defs>
+    <marker id="one" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8">
+      <circle cx="5" cy="5" r="3" fill="#57d9a3"/>
+    </marker>
+    <marker id="many" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#7c8cff" stroke-width="1.6"/>
+    </marker>
+    <style>
+      .bg { fill: #0f1117; }
+      .tbl { fill: #171a22; stroke: #2a3040; stroke-width: 1.4; rx: 9; }
+      .bar { fill: #1e2330; }
+      .name { fill: #f2f4f8; font: 600 13px ui-monospace, SFMono-Regular, monospace; }
+      .col { fill: #c7ccd8; font: 11px ui-monospace, SFMono-Regular, monospace; }
+      .pk { fill: #57d9a3; font: 600 9px ui-monospace, SFMono-Regular, monospace; }
+      .fk { fill: #7c8cff; font: 600 9px ui-monospace, SFMono-Regular, monospace; }
+      .rel { stroke: #7c8cff; stroke-width: 1.4; fill: none; marker-start: url(#one); marker-end: url(#many); }
+      .rel-dim { stroke: #8b93a7; stroke-width: 1.3; fill: none; stroke-dasharray: 5 4; marker-start: url(#one); marker-end: url(#many); }
+      .label { fill: #9aa3b5; font: 10px ui-monospace, SFMono-Regular, monospace; }
+      .note { fill: #8b93a7; font: 11px ui-sans-serif, system-ui, sans-serif; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="900" rx="14"/>
+
+  <!-- sources -->
+  <rect class="tbl" x="40" y="40" width="220" height="130"/>
+  <rect class="bar" x="40" y="40" width="220" height="30" rx="9"/>
+  <text class="name" x="54" y="60">sources</text>
+  <text class="pk" x="54" y="88">PK</text><text class="col" x="78" y="88">id uuid</text>
+  <text class="col" x="54" y="106">kind text</text>
+  <text class="col" x="54" y="124">name text</text>
+  <text class="col" x="54" y="142">config jsonb</text>
+  <text class="col" x="54" y="160">last_synced_at</text>
+
+  <!-- documents -->
+  <rect class="tbl" x="320" y="40" width="260" height="200"/>
+  <rect class="bar" x="320" y="40" width="260" height="30" rx="9"/>
+  <text class="name" x="334" y="60">documents</text>
+  <text class="pk" x="334" y="88">PK</text><text class="col" x="358" y="88">id uuid</text>
+  <text class="fk" x="334" y="106">FK</text><text class="col" x="358" y="106">source_id uuid</text>
+  <text class="col" x="334" y="124">title text</text>
+  <text class="col" x="334" y="142">kind text</text>
+  <text class="col" x="334" y="160">status text</text>
+  <text class="col" x="334" y="178">file_hash text</text>
+  <text class="col" x="334" y="196">source_path text</text>
+  <text class="col" x="334" y="214">version int</text>
+  <text class="col" x="334" y="232">valid_until date</text>
+
+  <!-- chunks -->
+  <rect class="tbl" x="640" y="40" width="240" height="190"/>
+  <rect class="bar" x="640" y="40" width="240" height="30" rx="9"/>
+  <text class="name" x="654" y="60">chunks</text>
+  <text class="pk" x="654" y="88">PK</text><text class="col" x="678" y="88">id uuid</text>
+  <text class="fk" x="654" y="106">FK</text><text class="col" x="678" y="106">document_id uuid</text>
+  <text class="col" x="654" y="124">ord int</text>
+  <text class="col" x="654" y="142">section_path text</text>
+  <text class="col" x="654" y="160">text text</text>
+  <text class="col" x="654" y="178">embedding vector(384)</text>
+  <text class="col" x="654" y="196">tsv tsvector</text>
+  <text class="col" x="654" y="214">page_from / page_to</text>
+
+  <!-- citations -->
+  <rect class="tbl" x="940" y="40" width="220" height="170"/>
+  <rect class="bar" x="940" y="40" width="220" height="30" rx="9"/>
+  <text class="name" x="954" y="60">citations</text>
+  <text class="pk" x="954" y="88">PK</text><text class="col" x="978" y="88">id uuid</text>
+  <text class="fk" x="954" y="106">FK</text><text class="col" x="978" y="106">message_id uuid</text>
+  <text class="fk" x="954" y="124">FK</text><text class="col" x="978" y="124">chunk_id uuid</text>
+  <text class="fk" x="954" y="142">FK</text><text class="col" x="978" y="142">document_id uuid</text>
+  <text class="col" x="954" y="160">quote text</text>
+  <text class="col" x="954" y="178">score real</text>
+  <text class="col" x="954" y="196">ord int</text>
+
+  <!-- conversations -->
+  <rect class="tbl" x="40" y="360" width="220" height="110"/>
+  <rect class="bar" x="40" y="360" width="220" height="30" rx="9"/>
+  <text class="name" x="54" y="380">conversations</text>
+  <text class="pk" x="54" y="408">PK</text><text class="col" x="78" y="408">id uuid</text>
+  <text class="col" x="54" y="426">title text</text>
+  <text class="col" x="54" y="444">created_at timestamptz</text>
+
+  <!-- messages -->
+  <rect class="tbl" x="320" y="360" width="260" height="150"/>
+  <rect class="bar" x="320" y="360" width="260" height="30" rx="9"/>
+  <text class="name" x="334" y="380">messages</text>
+  <text class="pk" x="334" y="408">PK</text><text class="col" x="358" y="408">id uuid</text>
+  <text class="fk" x="334" y="426">FK</text><text class="col" x="358" y="426">conversation_id uuid</text>
+  <text class="col" x="334" y="444">role text</text>
+  <text class="col" x="334" y="462">content text</text>
+  <text class="col" x="334" y="480">model text</text>
+  <text class="col" x="334" y="498">latency_ms int</text>
+
+  <!-- jobs -->
+  <rect class="tbl" x="640" y="360" width="240" height="150"/>
+  <rect class="bar" x="640" y="360" width="240" height="30" rx="9"/>
+  <text class="name" x="654" y="380">jobs</text>
+  <text class="pk" x="654" y="408">PK</text><text class="col" x="678" y="408">id uuid</text>
+  <text class="fk" x="654" y="426">FK</text><text class="col" x="678" y="426">document_id uuid</text>
+  <text class="col" x="654" y="444">kind text</text>
+  <text class="col" x="654" y="462">state text</text>
+  <text class="col" x="654" y="480">attempts int</text>
+  <text class="col" x="654" y="498">error text</text>
+
+  <!-- feedback -->
+  <rect class="tbl" x="940" y="360" width="220" height="120"/>
+  <rect class="bar" x="940" y="360" width="220" height="30" rx="9"/>
+  <text class="name" x="954" y="380">feedback</text>
+  <text class="pk" x="954" y="408">PK</text><text class="col" x="978" y="408">id uuid</text>
+  <text class="fk" x="954" y="426">FK</text><text class="col" x="978" y="426">message_id uuid</text>
+  <text class="col" x="954" y="444">verdict smallint</text>
+  <text class="col" x="954" y="462">note text</text>
+
+  <!-- app_settings -->
+  <rect class="tbl" x="40" y="600" width="220" height="100"/>
+  <rect class="bar" x="40" y="600" width="220" height="30" rx="9"/>
+  <text class="name" x="54" y="620">app_settings</text>
+  <text class="pk" x="54" y="648">PK</text><text class="col" x="78" y="648">key text</text>
+  <text class="col" x="54" y="666">value jsonb</text>
+  <text class="col" x="54" y="684">updated_at timestamptz</text>
+
+  <!-- relationships -->
+  <path class="rel" d="M 260 105 L 320 105"/>
+  <text class="label" x="270" y="98">source_id</text>
+
+  <path class="rel" d="M 580 120 L 640 120"/>
+  <text class="label" x="588" y="113">document_id</text>
+
+  <path class="rel" d="M 880 120 L 940 120"/>
+  <text class="label" x="888" y="113">chunk_id</text>
+
+  <path class="rel" d="M 450 240 L 450 300 L 720 300 L 720 360"/>
+  <text class="label" x="470" y="292">document_id</text>
+
+  <path class="rel-dim" d="M 580 200 L 600 200 L 600 330 L 900 330 L 900 210 L 940 210"/>
+  <text class="label" x="616" y="322">document_id</text>
+
+  <path class="rel" d="M 260 410 L 320 410"/>
+  <text class="label" x="270" y="403">conversation_id</text>
+
+  <path class="rel" d="M 440 360 L 440 330 L 1010 330 L 1010 210"/>
+  <text class="label" x="760" y="323">message_id</text>
+
+  <path class="rel" d="M 580 470 L 600 470 L 600 560 L 900 560 L 900 450 L 940 450"/>
+  <text class="label" x="616" y="552">message_id</text>
+
+  <!-- legend -->
+  <text class="note" x="320" y="620">One Postgres database. `searchable_chunks` is a view over documents + chunks filtered to status = 'published';</text>
+  <text class="note" x="320" y="640">it is the only read path used by retrieval. Solid lines are declared foreign keys, dashed lines are logical references.</text>
+  <text class="note" x="320" y="680">chunks.embedding is pgvector(384); chunks.tsv is generated from text and indexed with GIN. jobs is the queue.</text>
+  <text class="note" x="320" y="720">conversations, messages, citations and feedback keep the audit trail; feedback.verdict is 1 or -1.</text>
+</svg>

@@ -1,11 +1,9 @@
-# Bloo AI golden set - starter corpus (5 seed documents, 20 questions).
+# Bloo AI golden set - 150 questions over the 18-document demo corpus.
 #
-# Grow this towards 150 questions students actually ask. Keep the shape:
-#   gold_docs: document titles (file names or uuids also work once published)
-#   should_refuse: true only when the corpus genuinely cannot answer
-#   category: fees, hostel, library, transport, exams, general
-#
-# Mix to aim for: 60% lookup / 30% procedure / 10% refusal.
+# Composition: 90 lookup, 45 procedure, 15 refusal (60/30/10).
+# Procedure rows are phrased as "How do I ..." or "What should I do ...".
+# gold_docs names the document that contains the answer; should_refuse is true
+# only when the corpus genuinely cannot answer.
 
 - id: q001
   question: "What is the tuition fee for the B.Tech programme?"
@@ -120,7 +118,7 @@
   category: exams
 
 - id: q017
-  question: "What is the WiFi password for the hostel?"
+  question: "What is the price of a new laptop in the campus store?"
   gold_answer: ""
   gold_docs: []
   should_refuse: true
@@ -142,6 +140,914 @@
 
 - id: q020
   question: "How do I apply for a passport?"
+  gold_answer: ""
+  gold_docs: []
+  should_refuse: true
+  category: general
+
+- id: q021
+  question: "How do I pay the B.Tech tuition fee?"
+  gold_answer: "In two installments of Rs 60,000 before 15 July and 15 December; a late fine of Rs 500 per week applies after the due date."
+  gold_docs: ["fees.md"]
+  should_refuse: false
+  category: fees
+
+- id: q022
+  question: "What is the late payment fine for tuition?"
+  gold_answer: "Rs 500 per week after the due date."
+  gold_docs: ["fees.md"]
+  should_refuse: false
+  category: fees
+
+- id: q023
+  question: "How much are the hostel mess charges?"
+  gold_answer: "Rs 3,200 per month, billed separately from the hostel fee."
+  gold_docs: ["fees.md"]
+  should_refuse: false
+  category: fees
+
+- id: q024
+  question: "How much is the hostel security deposit and when is it refunded?"
+  gold_answer: "Rs 5,000, refunded in full after room inspection."
+  gold_docs: ["fees.md"]
+  should_refuse: false
+  category: fees
+
+- id: q025
+  question: "What is the deadline for requesting a late plate at the mess?"
+  gold_answer: "21:30 at the mess office."
+  gold_docs: ["hostel.md"]
+  should_refuse: false
+  category: hostel
+
+- id: q026
+  question: "How are first-year hostel rooms allotted?"
+  gold_answer: "Shared rooms in Block A and Block B; room changes are allowed only at the end of a semester with warden approval."
+  gold_docs: ["hostel.md"]
+  should_refuse: false
+  category: hostel
+
+- id: q027
+  question: "How quickly are urgent hostel maintenance issues fixed?"
+  gold_answer: "Within four hours; routine requests within two working days."
+  gold_docs: ["hostel.md"]
+  should_refuse: false
+  category: hostel
+
+- id: q028
+  question: "How do I change my hostel room?"
+  gold_answer: "Room changes are allowed only at the end of a semester and require warden approval."
+  gold_docs: ["hostel.md"]
+  should_refuse: false
+  category: hostel
+
+- id: q029
+  question: "What is the overdue fine for a library book?"
+  gold_answer: "Rs 5 per book per day."
+  gold_docs: ["library.md"]
+  should_refuse: false
+  category: library
+
+- id: q030
+  question: "What should I do if I lose a library book?"
+  gold_answer: "Replace it or pay the current market price plus a Rs 200 processing fee."
+  gold_docs: ["library.md"]
+  should_refuse: false
+  category: library
+
+- id: q031
+  question: "How do I book a group study room in the library?"
+  gold_answer: "Book at the circulation desk for a maximum of two hours per group per day."
+  gold_docs: ["library.md"]
+  should_refuse: false
+  category: library
+
+- id: q032
+  question: "Can I borrow reference volumes or journals?"
+  gold_answer: "No, reference volumes and journals are for reading in the library only."
+  gold_docs: ["library.md"]
+  should_refuse: false
+  category: library
+
+- id: q033
+  question: "What are the central library hours on weekdays?"
+  gold_answer: "08:00 to 22:00."
+  gold_docs: ["library.md"]
+  should_refuse: false
+  category: library
+
+- id: q034
+  question: "How often does the campus shuttle run?"
+  gold_answer: "Every 20 minutes from 07:00 to 21:00."
+  gold_docs: ["transport.md"]
+  should_refuse: false
+  category: transport
+
+- id: q035
+  question: "When does Route 19 leave for the airport?"
+  gold_answer: "Twice a day, at 06:00 and 18:00."
+  gold_docs: ["transport.md"]
+  should_refuse: false
+  category: transport
+
+- id: q036
+  question: "What do I need to apply for a semester bus pass?"
+  gold_answer: "A student ID card and a passport photograph, at the transport office."
+  gold_docs: ["transport.md"]
+  should_refuse: false
+  category: transport
+
+- id: q037
+  question: "What should I do if I leave an item on a campus bus?"
+  gold_answer: "Items are handed to the transport office within 24 hours and held for fourteen days."
+  gold_docs: ["transport.md"]
+  should_refuse: false
+  category: transport
+
+- id: q038
+  question: "When are hall tickets released?"
+  gold_answer: "10 November 2026."
+  gold_docs: ["exams.md"]
+  should_refuse: false
+  category: exams
+
+- id: q039
+  question: "How do I get a hall ticket if my attendance is below 75 percent?"
+  gold_answer: "Apply for a medical exemption approved by the dean."
+  gold_docs: ["exams.md"]
+  should_refuse: false
+  category: exams
+
+- id: q040
+  question: "What is the penalty for using unauthorised material in an examination?"
+  gold_answer: "Debarment from the current examination and the next two examinations."
+  gold_docs: ["exams.md"]
+  should_refuse: false
+  category: exams
+
+- id: q041
+  question: "How do I appeal a malpractice decision?"
+  gold_answer: "File an appeal with the examination committee within seven days."
+  gold_docs: ["exams.md"]
+  should_refuse: false
+  category: exams
+
+- id: q042
+  question: "When are backlog examinations held?"
+  gold_answer: "In the last week of January and the last week of July."
+  gold_docs: ["exams.md"]
+  should_refuse: false
+  category: exams
+
+- id: q043
+  question: "How do I become eligible for B.Tech admission?"
+  gold_answer: "Pass Class 12 with Physics, Chemistry and Mathematics and at least 60 percent aggregate, plus a valid BLOO-CET score."
+  gold_docs: ["admissions.md"]
+  should_refuse: false
+  category: admissions
+
+- id: q044
+  question: "When is the BLOO-CET entrance test held?"
+  gold_answer: "12 April 2026, at the main campus and four regional centres."
+  gold_docs: ["admissions.md"]
+  should_refuse: false
+  category: admissions
+
+- id: q045
+  question: "When do admission applications open and close?"
+  gold_answer: "1 February 2026 to 31 March 2026."
+  gold_docs: ["admissions.md"]
+  should_refuse: false
+  category: admissions
+
+- id: q046
+  question: "What is the application fee, and can I apply late?"
+  gold_answer: "Rs 1,200 for general candidates and Rs 600 for SC/ST; late applications are accepted until 7 April 2026 with a Rs 500 late fee."
+  gold_docs: ["admissions.md"]
+  should_refuse: false
+  category: admissions
+
+- id: q047
+  question: "How long do I have to pay the first-semester fee after seat allotment?"
+  gold_answer: "Five days, or the seat is released to the next candidate."
+  gold_docs: ["admissions.md"]
+  should_refuse: false
+  category: admissions
+
+- id: q048
+  question: "When do autumn semester classes begin?"
+  gold_answer: "27 July 2026."
+  gold_docs: ["academic_calendar.md"]
+  should_refuse: false
+  category: calendar
+
+- id: q049
+  question: "What is the add/drop deadline for the autumn semester?"
+  gold_answer: "7 August 2026."
+  gold_docs: ["academic_calendar.md"]
+  should_refuse: false
+  category: calendar
+
+- id: q050
+  question: "When are the autumn mid-semester examinations?"
+  gold_answer: "21 to 26 September 2026."
+  gold_docs: ["academic_calendar.md"]
+  should_refuse: false
+  category: calendar
+- id: q051
+  question: "How do I upload my admission documents?"
+  gold_answer: "Upload a Class 12 marksheet, transfer certificate, migration certificate, category certificate if applicable, and a passport-size photograph; originals are verified at counselling."
+  gold_docs: ["admissions.md"]
+  should_refuse: false
+  category: admissions
+
+- id: q052
+  question: "When does admission counselling begin?"
+  gold_answer: "20 May 2026."
+  gold_docs: ["admissions.md"]
+  should_refuse: false
+  category: admissions
+
+- id: q053
+  question: "How are admission seats allotted during counselling?"
+  gold_answer: "By merit rank through three rounds; the waiting list closes on 10 June 2026."
+  gold_docs: ["admissions.md"]
+  should_refuse: false
+  category: admissions
+
+- id: q054
+  question: "How do I apply for lateral entry to the second year?"
+  gold_answer: "Diploma holders with at least 60 percent apply between 1 April and 15 May 2026; the entrance test is on 5 June 2026."
+  gold_docs: ["admissions.md"]
+  should_refuse: false
+  category: admissions
+
+- id: q055
+  question: "When does the winter semester begin?"
+  gold_answer: "Classes begin on 11 January 2027."
+  gold_docs: ["academic_calendar.md"]
+  should_refuse: false
+  category: calendar
+
+- id: q056
+  question: "What is the winter add/drop deadline?"
+  gold_answer: "22 January 2027."
+  gold_docs: ["academic_calendar.md"]
+  should_refuse: false
+  category: calendar
+
+- id: q057
+  question: "When is the convocation?"
+  gold_answer: "12 August 2027."
+  gold_docs: ["academic_calendar.md"]
+  should_refuse: false
+  category: calendar
+
+- id: q058
+  question: "How do I get a transcript and what does it cost?"
+  gold_answer: "Request it from the registrar's office; it costs Rs 300 per copy and takes five working days."
+  gold_docs: ["academic_calendar.md"]
+  should_refuse: false
+  category: calendar
+
+- id: q059
+  question: "What must I clear before graduating?"
+  gold_answer: "All dues and the internship requirement by 30 June 2027."
+  gold_docs: ["academic_calendar.md"]
+  should_refuse: false
+  category: calendar
+
+- id: q060
+  question: "What CGPA is needed for the merit scholarship?"
+  gold_answer: "Above 8.5; it covers 50 percent of tuition."
+  gold_docs: ["scholarships.md"]
+  should_refuse: false
+  category: scholarships
+
+- id: q061
+  question: "What CGPA must I maintain to keep the merit scholarship?"
+  gold_answer: "Above 8.0 in the following semester, or the award is withdrawn."
+  gold_docs: ["scholarships.md"]
+  should_refuse: false
+  category: scholarships
+
+- id: q062
+  question: "What is the income limit for the need-based grant?"
+  gold_answer: "Family income below Rs 4,00,000 per year; the grant covers up to 40 percent of tuition."
+  gold_docs: ["scholarships.md"]
+  should_refuse: false
+  category: scholarships
+
+- id: q063
+  question: "When is the need-based grant application due?"
+  gold_answer: "15 August 2026, with an income certificate from a government officer."
+  gold_docs: ["scholarships.md"]
+  should_refuse: false
+  category: scholarships
+
+- id: q064
+  question: "How much is the sports scholarship?"
+  gold_answer: "Rs 30,000 per year; selection trials are on 10 August 2026."
+  gold_docs: ["scholarships.md"]
+  should_refuse: false
+  category: scholarships
+
+- id: q065
+  question: "How do SC/ST students apply for the tuition waiver?"
+  gold_answer: "Through the state scholarship portal, with a caste certificate and a bank account linked to Aadhaar."
+  gold_docs: ["scholarships.md"]
+  should_refuse: false
+  category: scholarships
+
+- id: q066
+  question: "How much is the minority scholarship?"
+  gold_answer: "Rs 20,000 per year."
+  gold_docs: ["scholarships.md"]
+  should_refuse: false
+  category: scholarships
+
+- id: q067
+  question: "How are scholarships paid out?"
+  gold_answer: "They are adjusted against the next semester fee; cash disbursement is not available."
+  gold_docs: ["scholarships.md"]
+  should_refuse: false
+  category: scholarships
+
+- id: q068
+  question: "What CGPA do I need for campus placements?"
+  gold_answer: "6.0 or above with no active backlogs."
+  gold_docs: ["placements.md"]
+  should_refuse: false
+  category: placements
+
+- id: q069
+  question: "When does placement registration open and close?"
+  gold_answer: "1 August to 31 August 2026."
+  gold_docs: ["placements.md"]
+  should_refuse: false
+  category: placements
+
+- id: q070
+  question: "What should I upload for placement registration?"
+  gold_answer: "A one-page resume, a passport photograph and a consolidated marksheet."
+  gold_docs: ["placements.md"]
+  should_refuse: false
+  category: placements
+
+- id: q071
+  question: "When do pre-placement talks begin?"
+  gold_answer: "5 September 2026."
+  gold_docs: ["placements.md"]
+  should_refuse: false
+  category: placements
+
+- id: q072
+  question: "What happens if I miss a pre-placement talk?"
+  gold_answer: "The application for that company is cancelled unless prior approval was given."
+  gold_docs: ["placements.md"]
+  should_refuse: false
+  category: placements
+
+- id: q073
+  question: "When do placement interviews start?"
+  gold_answer: "15 September 2026, and they continue until the end of the autumn semester."
+  gold_docs: ["placements.md"]
+  should_refuse: false
+  category: placements
+
+- id: q074
+  question: "How do I accept a second job offer?"
+  gold_answer: "Get written permission from the placement cell; it is granted only once."
+  gold_docs: ["placements.md"]
+  should_refuse: false
+  category: placements
+
+- id: q075
+  question: "When is the summer internship registration deadline?"
+  gold_answer: "15 April 2027; internships run from 1 June to 31 July 2027."
+  gold_docs: ["placements.md"]
+  should_refuse: false
+  category: placements
+
+- id: q076
+  question: "By what time must I register overnight leave in the hostel?"
+  gold_answer: "Before 18:00 on the day of departure."
+  gold_docs: ["hostel_rules.md"]
+  should_refuse: false
+  category: hostel
+
+- id: q077
+  question: "What is the fine for an unauthorised absence over seven days?"
+  gold_answer: "Rs 1,000 and a meeting with the disciplinary committee."
+  gold_docs: ["hostel_rules.md"]
+  should_refuse: false
+  category: hostel
+
+- id: q078
+  question: "How do I book the guest house for my parents?"
+  gold_answer: "Book at the hostel office at least two days in advance; the charge is Rs 800 per night."
+  gold_docs: ["hostel_rules.md"]
+  should_refuse: false
+  category: hostel
+
+- id: q079
+  question: "Which electrical appliances are banned in hostel rooms?"
+  gold_answer: "Electric heaters, induction cookers, kettles and irons."
+  gold_docs: ["hostel_rules.md"]
+  should_refuse: false
+  category: hostel
+
+- id: q080
+  question: "What is the penalty for a first smoking or alcohol violation?"
+  gold_answer: "A Rs 2,000 fine and a written warning; a second violation leads to hostel suspension."
+  gold_docs: ["hostel_rules.md"]
+  should_refuse: false
+  category: hostel
+
+- id: q081
+  question: "When are hostel rooms inspected?"
+  gold_answer: "On the first Monday of every month, between 10:00 and 12:00."
+  gold_docs: ["hostel_rules.md"]
+  should_refuse: false
+  category: hostel
+
+- id: q082
+  question: "How long do I have to vacate my room after the last exam?"
+  gold_answer: "48 hours unless I have written permission to stay."
+  gold_docs: ["hostel_rules.md"]
+  should_refuse: false
+  category: hostel
+
+- id: q083
+  question: "When is the hostel security deposit refunded?"
+  gold_answer: "After inspection, usually within ten working days."
+  gold_docs: ["hostel_rules.md"]
+  should_refuse: false
+  category: hostel
+
+- id: q084
+  question: "What attendance do I need to sit the end-semester examination?"
+  gold_answer: "75 percent; students between 65 and 75 percent may apply for condonation with a medical certificate and the dean's approval."
+  gold_docs: ["exam_rules.md"]
+  should_refuse: false
+  category: exams
+
+- id: q085
+  question: "What grade is needed to pass a course?"
+  gold_answer: "A grade of E or above."
+  gold_docs: ["exam_rules.md"]
+  should_refuse: false
+  category: exams
+
+- id: q086
+  question: "What is the pass mark for a laboratory course?"
+  gold_answer: "50 out of 100, including a mandatory practical examination."
+  gold_docs: ["exam_rules.md"]
+  should_refuse: false
+  category: exams
+
+- id: q087
+  question: "How many supplementary attempts are allowed per course?"
+  gold_answer: "Two attempts, at Rs 1,000 per course."
+  gold_docs: ["exam_rules.md"]
+  should_refuse: false
+  category: exams
+
+- id: q088
+  question: "When are supplementary examinations held?"
+  gold_answer: "In the last week of January and the last week of July."
+  gold_docs: ["exam_rules.md"]
+  should_refuse: false
+  category: exams
+
+- id: q089
+  question: "What is the penalty for malpractice in an examination?"
+  gold_answer: "Cancellation of the current examination and debarment from the next two examinations; appeals must be filed within seven days."
+  gold_docs: ["exam_rules.md"]
+  should_refuse: false
+  category: exams
+
+- id: q090
+  question: "How do I apply for revaluation?"
+  gold_answer: "Apply three to ten days after the result announcement and pay Rs 500 per paper; the revaluation result is final."
+  gold_docs: ["exam_rules.md"]
+  should_refuse: false
+  category: exams
+
+- id: q091
+  question: "How much is a semester bus pass for staff?"
+  gold_answer: "Rs 3,000; students pay Rs 1,800."
+  gold_docs: ["transport_passes.md"]
+  should_refuse: false
+  category: transport
+
+- id: q092
+  question: "Which routes can I use with a semester pass?"
+  gold_answer: "All campus shuttle routes and city routes 4, 12 and 19."
+  gold_docs: ["transport_passes.md"]
+  should_refuse: false
+  category: transport
+
+- id: q093
+  question: "How do I renew my bus pass?"
+  gold_answer: "Renew before 10 January or 10 July with the previous pass and a current fee receipt; a Rs 200 late fee applies."
+  gold_docs: ["transport_passes.md"]
+  should_refuse: false
+  category: transport
+
+- id: q094
+  question: "How do I get a duplicate bus pass?"
+  gold_answer: "Submit a written application and a photograph with the Rs 300 fee; the duplicate is issued in three working days."
+  gold_docs: ["transport_passes.md"]
+  should_refuse: false
+  category: transport
+
+- id: q095
+  question: "How do I get a car parking permit?"
+  gold_answer: "Apply at the security office and pay Rs 2,400 per year."
+  gold_docs: ["transport_passes.md"]
+  should_refuse: false
+  category: transport
+
+- id: q096
+  question: "What is the fine for parking in the academic quadrangle?"
+  gold_answer: "Rs 500."
+  gold_docs: ["transport_passes.md"]
+  should_refuse: false
+  category: transport
+
+- id: q097
+  question: "How long are lost items held at the transport office?"
+  gold_answer: "Fourteen days after being handed in within 24 hours; unclaimed items are donated to charity."
+  gold_docs: ["transport_passes.md"]
+  should_refuse: false
+  category: transport
+
+- id: q098
+  question: "How do I report a missed shuttle?"
+  gold_answer: "Use the Bloo transport app; reports are answered within one working day."
+  gold_docs: ["transport_passes.md"]
+  should_refuse: false
+  category: transport
+
+- id: q099
+  question: "What is the anti-ragging helpline number?"
+  gold_answer: "1800-180-5522."
+  gold_docs: ["anti_ragging.md"]
+  should_refuse: false
+  category: general
+
+- id: q100
+  question: "Who chairs the anti-ragging committee?"
+  gold_answer: "The dean of student affairs."
+  gold_docs: ["anti_ragging.md"]
+  should_refuse: false
+  category: general
+- id: q101
+  question: "How quickly does the anti-ragging committee meet after a complaint?"
+  gold_answer: "Within 48 hours of receiving the complaint."
+  gold_docs: ["anti_ragging.md"]
+  should_refuse: false
+  category: general
+
+- id: q102
+  question: "How do I report ragging anonymously?"
+  gold_answer: "Call 1800-180-5522, email antiragging@bloo.edu or visit room 112; anonymous complaints are accepted and identities are kept confidential."
+  gold_docs: ["anti_ragging.md"]
+  should_refuse: false
+  category: general
+
+- id: q103
+  question: "What interim measures can the anti-ragging committee impose?"
+  gold_answer: "Move the accused to another hostel, suspend campus access, or issue a no-contact order while the inquiry is pending."
+  gold_docs: ["anti_ragging.md"]
+  should_refuse: false
+  category: general
+
+- id: q104
+  question: "What are the penalties for confirmed ragging?"
+  gold_answer: "A written apology, community service, suspension for one semester, or expulsion for serious or repeated offences, plus a criminal complaint where the act is an offence under law."
+  gold_docs: ["anti_ragging.md"]
+  should_refuse: false
+  category: general
+
+- id: q105
+  question: "What must new students complete during orientation?"
+  gold_answer: "The online anti-ragging awareness module."
+  gold_docs: ["anti_ragging.md"]
+  should_refuse: false
+  category: general
+
+- id: q106
+  question: "Which Wi-Fi network should students use?"
+  gold_answer: "BLOO-STUDENT, with the roll number and institute password."
+  gold_docs: ["it_services.md"]
+  should_refuse: false
+  category: general
+
+- id: q107
+  question: "How many devices can I connect to campus Wi-Fi?"
+  gold_answer: "Three devices per student."
+  gold_docs: ["it_services.md"]
+  should_refuse: false
+  category: general
+
+- id: q108
+  question: "What is the student email address format?"
+  gold_answer: "rollnumber@bloo.edu, created within 24 hours of registration."
+  gold_docs: ["it_services.md"]
+  should_refuse: false
+  category: general
+
+- id: q109
+  question: "How do I reset my institute password?"
+  gold_answer: "Reset it at password.bloo.edu with the registered mobile number, or visit the IT helpdesk in room 006 with a student ID."
+  gold_docs: ["it_services.md"]
+  should_refuse: false
+  category: general
+
+- id: q110
+  question: "Where is course material published?"
+  gold_answer: "On the LMS at lms.bloo.edu."
+  gold_docs: ["it_services.md"]
+  should_refuse: false
+  category: general
+
+- id: q111
+  question: "How late can I submit an assignment on the LMS?"
+  gold_answer: "Up to 48 hours late, with a 10 percent penalty per day."
+  gold_docs: ["it_services.md"]
+  should_refuse: false
+  category: general
+
+- id: q112
+  question: "How do I access IEEE and Springer from off campus?"
+  gold_answer: "Request an institute VPN account from the IT helpdesk after signing the acceptable use policy."
+  gold_docs: ["it_services.md"]
+  should_refuse: false
+  category: general
+
+- id: q113
+  question: "What are the computer lab hours?"
+  gold_answer: "The general lab is open 08:00-20:00 on weekdays; the programming lab opens to all students after 17:00."
+  gold_docs: ["it_services.md"]
+  should_refuse: false
+  category: general
+
+- id: q114
+  question: "What are the campus clinic hours?"
+  gold_answer: "08:00-20:00 on weekdays and 09:00-13:00 on Saturdays."
+  gold_docs: ["health_services.md"]
+  should_refuse: false
+  category: general
+
+- id: q115
+  question: "What number do I call for the campus ambulance?"
+  gold_answer: "108 or the security control room on 2222; the ambulance reaches any point on campus within ten minutes."
+  gold_docs: ["health_services.md"]
+  should_refuse: false
+  category: general
+
+- id: q116
+  question: "What is the health insurance sum insured?"
+  gold_answer: "Rs 2,00,000 per year."
+  gold_docs: ["health_services.md"]
+  should_refuse: false
+  category: general
+
+- id: q117
+  question: "How do I file a health insurance claim?"
+  gold_answer: "File within 30 days of discharge at the insurance desk in the clinic."
+  gold_docs: ["health_services.md"]
+  should_refuse: false
+  category: general
+
+- id: q118
+  question: "How do I book a counselling appointment?"
+  gold_answer: "Email counselling@bloo.edu or walk in on Tuesdays and Thursdays between 14:00 and 18:00."
+  gold_docs: ["health_services.md"]
+  should_refuse: false
+  category: general
+
+- id: q119
+  question: "How do I get sick leave for more than two days?"
+  gold_answer: "Get a medical certificate from the campus doctor and submit it to the department office within three days of returning."
+  gold_docs: ["health_services.md"]
+  should_refuse: false
+  category: general
+
+- id: q120
+  question: "When is the vaccination camp held?"
+  gold_answer: "Every August, for meningitis and hepatitis B."
+  gold_docs: ["health_services.md"]
+  should_refuse: false
+  category: general
+
+- id: q121
+  question: "What are the gym timings?"
+  gold_answer: "06:00-09:00 and 17:00-21:00."
+  gold_docs: ["sports_facilities.md"]
+  should_refuse: false
+  category: general
+
+- id: q122
+  question: "What do I need before using the weights section?"
+  gold_answer: "A one-time orientation."
+  gold_docs: ["sports_facilities.md"]
+  should_refuse: false
+  category: general
+
+- id: q123
+  question: "How much does a personal trainer cost?"
+  gold_answer: "Rs 500 per session on weekday evenings."
+  gold_docs: ["sports_facilities.md"]
+  should_refuse: false
+  category: general
+
+- id: q124
+  question: "How do I book a tennis or basketball court?"
+  gold_answer: "Book at the sports office for one hour per group per day, up to seven days in advance; it is free for students."
+  gold_docs: ["sports_facilities.md"]
+  should_refuse: false
+  category: general
+
+- id: q125
+  question: "What is the fine for returning sports equipment late?"
+  gold_answer: "Rs 50 per day; lost equipment is charged at replacement cost."
+  gold_docs: ["sports_facilities.md"]
+  should_refuse: false
+  category: general
+
+- id: q126
+  question: "When are institute team trials?"
+  gold_answer: "In the first week of August every year."
+  gold_docs: ["sports_facilities.md"]
+  should_refuse: false
+  category: general
+
+- id: q127
+  question: "How do I join an institute team?"
+  gold_answer: "Attend the August trials and submit a medical fitness certificate from the campus clinic, valid for one academic year."
+  gold_docs: ["sports_facilities.md"]
+  should_refuse: false
+  category: general
+
+- id: q128
+  question: "How many members does a new club need?"
+  gold_answer: "At least 15 members and a faculty adviser."
+  gold_docs: ["student_clubs.md"]
+  should_refuse: false
+  category: general
+
+- id: q129
+  question: "When is club registration renewed?"
+  gold_answer: "Every August."
+  gold_docs: ["student_clubs.md"]
+  should_refuse: false
+  category: general
+
+- id: q130
+  question: "How do I start a new club?"
+  gold_answer: "Submit a proposal with a constitution, member list and faculty adviser's consent to the student affairs office; proposals are reviewed in the first two weeks of each semester."
+  gold_docs: ["student_clubs.md"]
+  should_refuse: false
+  category: general
+
+- id: q131
+  question: "What startup grant does an approved club receive?"
+  gold_answer: "Rs 5,000."
+  gold_docs: ["student_clubs.md"]
+  should_refuse: false
+  category: general
+
+- id: q132
+  question: "What is the maximum annual grant for a club?"
+  gold_answer: "Rs 50,000 per year."
+  gold_docs: ["student_clubs.md"]
+  should_refuse: false
+  category: general
+
+- id: q133
+  question: "How do I register a club event?"
+  gold_answer: "Register with the student affairs office at least seven days in advance; events after 22:00 need special permission."
+  gold_docs: ["student_clubs.md"]
+  should_refuse: false
+  category: general
+
+- id: q134
+  question: "How do I file a grievance?"
+  gold_answer: "File online at grievance.bloo.edu, email grievance@bloo.edu, or drop a written complaint in the box outside room 112."
+  gold_docs: ["grievance.md"]
+  should_refuse: false
+  category: general
+
+- id: q135
+  question: "How quickly is a grievance acknowledged?"
+  gold_answer: "Within three working days."
+  gold_docs: ["grievance.md"]
+  should_refuse: false
+  category: general
+
+- id: q136
+  question: "How long does a preliminary grievance inquiry take?"
+  gold_answer: "Fifteen working days, extendable once by another fifteen days with written notice."
+  gold_docs: ["grievance.md"]
+  should_refuse: false
+  category: general
+
+- id: q137
+  question: "Who chairs the grievance committee?"
+  gold_answer: "A senior professor."
+  gold_docs: ["grievance.md"]
+  should_refuse: false
+  category: general
+
+- id: q138
+  question: "How do I appeal a grievance decision?"
+  gold_answer: "Appeal to the director within ten working days; the director's decision is final."
+  gold_docs: ["grievance.md"]
+  should_refuse: false
+  category: general
+
+- id: q139
+  question: "How long are grievance records kept?"
+  gold_answer: "Three years, then destroyed unless a legal hold applies."
+  gold_docs: ["grievance.md"]
+  should_refuse: false
+  category: general
+
+- id: q140
+  question: "Who won the 2011 cricket world cup?"
+  gold_answer: ""
+  gold_docs: []
+  should_refuse: true
+  category: general
+
+- id: q141
+  question: "What is the salary of the director?"
+  gold_answer: ""
+  gold_docs: []
+  should_refuse: true
+  category: general
+
+- id: q142
+  question: "How do I apply for a US student visa?"
+  gold_answer: ""
+  gold_docs: []
+  should_refuse: true
+  category: general
+
+- id: q143
+  question: "What is the institute's NIRF ranking for 2026?"
+  gold_answer: ""
+  gold_docs: []
+  should_refuse: true
+  category: general
+
+- id: q144
+  question: "How many students were placed at Google last year?"
+  gold_answer: ""
+  gold_docs: []
+  should_refuse: true
+  category: general
+
+- id: q145
+  question: "What is the fee for the MBA programme?"
+  gold_answer: ""
+  gold_docs: []
+  should_refuse: true
+  category: general
+
+- id: q146
+  question: "What is the phone number of the Vice Chancellor?"
+  gold_answer: ""
+  gold_docs: []
+  should_refuse: true
+  category: general
+
+- id: q147
+  question: "How do I get a duplicate Aadhaar card?"
+  gold_answer: ""
+  gold_docs: []
+  should_refuse: true
+  category: general
+
+- id: q148
+  question: "How many acres is the campus?"
+  gold_answer: ""
+  gold_docs: []
+  should_refuse: true
+  category: general
+
+- id: q149
+  question: "What is the hostel laundry charge?"
+  gold_answer: ""
+  gold_docs: []
+  should_refuse: true
+  category: general
+
+- id: q150
+  question: "Can I keep a pet in the hostel room?"
   gold_answer: ""
   gold_docs: []
   should_refuse: true

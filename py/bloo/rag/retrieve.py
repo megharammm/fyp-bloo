@@ -18,6 +18,28 @@ from bloo.rag.thx import ThxClient
 MIN_SIMILARITY = 0.40
 MAX_CITATIONS = 4
 
+_APOSTROPHES = str.maketrans({"‘": "'", "’": "'", "ʼ": "'", "`": "'"})
+
+_REFUSALS = (
+    "couldn't find that in the campus documents",
+    "could not find that in the campus documents",
+    "couldn't find any information",
+    "could not find any information",
+    "not in the campus documents",
+)
+
+
+def is_refusal(text: str) -> bool:
+    """True when the model declined to answer from the corpus.
+
+    Models occasionally return a typographic apostrophe ("couldn’t") or
+    expand the contraction, so compare a normalised form instead of the exact
+    prompt string.
+    """
+
+    flat = " ".join(text.translate(_APOSTROPHES).lower().split())
+    return any(phrase in flat for phrase in _REFUSALS)
+
 
 @dataclass(slots=True)
 class Prepared:
@@ -126,7 +148,7 @@ async def answer(
 
     user = user_prompt(question, prepared.chunks)
     answer_text = await llm.complete(SYSTEM_PROMPT, user)
-    refused = "couldn't find that in the campus documents" in answer_text
+    refused = is_refusal(answer_text)
 
     indices = used_indices(answer_text)
     if not indices:

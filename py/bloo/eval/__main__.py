@@ -3,10 +3,12 @@
     uv run python -m bloo.eval --suite retrieval
     uv run python -m bloo.eval --suite generation --no-thx
     uv run python -m bloo.eval --suite retrieval --check
+    uv run python -m bloo.eval --suite generation --check --metric faithfulness
 
 Snapshots are written to `eval/snapshots/<suite>-<utc>.json`. The table compares
-the new run with the previous snapshot of the same suite. `--check` compares
-`hit@5` with `eval/baseline.json` and exits 1 on a drop greater than 0.05.
+the new run with the previous snapshot of the same suite. `--check` compares one
+metric with `eval/baseline.json` and exits 1 on a drop greater than 0.05. The
+default metric is `hit@5` for retrieval and `faithfulness` for generation.
 """
 
 from __future__ import annotations
@@ -47,7 +49,12 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--baseline", type=Path, default=ROOT / "eval" / "baseline.json")
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--no-thx", action="store_true", help="skip THX-01 faithfulness")
-    parser.add_argument("--check", action="store_true", help="fail on a hit@5 regression")
+    parser.add_argument("--check", action="store_true", help="fail on a metric regression")
+    parser.add_argument(
+        "--metric",
+        default=None,
+        help="metric for --check (default: hit@5 retrieval, faithfulness generation)",
+    )
     parser.add_argument(
         "--update-baseline",
         action="store_true",
@@ -137,7 +144,10 @@ async def _run(args: argparse.Namespace) -> int:
             if not isinstance(suite_base, dict):
                 print(f"\ncheck     no {args.suite} baseline; nothing to compare")
                 return 0
-            ok, message = baseline_regression(metrics, suite_base)
+            metric = args.metric or (
+                "faithfulness" if args.suite == "generation" else "hit@5"
+            )
+            ok, message = baseline_regression(metrics, suite_base, metric)
             print(f"\ncheck     {'PASS' if ok else 'FAIL'}  {message}")
             return 0 if ok else 1
 

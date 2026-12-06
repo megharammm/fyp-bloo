@@ -43,6 +43,9 @@ Full container build (demo day):
 scripts\upgrade.ps1
 ```
 
+Measured on a clean database: clone → `upgrade.ps1` → first grounded answer in **86 s**
+(84 s upgrade with a warm Docker layer cache, 1.4 s answer).
+
 Team workflow — branches, reviews, agent rules: **[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)**.
 
 ---
@@ -82,8 +85,9 @@ Team workflow — branches, reviews, agent rules: **[docs/CONTRIBUTING.md](docs/
 ## Evaluation
 
 WP-07 measures retrieval and generation instead of guessing. The golden set is
-`eval/golden.yaml`: 20 starter questions over the five seed documents, to be grown towards
-150 as the corpus grows.
+`eval/golden.yaml`: 150 questions over the 18-document demo corpus — 90 lookup, 45 procedure
+and 15 refusal. It is written by the team against the same corpus, so treat it as a regression
+gate, not an unbiased benchmark.
 
 ```powershell
 # Retrieval only: no LLM, no THX-01, runs in milliseconds.
@@ -98,14 +102,23 @@ uv run python -m bloo.eval --suite retrieval --update-baseline
 uv run python -m bloo.eval --suite retrieval --check
 ```
 
+The chat model only needs to be OpenAI-compatible. NVIDIA NIM works on the free tier:
+`LLM_BASE_URL=https://integrate.api.nvidia.com/v1`, `LLM_MODEL=minimaxai/minimax-m3.1-flash`
+and `LLM_DISABLE_THINKING=1` (NIM reasoning models otherwise spend the whole token
+budget thinking and return an empty answer). `scripts\check-llm.ps1` verifies the trio.
+
+CI runs the same retrieval gate on every pull request against a pgvector service,
+seeding the 18-document corpus first.
+
 Each run writes `eval/snapshots/<suite>-<utc>.json` and prints a
 `metric  previous → current  Δ` table. Baseline targets: **hit@5 ≥ 0.85**, **MRR ≥ 0.7**.
 
-With only five published documents the retrieval ranks saturate (hit@5 1.0, MRR 1.0), so
-treat the current baseline as a wiring check, not a quality claim. The useful signal is
-**refusal accuracy 0.80**: all four out-of-corpus questions scored 0.54–0.67 similarity,
-above the 0.40 cutoff, so retrieval alone would answer them. The generation suite measures
-the real refusal decision, plus faithfulness, answer relevance and citation precision.
+On the 18-document corpus retrieval runs in 1.8 s: **hit@5 1.00**, **recall@10 1.00**,
+**MRR 0.95**, **refusal accuracy 0.90**. The 15 out-of-corpus questions all score above the
+0.40 similarity cutoff, so retrieval alone would answer them. The generation suite asks the
+model anyway and measures the real decision: **refusal accuracy 0.993**, **faithfulness
+0.858**, **answer relevance 0.814**, **citation precision 1.000** over the same 150 questions
+(13.4 min; the LLM is the bottleneck). The committed baseline is in `eval/baseline.json`.
 
 ---
 
@@ -153,7 +166,8 @@ and never run `docker system prune` — `D:\Trivya-Data-Pipeline` shares this ma
 | Queue | Postgres `SKIP LOCKED`, `python -m bloo.worker` |
 | Eval | ✅ P7 · retrieval + generation metrics, snapshots, regression check |
 
-Steady-state RAM ≈ 510 MB with API + worker (each holds an ONNX embedding session).
+Steady-state RAM ≈ 590 MB for the container stack: Postgres 48 MB plus the app and
+worker at 545 MB (both hold an ONNX embedding session).
 
 ---
 
@@ -168,8 +182,8 @@ Steady-state RAM ≈ 510 MB with API + worker (each holds an ONNX embedding sess
 | P4 chat UI | ✅ done |
 | P5 admin console | ✅ done |
 | P6 crawler | ✅ httpx + robots.txt, URL sources, change detection |
-| P7 eval | ✅ 20-question baseline committed (generation pending an LLM key) |
-| P8 hardening + demo | ⬜ |
+| P7 eval | ✅ 150-question baseline; hit@5 1.00, MRR 0.95; generation refusal 0.993, faithfulness 0.86, citation precision 1.00 |
+| P8 hardening + demo | ✅ offline demo, benchmarks, diagrams, 8 screenshots, fresh clone in 86 s |
 | Python runtime parity (port) | ✅ smokes 14/14 · 22/22 · 20/20 |
 
 Work package detail, acceptance criteria and the agent protocol: **[PLAYBOOK.md](PLAYBOOK.md)**.
