@@ -99,6 +99,12 @@ def test_pick_quote_caps_a_matching_sentence_at_320_chars():
     assert len(quote) == 320
 
 
+def test_refusal_detection_ignores_the_apostrophe():
+    assert is_refusal(REFUSAL)
+    assert is_refusal("I couldn’t find that in the campus documents. Please check.")
+    assert not is_refusal("The hostel fee is Rs 48,000 per semester [1].")
+
+
 def test_refusal_text_is_stable():
     assert REFUSAL == (
         "I couldn't find that in the campus documents. Please check with the admin office."

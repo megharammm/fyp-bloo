@@ -67,7 +67,6 @@ async def run_generation(
             row["refused"] = True
             rows.append(row)
             continue
-
         context = "\n\n".join(chunk.text for chunk in prepared.chunks)
         if use_thx:
             supported = await thx.noul(context, out.answer)

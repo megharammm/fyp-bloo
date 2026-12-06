@@ -44,6 +44,7 @@ if ([string]::IsNullOrWhiteSpace($key)) {
     Write-Host 'Create a key at https://opencode.ai/console, then set:' -ForegroundColor DarkGray
     Write-Host '  LLM_BASE_URL=https://opencode.ai/inference/go/openai/v1   (Go subscription)' -ForegroundColor DarkGray
     Write-Host '  LLM_BASE_URL=https://opencode.ai/inference/openai/v1      (Console pay-as-you-go)' -ForegroundColor DarkGray
+    Write-Host '  LLM_BASE_URL=https://integrate.api.nvidia.com/v1         (NVIDIA NIM free tier)' -ForegroundColor DarkGray
     exit 1
 }
 
@@ -58,19 +59,24 @@ if ($BaseUrl -match '/chat/completions$') {
 }
 $url = "$BaseUrl/chat/completions"
 $isGo = $BaseUrl -match '/inference/go/'
+$provider = if ($isGo) { 'OpenCode Go' }
+            elseif ($BaseUrl -match 'opencode\.ai') { 'OpenCode Console' }
+            elseif ($BaseUrl -match 'nvidia\.com') { 'NVIDIA NIM' }
+            else { 'generic' }
 
-# Go asks clients to identify themselves and send a stable session id.
-$session = [guid]::NewGuid().ToString()
 $headers = @{
-    Authorization        = "Bearer $key"
-    'User-Agent'         = 'BlooAI/0.1'
-    'x-opencode-session' = $session
+    Authorization = "Bearer $key"
+    'User-Agent'  = 'BlooAI/0.1'
+}
+# OpenCode asks clients to send a stable session id; other providers ignore it.
+if ($BaseUrl -match 'opencode\.ai') {
+    $headers['x-opencode-session'] = [guid]::NewGuid().ToString()
 }
 
 Write-Host "POST $url" -ForegroundColor Cyan
 Write-Host "  model  $model" -ForegroundColor DarkGray
 Write-Host "  key    len=$($key.Length) prefix=$($key.Substring(0,[Math]::Min(6,$key.Length)))" -ForegroundColor DarkGray
-Write-Host "  mode   $(if ($isGo) { 'OpenCode Go' } else { 'generic / Console' })" -ForegroundColor DarkGray
+Write-Host "  mode   $provider" -ForegroundColor DarkGray
 
 $body = @{
     model      = $model
@@ -113,7 +119,7 @@ try {
     switch ($code) {
         401 {
             Write-Host '  the key was rejected by the provider.' -ForegroundColor Yellow
-            Write-Host '  Create or re-copy one at https://opencode.ai/console -> API keys.' -ForegroundColor DarkGray
+            Write-Host '  Re-copy LLM_API_KEY from the provider console for this base URL.' -ForegroundColor DarkGray
         }
         402 {
             Write-Host '  the key authenticated, but this endpoint has no balance.' -ForegroundColor Yellow
@@ -128,6 +134,10 @@ try {
         404 {
             Write-Host '  the path does not exist - LLM_BASE_URL is probably wrong.' -ForegroundColor Yellow
             Write-Host "  expected shape: https://host/v1  ->  $BaseUrl/chat/completions" -ForegroundColor DarkGray
+        }
+        410 {
+            Write-Host '  the provider retired this model.' -ForegroundColor Yellow
+            Write-Host '  Pick a model the account still serves (NIM: GET /v1/models).' -ForegroundColor DarkGray
         }
         429 {
             Write-Host '  rate limited by the provider.' -ForegroundColor Yellow

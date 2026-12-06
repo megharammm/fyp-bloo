@@ -102,6 +102,11 @@ uv run python -m bloo.eval --suite retrieval --update-baseline
 uv run python -m bloo.eval --suite retrieval --check
 ```
 
+The chat model only needs to be OpenAI-compatible. NVIDIA NIM works on the free tier:
+`LLM_BASE_URL=https://integrate.api.nvidia.com/v1`, `LLM_MODEL=minimaxai/minimax-m3.1-flash`
+and `LLM_DISABLE_THINKING=1` (NIM reasoning models otherwise spend the whole token
+budget thinking and return an empty answer). `scripts\check-llm.ps1` verifies the trio.
+
 CI runs the same retrieval gate on every pull request against a pgvector service,
 seeding the 18-document corpus first.
 
@@ -161,7 +166,8 @@ and never run `docker system prune` — `D:\Trivya-Data-Pipeline` shares this ma
 | Queue | Postgres `SKIP LOCKED`, `python -m bloo.worker` |
 | Eval | ✅ P7 · retrieval + generation metrics, snapshots, regression check |
 
-Steady-state RAM ≈ 510 MB with API + worker (each holds an ONNX embedding session).
+Steady-state RAM ≈ 590 MB for the container stack: Postgres 48 MB plus the app and
+worker at 545 MB (both hold an ONNX embedding session).
 
 ---
 
@@ -176,8 +182,8 @@ Steady-state RAM ≈ 510 MB with API + worker (each holds an ONNX embedding sess
 | P4 chat UI | ✅ done |
 | P5 admin console | ✅ done |
 | P6 crawler | ✅ httpx + robots.txt, URL sources, change detection |
-| P7 eval | ✅ 20-question baseline committed (generation pending an LLM key) |
-| P8 hardening + demo | ⬜ |
+| P7 eval | ✅ 150-question baseline; hit@5 1.00, MRR 0.95; generation refusal 0.993, faithfulness 0.86, citation precision 1.00 |
+| P8 hardening + demo | ✅ offline demo, benchmarks, diagrams, 8 screenshots, fresh clone in 86 s |
 | Python runtime parity (port) | ✅ smokes 14/14 · 22/22 · 20/20 |
 
 Work package detail, acceptance criteria and the agent protocol: **[PLAYBOOK.md](PLAYBOOK.md)**.
