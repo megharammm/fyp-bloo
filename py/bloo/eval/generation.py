@@ -55,7 +55,7 @@ async def run_generation(
             "citation_precision": None,
         }
 
-        if question.should_refuse or refused:
+        if refused:
             rows.append(row)
             continue
 
@@ -64,6 +64,7 @@ async def run_generation(
         row["citations"] = len(out.citations)
         if out.refused:
             predicted[-1] = True
+            row["refused"] = True
             rows.append(row)
             continue
 

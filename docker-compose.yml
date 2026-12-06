@@ -49,6 +49,12 @@ services:
       BLOO_DATA_DIR: /data
       BLOO_CONTENT_DIR: /content
       BLOO_AUTO_MIGRATE: "1"
+      # Inside a container 127.0.0.1 is the container itself, so point the
+      # optional host THX-01 sidecar at the Docker host instead. Override with
+      # HALX_DOCKER_BASE_URL=http://thx01:8095 when using the thx01 profile.
+      HALX_BASE_URL: ${HALX_DOCKER_BASE_URL:-http://host.docker.internal:8095}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     env_file:
       - path: .env
         required: false

@@ -59,3 +59,15 @@ scripts\smoke-wp03.ps1 -UseRunning   # truncates, re-ingests, re-publishes the s
 
 That leaves 18 published documents and 106 chunks, which is the state this
 script assumes.
+## Screens
+
+| | |
+|---|---|
+| ![Chat landing](screenshots/01-chat.png) | ![Streaming answer](screenshots/02-streaming.png) |
+| **01** Chat landing with suggestion chips | **02** Answer streaming in token by token |
+| ![Citations](screenshots/03-citations.png) | ![Refusal](screenshots/04-refusal.png) |
+| **03** Grounded answer with verbatim citations | **04** Out-of-scope question refused, no citations |
+| ![Admin](screenshots/05-admin.png) | ![Document detail](screenshots/06-document.png) |
+| **05** Knowledge console, stats and offline toggle | **06** Document detail with publish controls |
+| ![Chunks](screenshots/07-chunks.png) | ![Offline](screenshots/08-offline.png) |
+| **07** Chunk inspector with section and page | **08** Cached answer with the amber offline badge |

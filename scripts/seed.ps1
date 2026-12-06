@@ -21,7 +21,8 @@ Set-Location $repo
 $seed = Join-Path $repo 'content/seed'
 if (-not (Test-Path $seed)) { throw "Missing content/seed" }
 
-$files = Get-ChildItem -Path $seed -Recurse -File -Include *.pdf, *.docx, *.html, *.md, *.txt
+$files = Get-ChildItem -Path $seed -Recurse -File -Include *.pdf, *.docx, *.html, *.md, *.txt |
+    Where-Object { $_.Name -notin @('README.md', 'manifest.json') }
 Write-Host "seed corpus: $($files.Count) files" -ForegroundColor Cyan
 if ($files.Count -eq 0) {
     Write-Warning 'No seed files yet. Drop PDFs into content/seed and re-run.'
