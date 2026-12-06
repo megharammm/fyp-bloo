@@ -1,0 +1,3887 @@
+{
+  "suite": "retrieval",
+  "created_at": "2026-12-06T07:34:31+00:00",
+  "elapsed_ms": 1829,
+  "corpus": {
+    "documents": 18,
+    "chunks": 106
+  },
+  "metrics": {
+    "hit@5": 1.0,
+    "recall@10": 1.0,
+    "mrr": 0.9496296296296295,
+    "refusal_accuracy": 0.9
+  },
+  "questions": [
+    {
+      "id": "q001",
+      "question": "What is the tuition fee for the B.Tech programme?",
+      "category": "fees",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.9458,
+      "gold_docs": [
+        "af2015bd-15de-4783-998f-f9d57a3b79ea"
+      ],
+      "ranked_docs": [
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q002",
+      "question": "How much is the hostel fee per semester?",
+      "category": "fees",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.9123,
+      "gold_docs": [
+        "af2015bd-15de-4783-998f-f9d57a3b79ea"
+      ],
+      "ranked_docs": [
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q003",
+      "question": "How do I apply for a hostel refund?",
+      "category": "fees",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.834,
+      "gold_docs": [
+        "af2015bd-15de-4783-998f-f9d57a3b79ea"
+      ],
+      "ranked_docs": [
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q004",
+      "question": "When do merit scholarship applications close?",
+      "category": "fees",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8272,
+      "gold_docs": [
+        "af2015bd-15de-4783-998f-f9d57a3b79ea"
+      ],
+      "ranked_docs": [
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "q005",
+      "question": "What are the quiet hours in the hostel?",
+      "category": "hostel",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8932,
+      "gold_docs": [
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "ranked_docs": [
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q006",
+      "question": "What time must day visitors leave the hostel?",
+      "category": "hostel",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8437,
+      "gold_docs": [
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "ranked_docs": [
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q007",
+      "question": "What are the mess timings?",
+      "category": "hostel",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7749,
+      "gold_docs": [
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "ranked_docs": [
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q008",
+      "question": "How do I report a plumbing fault in the hostel?",
+      "category": "hostel",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7593,
+      "gold_docs": [
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "ranked_docs": [
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q009",
+      "question": "What are the central library timings on Saturdays?",
+      "category": "library",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8856,
+      "gold_docs": [
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd"
+      ],
+      "ranked_docs": [
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q010",
+      "question": "How many books can an undergraduate borrow at a time?",
+      "category": "library",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.9008,
+      "gold_docs": [
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd"
+      ],
+      "ranked_docs": [
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q011",
+      "question": "How do I access IEEE Xplore from off campus?",
+      "category": "library",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8252,
+      "gold_docs": [
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd"
+      ],
+      "ranked_docs": [
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q012",
+      "question": "Which bus route goes to the north campus?",
+      "category": "transport",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8463,
+      "gold_docs": [
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84"
+      ],
+      "ranked_docs": [
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q013",
+      "question": "How much does a semester bus pass cost?",
+      "category": "transport",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.9242,
+      "gold_docs": [
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84"
+      ],
+      "ranked_docs": [
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "q014",
+      "question": "When do end semester examinations begin?",
+      "category": "exams",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.9098,
+      "gold_docs": [
+        "9a237780-3b1d-4338-87f9-53099eebbc77"
+      ],
+      "ranked_docs": [
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q015",
+      "question": "What is the revaluation fee per paper?",
+      "category": "exams",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8367,
+      "gold_docs": [
+        "9a237780-3b1d-4338-87f9-53099eebbc77"
+      ],
+      "ranked_docs": [
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q016",
+      "question": "How do I register for a backlog examination?",
+      "category": "exams",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.857,
+      "gold_docs": [
+        "9a237780-3b1d-4338-87f9-53099eebbc77"
+      ],
+      "ranked_docs": [
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q017",
+      "question": "What is the price of a new laptop in the campus store?",
+      "category": "general",
+      "should_refuse": true,
+      "refused": false,
+      "best_similarity": 0.674,
+      "gold_docs": [],
+      "ranked_docs": [
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6"
+      ],
+      "hit@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q018",
+      "question": "Who is the Vice Chancellor of the university?",
+      "category": "general",
+      "should_refuse": true,
+      "refused": false,
+      "best_similarity": 0.5871,
+      "gold_docs": [],
+      "ranked_docs": [
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "hit@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q019",
+      "question": "What is on the canteen menu today?",
+      "category": "general",
+      "should_refuse": true,
+      "refused": false,
+      "best_similarity": 0.6699,
+      "gold_docs": [],
+      "ranked_docs": [
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3"
+      ],
+      "hit@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q020",
+      "question": "How do I apply for a passport?",
+      "category": "general",
+      "should_refuse": true,
+      "refused": false,
+      "best_similarity": 0.6731,
+      "gold_docs": [],
+      "ranked_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "hit@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q021",
+      "question": "How do I pay the B.Tech tuition fee?",
+      "category": "fees",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.873,
+      "gold_docs": [
+        "af2015bd-15de-4783-998f-f9d57a3b79ea"
+      ],
+      "ranked_docs": [
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q022",
+      "question": "What is the late payment fine for tuition?",
+      "category": "fees",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7137,
+      "gold_docs": [
+        "af2015bd-15de-4783-998f-f9d57a3b79ea"
+      ],
+      "ranked_docs": [
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q023",
+      "question": "How much are the hostel mess charges?",
+      "category": "fees",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8723,
+      "gold_docs": [
+        "af2015bd-15de-4783-998f-f9d57a3b79ea"
+      ],
+      "ranked_docs": [
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q024",
+      "question": "How much is the hostel security deposit and when is it refunded?",
+      "category": "fees",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8722,
+      "gold_docs": [
+        "af2015bd-15de-4783-998f-f9d57a3b79ea"
+      ],
+      "ranked_docs": [
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q025",
+      "question": "What is the deadline for requesting a late plate at the mess?",
+      "category": "hostel",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7989,
+      "gold_docs": [
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "ranked_docs": [
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q026",
+      "question": "How are first-year hostel rooms allotted?",
+      "category": "hostel",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8235,
+      "gold_docs": [
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "ranked_docs": [
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q027",
+      "question": "How quickly are urgent hostel maintenance issues fixed?",
+      "category": "hostel",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7811,
+      "gold_docs": [
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "ranked_docs": [
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q028",
+      "question": "How do I change my hostel room?",
+      "category": "hostel",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7119,
+      "gold_docs": [
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "ranked_docs": [
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q029",
+      "question": "What is the overdue fine for a library book?",
+      "category": "library",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8229,
+      "gold_docs": [
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd"
+      ],
+      "ranked_docs": [
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q030",
+      "question": "What should I do if I lose a library book?",
+      "category": "library",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7283,
+      "gold_docs": [
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd"
+      ],
+      "ranked_docs": [
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q031",
+      "question": "How do I book a group study room in the library?",
+      "category": "library",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7885,
+      "gold_docs": [
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd"
+      ],
+      "ranked_docs": [
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q032",
+      "question": "Can I borrow reference volumes or journals?",
+      "category": "library",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7486,
+      "gold_docs": [
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd"
+      ],
+      "ranked_docs": [
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "9a237780-3b1d-4338-87f9-53099eebbc77"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q033",
+      "question": "What are the central library hours on weekdays?",
+      "category": "library",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8866,
+      "gold_docs": [
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd"
+      ],
+      "ranked_docs": [
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q034",
+      "question": "How often does the campus shuttle run?",
+      "category": "transport",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8937,
+      "gold_docs": [
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84"
+      ],
+      "ranked_docs": [
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q035",
+      "question": "When does Route 19 leave for the airport?",
+      "category": "transport",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.6858,
+      "gold_docs": [
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84"
+      ],
+      "ranked_docs": [
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q036",
+      "question": "What do I need to apply for a semester bus pass?",
+      "category": "transport",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.823,
+      "gold_docs": [
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84"
+      ],
+      "ranked_docs": [
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "q037",
+      "question": "What should I do if I leave an item on a campus bus?",
+      "category": "transport",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8184,
+      "gold_docs": [
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84"
+      ],
+      "ranked_docs": [
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q038",
+      "question": "When are hall tickets released?",
+      "category": "exams",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.854,
+      "gold_docs": [
+        "9a237780-3b1d-4338-87f9-53099eebbc77"
+      ],
+      "ranked_docs": [
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q039",
+      "question": "How do I get a hall ticket if my attendance is below 75 percent?",
+      "category": "exams",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7745,
+      "gold_docs": [
+        "9a237780-3b1d-4338-87f9-53099eebbc77"
+      ],
+      "ranked_docs": [
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q040",
+      "question": "What is the penalty for using unauthorised material in an examination?",
+      "category": "exams",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8312,
+      "gold_docs": [
+        "9a237780-3b1d-4338-87f9-53099eebbc77"
+      ],
+      "ranked_docs": [
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "q041",
+      "question": "How do I appeal a malpractice decision?",
+      "category": "exams",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7334,
+      "gold_docs": [
+        "9a237780-3b1d-4338-87f9-53099eebbc77"
+      ],
+      "ranked_docs": [
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q042",
+      "question": "When are backlog examinations held?",
+      "category": "exams",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.939,
+      "gold_docs": [
+        "9a237780-3b1d-4338-87f9-53099eebbc77"
+      ],
+      "ranked_docs": [
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q043",
+      "question": "How do I become eligible for B.Tech admission?",
+      "category": "admissions",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7986,
+      "gold_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3"
+      ],
+      "ranked_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "9a237780-3b1d-4338-87f9-53099eebbc77"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q044",
+      "question": "When is the BLOO-CET entrance test held?",
+      "category": "admissions",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.785,
+      "gold_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3"
+      ],
+      "ranked_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q045",
+      "question": "When do admission applications open and close?",
+      "category": "admissions",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7767,
+      "gold_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3"
+      ],
+      "ranked_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "ed598676-bd98-45c4-8bec-283009a6de2e"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q046",
+      "question": "What is the application fee, and can I apply late?",
+      "category": "admissions",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7726,
+      "gold_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3"
+      ],
+      "ranked_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q047",
+      "question": "How long do I have to pay the first-semester fee after seat allotment?",
+      "category": "admissions",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7795,
+      "gold_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3"
+      ],
+      "ranked_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q048",
+      "question": "When do autumn semester classes begin?",
+      "category": "calendar",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8722,
+      "gold_docs": [
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175"
+      ],
+      "ranked_docs": [
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q049",
+      "question": "What is the add/drop deadline for the autumn semester?",
+      "category": "calendar",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8345,
+      "gold_docs": [
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175"
+      ],
+      "ranked_docs": [
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "ed598676-bd98-45c4-8bec-283009a6de2e"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q050",
+      "question": "When are the autumn mid-semester examinations?",
+      "category": "calendar",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8844,
+      "gold_docs": [
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175"
+      ],
+      "ranked_docs": [
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "q051",
+      "question": "How do I upload my admission documents?",
+      "category": "admissions",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7478,
+      "gold_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3"
+      ],
+      "ranked_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q052",
+      "question": "When does admission counselling begin?",
+      "category": "admissions",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8554,
+      "gold_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3"
+      ],
+      "ranked_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q053",
+      "question": "How are admission seats allotted during counselling?",
+      "category": "admissions",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8058,
+      "gold_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3"
+      ],
+      "ranked_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "9a237780-3b1d-4338-87f9-53099eebbc77"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q054",
+      "question": "How do I apply for lateral entry to the second year?",
+      "category": "admissions",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8523,
+      "gold_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3"
+      ],
+      "ranked_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q055",
+      "question": "When does the winter semester begin?",
+      "category": "calendar",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8849,
+      "gold_docs": [
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175"
+      ],
+      "ranked_docs": [
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q056",
+      "question": "What is the winter add/drop deadline?",
+      "category": "calendar",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7319,
+      "gold_docs": [
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175"
+      ],
+      "ranked_docs": [
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q057",
+      "question": "When is the convocation?",
+      "category": "calendar",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8163,
+      "gold_docs": [
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175"
+      ],
+      "ranked_docs": [
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q058",
+      "question": "How do I get a transcript and what does it cost?",
+      "category": "calendar",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7905,
+      "gold_docs": [
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175"
+      ],
+      "ranked_docs": [
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "q059",
+      "question": "What must I clear before graduating?",
+      "category": "calendar",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.635,
+      "gold_docs": [
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175"
+      ],
+      "ranked_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "q060",
+      "question": "What CGPA is needed for the merit scholarship?",
+      "category": "scholarships",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8958,
+      "gold_docs": [
+        "5c7e5622-5bb1-4bb8-937e-696e82177589"
+      ],
+      "ranked_docs": [
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q061",
+      "question": "What CGPA must I maintain to keep the merit scholarship?",
+      "category": "scholarships",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8654,
+      "gold_docs": [
+        "5c7e5622-5bb1-4bb8-937e-696e82177589"
+      ],
+      "ranked_docs": [
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q062",
+      "question": "What is the income limit for the need-based grant?",
+      "category": "scholarships",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8372,
+      "gold_docs": [
+        "5c7e5622-5bb1-4bb8-937e-696e82177589"
+      ],
+      "ranked_docs": [
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "9a237780-3b1d-4338-87f9-53099eebbc77"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q063",
+      "question": "When is the need-based grant application due?",
+      "category": "scholarships",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8086,
+      "gold_docs": [
+        "5c7e5622-5bb1-4bb8-937e-696e82177589"
+      ],
+      "ranked_docs": [
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "ed598676-bd98-45c4-8bec-283009a6de2e"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q064",
+      "question": "How much is the sports scholarship?",
+      "category": "scholarships",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8738,
+      "gold_docs": [
+        "5c7e5622-5bb1-4bb8-937e-696e82177589"
+      ],
+      "ranked_docs": [
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "9a237780-3b1d-4338-87f9-53099eebbc77"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q065",
+      "question": "How do SC/ST students apply for the tuition waiver?",
+      "category": "scholarships",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8234,
+      "gold_docs": [
+        "5c7e5622-5bb1-4bb8-937e-696e82177589"
+      ],
+      "ranked_docs": [
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q066",
+      "question": "How much is the minority scholarship?",
+      "category": "scholarships",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7965,
+      "gold_docs": [
+        "5c7e5622-5bb1-4bb8-937e-696e82177589"
+      ],
+      "ranked_docs": [
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q067",
+      "question": "How are scholarships paid out?",
+      "category": "scholarships",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.744,
+      "gold_docs": [
+        "5c7e5622-5bb1-4bb8-937e-696e82177589"
+      ],
+      "ranked_docs": [
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q068",
+      "question": "What CGPA do I need for campus placements?",
+      "category": "placements",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8489,
+      "gold_docs": [
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac"
+      ],
+      "ranked_docs": [
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q069",
+      "question": "When does placement registration open and close?",
+      "category": "placements",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8969,
+      "gold_docs": [
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac"
+      ],
+      "ranked_docs": [
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q070",
+      "question": "What should I upload for placement registration?",
+      "category": "placements",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7839,
+      "gold_docs": [
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac"
+      ],
+      "ranked_docs": [
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q071",
+      "question": "When do pre-placement talks begin?",
+      "category": "placements",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.9255,
+      "gold_docs": [
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac"
+      ],
+      "ranked_docs": [
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q072",
+      "question": "What happens if I miss a pre-placement talk?",
+      "category": "placements",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8088,
+      "gold_docs": [
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac"
+      ],
+      "ranked_docs": [
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q073",
+      "question": "When do placement interviews start?",
+      "category": "placements",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8315,
+      "gold_docs": [
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac"
+      ],
+      "ranked_docs": [
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q074",
+      "question": "How do I accept a second job offer?",
+      "category": "placements",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7749,
+      "gold_docs": [
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac"
+      ],
+      "ranked_docs": [
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q075",
+      "question": "When is the summer internship registration deadline?",
+      "category": "placements",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8733,
+      "gold_docs": [
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac"
+      ],
+      "ranked_docs": [
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q076",
+      "question": "By what time must I register overnight leave in the hostel?",
+      "category": "hostel",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8733,
+      "gold_docs": [
+        "ed598676-bd98-45c4-8bec-283009a6de2e"
+      ],
+      "ranked_docs": [
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q077",
+      "question": "What is the fine for an unauthorised absence over seven days?",
+      "category": "hostel",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7533,
+      "gold_docs": [
+        "ed598676-bd98-45c4-8bec-283009a6de2e"
+      ],
+      "ranked_docs": [
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q078",
+      "question": "How do I book the guest house for my parents?",
+      "category": "hostel",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.6978,
+      "gold_docs": [
+        "ed598676-bd98-45c4-8bec-283009a6de2e"
+      ],
+      "ranked_docs": [
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "9a237780-3b1d-4338-87f9-53099eebbc77"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q079",
+      "question": "Which electrical appliances are banned in hostel rooms?",
+      "category": "hostel",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.852,
+      "gold_docs": [
+        "ed598676-bd98-45c4-8bec-283009a6de2e"
+      ],
+      "ranked_docs": [
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q080",
+      "question": "What is the penalty for a first smoking or alcohol violation?",
+      "category": "hostel",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.6609,
+      "gold_docs": [
+        "ed598676-bd98-45c4-8bec-283009a6de2e"
+      ],
+      "ranked_docs": [
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q081",
+      "question": "When are hostel rooms inspected?",
+      "category": "hostel",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8276,
+      "gold_docs": [
+        "ed598676-bd98-45c4-8bec-283009a6de2e"
+      ],
+      "ranked_docs": [
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q082",
+      "question": "How long do I have to vacate my room after the last exam?",
+      "category": "hostel",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.835,
+      "gold_docs": [
+        "ed598676-bd98-45c4-8bec-283009a6de2e"
+      ],
+      "ranked_docs": [
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q083",
+      "question": "When is the hostel security deposit refunded?",
+      "category": "hostel",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8662,
+      "gold_docs": [
+        "ed598676-bd98-45c4-8bec-283009a6de2e"
+      ],
+      "ranked_docs": [
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "q084",
+      "question": "What attendance do I need to sit the end-semester examination?",
+      "category": "exams",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8812,
+      "gold_docs": [
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b"
+      ],
+      "ranked_docs": [
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q085",
+      "question": "What grade is needed to pass a course?",
+      "category": "exams",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7688,
+      "gold_docs": [
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b"
+      ],
+      "ranked_docs": [
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q086",
+      "question": "What is the pass mark for a laboratory course?",
+      "category": "exams",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8606,
+      "gold_docs": [
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b"
+      ],
+      "ranked_docs": [
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q087",
+      "question": "How many supplementary attempts are allowed per course?",
+      "category": "exams",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7928,
+      "gold_docs": [
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b"
+      ],
+      "ranked_docs": [
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q088",
+      "question": "When are supplementary examinations held?",
+      "category": "exams",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8893,
+      "gold_docs": [
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b"
+      ],
+      "ranked_docs": [
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q089",
+      "question": "What is the penalty for malpractice in an examination?",
+      "category": "exams",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8382,
+      "gold_docs": [
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b"
+      ],
+      "ranked_docs": [
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q090",
+      "question": "How do I apply for revaluation?",
+      "category": "exams",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7773,
+      "gold_docs": [
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b"
+      ],
+      "ranked_docs": [
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "q091",
+      "question": "How much is a semester bus pass for staff?",
+      "category": "transport",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.9064,
+      "gold_docs": [
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "ranked_docs": [
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q092",
+      "question": "Which routes can I use with a semester pass?",
+      "category": "transport",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7571,
+      "gold_docs": [
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "ranked_docs": [
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q093",
+      "question": "How do I renew my bus pass?",
+      "category": "transport",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7786,
+      "gold_docs": [
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "ranked_docs": [
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "9a237780-3b1d-4338-87f9-53099eebbc77"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q094",
+      "question": "How do I get a duplicate bus pass?",
+      "category": "transport",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.778,
+      "gold_docs": [
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "ranked_docs": [
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q095",
+      "question": "How do I get a car parking permit?",
+      "category": "transport",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7255,
+      "gold_docs": [
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "ranked_docs": [
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q096",
+      "question": "What is the fine for parking in the academic quadrangle?",
+      "category": "transport",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8439,
+      "gold_docs": [
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "ranked_docs": [
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "q097",
+      "question": "How long are lost items held at the transport office?",
+      "category": "transport",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8793,
+      "gold_docs": [
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "ranked_docs": [
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q098",
+      "question": "How do I report a missed shuttle?",
+      "category": "transport",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7297,
+      "gold_docs": [
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "ranked_docs": [
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q099",
+      "question": "What is the anti-ragging helpline number?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8669,
+      "gold_docs": [
+        "4fdd40ca-da2e-4666-8a95-479e69d97494"
+      ],
+      "ranked_docs": [
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "9a237780-3b1d-4338-87f9-53099eebbc77"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q100",
+      "question": "Who chairs the anti-ragging committee?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8628,
+      "gold_docs": [
+        "4fdd40ca-da2e-4666-8a95-479e69d97494"
+      ],
+      "ranked_docs": [
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q101",
+      "question": "How quickly does the anti-ragging committee meet after a complaint?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8306,
+      "gold_docs": [
+        "4fdd40ca-da2e-4666-8a95-479e69d97494"
+      ],
+      "ranked_docs": [
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q102",
+      "question": "How do I report ragging anonymously?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8205,
+      "gold_docs": [
+        "4fdd40ca-da2e-4666-8a95-479e69d97494"
+      ],
+      "ranked_docs": [
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q103",
+      "question": "What interim measures can the anti-ragging committee impose?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8609,
+      "gold_docs": [
+        "4fdd40ca-da2e-4666-8a95-479e69d97494"
+      ],
+      "ranked_docs": [
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q104",
+      "question": "What are the penalties for confirmed ragging?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8599,
+      "gold_docs": [
+        "4fdd40ca-da2e-4666-8a95-479e69d97494"
+      ],
+      "ranked_docs": [
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q105",
+      "question": "What must new students complete during orientation?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.6479,
+      "gold_docs": [
+        "4fdd40ca-da2e-4666-8a95-479e69d97494"
+      ],
+      "ranked_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ed598676-bd98-45c4-8bec-283009a6de2e"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.2
+    },
+    {
+      "id": "q106",
+      "question": "Which Wi-Fi network should students use?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.788,
+      "gold_docs": [
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "ranked_docs": [
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q107",
+      "question": "How many devices can I connect to campus Wi-Fi?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7786,
+      "gold_docs": [
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "ranked_docs": [
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q108",
+      "question": "What is the student email address format?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.6864,
+      "gold_docs": [
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "ranked_docs": [
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q109",
+      "question": "How do I reset my institute password?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7021,
+      "gold_docs": [
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "ranked_docs": [
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q110",
+      "question": "Where is course material published?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.6641,
+      "gold_docs": [
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "ranked_docs": [
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q111",
+      "question": "How late can I submit an assignment on the LMS?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8347,
+      "gold_docs": [
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "ranked_docs": [
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q112",
+      "question": "How do I access IEEE and Springer from off campus?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.854,
+      "gold_docs": [
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "ranked_docs": [
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "q113",
+      "question": "What are the computer lab hours?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.806,
+      "gold_docs": [
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "ranked_docs": [
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "9a237780-3b1d-4338-87f9-53099eebbc77"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q114",
+      "question": "What are the campus clinic hours?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8402,
+      "gold_docs": [
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060"
+      ],
+      "ranked_docs": [
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q115",
+      "question": "What number do I call for the campus ambulance?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8695,
+      "gold_docs": [
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060"
+      ],
+      "ranked_docs": [
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q116",
+      "question": "What is the health insurance sum insured?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7768,
+      "gold_docs": [
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060"
+      ],
+      "ranked_docs": [
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q117",
+      "question": "How do I file a health insurance claim?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.6705,
+      "gold_docs": [
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060"
+      ],
+      "ranked_docs": [
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q118",
+      "question": "How do I book a counselling appointment?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7715,
+      "gold_docs": [
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060"
+      ],
+      "ranked_docs": [
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q119",
+      "question": "How do I get sick leave for more than two days?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7265,
+      "gold_docs": [
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060"
+      ],
+      "ranked_docs": [
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q120",
+      "question": "When is the vaccination camp held?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7661,
+      "gold_docs": [
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060"
+      ],
+      "ranked_docs": [
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q121",
+      "question": "What are the gym timings?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7403,
+      "gold_docs": [
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b"
+      ],
+      "ranked_docs": [
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q122",
+      "question": "What do I need before using the weights section?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.6373,
+      "gold_docs": [
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b"
+      ],
+      "ranked_docs": [
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q123",
+      "question": "How much does a personal trainer cost?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.6139,
+      "gold_docs": [
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b"
+      ],
+      "ranked_docs": [
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "9a237780-3b1d-4338-87f9-53099eebbc77"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "q124",
+      "question": "How do I book a tennis or basketball court?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7212,
+      "gold_docs": [
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b"
+      ],
+      "ranked_docs": [
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q125",
+      "question": "What is the fine for returning sports equipment late?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8112,
+      "gold_docs": [
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b"
+      ],
+      "ranked_docs": [
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q126",
+      "question": "When are institute team trials?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8047,
+      "gold_docs": [
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b"
+      ],
+      "ranked_docs": [
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "9a237780-3b1d-4338-87f9-53099eebbc77"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q127",
+      "question": "How do I join an institute team?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.6402,
+      "gold_docs": [
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b"
+      ],
+      "ranked_docs": [
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q128",
+      "question": "How many members does a new club need?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7618,
+      "gold_docs": [
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6"
+      ],
+      "ranked_docs": [
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q129",
+      "question": "When is club registration renewed?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.747,
+      "gold_docs": [
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6"
+      ],
+      "ranked_docs": [
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q130",
+      "question": "How do I start a new club?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7518,
+      "gold_docs": [
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6"
+      ],
+      "ranked_docs": [
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q131",
+      "question": "What startup grant does an approved club receive?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.7732,
+      "gold_docs": [
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6"
+      ],
+      "ranked_docs": [
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "ed598676-bd98-45c4-8bec-283009a6de2e"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q132",
+      "question": "What is the maximum annual grant for a club?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.86,
+      "gold_docs": [
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6"
+      ],
+      "ranked_docs": [
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q133",
+      "question": "How do I register a club event?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.797,
+      "gold_docs": [
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6"
+      ],
+      "ranked_docs": [
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "9a237780-3b1d-4338-87f9-53099eebbc77"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q134",
+      "question": "How do I file a grievance?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8416,
+      "gold_docs": [
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83"
+      ],
+      "ranked_docs": [
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q135",
+      "question": "How quickly is a grievance acknowledged?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8415,
+      "gold_docs": [
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83"
+      ],
+      "ranked_docs": [
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q136",
+      "question": "How long does a preliminary grievance inquiry take?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8812,
+      "gold_docs": [
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83"
+      ],
+      "ranked_docs": [
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "ed598676-bd98-45c4-8bec-283009a6de2e"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q137",
+      "question": "Who chairs the grievance committee?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.8683,
+      "gold_docs": [
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83"
+      ],
+      "ranked_docs": [
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q138",
+      "question": "How do I appeal a grievance decision?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.784,
+      "gold_docs": [
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83"
+      ],
+      "ranked_docs": [
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q139",
+      "question": "How long are grievance records kept?",
+      "category": "general",
+      "should_refuse": false,
+      "refused": false,
+      "best_similarity": 0.9063,
+      "gold_docs": [
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83"
+      ],
+      "ranked_docs": [
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "ed598676-bd98-45c4-8bec-283009a6de2e"
+      ],
+      "hit@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q140",
+      "question": "Who won the 2011 cricket world cup?",
+      "category": "general",
+      "should_refuse": true,
+      "refused": false,
+      "best_similarity": 0.4825,
+      "gold_docs": [],
+      "ranked_docs": [
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa"
+      ],
+      "hit@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q141",
+      "question": "What is the salary of the director?",
+      "category": "general",
+      "should_refuse": true,
+      "refused": false,
+      "best_similarity": 0.562,
+      "gold_docs": [],
+      "ranked_docs": [
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "hit@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q142",
+      "question": "How do I apply for a US student visa?",
+      "category": "general",
+      "should_refuse": true,
+      "refused": false,
+      "best_similarity": 0.6253,
+      "gold_docs": [],
+      "ranked_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060"
+      ],
+      "hit@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q143",
+      "question": "What is the institute's NIRF ranking for 2026?",
+      "category": "general",
+      "should_refuse": true,
+      "refused": false,
+      "best_similarity": 0.6059,
+      "gold_docs": [],
+      "ranked_docs": [
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b"
+      ],
+      "hit@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q144",
+      "question": "How many students were placed at Google last year?",
+      "category": "general",
+      "should_refuse": true,
+      "refused": false,
+      "best_similarity": 0.6154,
+      "gold_docs": [],
+      "ranked_docs": [
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd"
+      ],
+      "hit@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q145",
+      "question": "What is the fee for the MBA programme?",
+      "category": "general",
+      "should_refuse": true,
+      "refused": false,
+      "best_similarity": 0.7561,
+      "gold_docs": [],
+      "ranked_docs": [
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "ce5cddbd-35de-4d8d-a01d-636f5b906175",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f"
+      ],
+      "hit@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q146",
+      "question": "What is the phone number of the Vice Chancellor?",
+      "category": "general",
+      "should_refuse": true,
+      "refused": false,
+      "best_similarity": 0.7063,
+      "gold_docs": [],
+      "ranked_docs": [
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "22b679e8-4456-49ef-9ed9-702f5ec79e83"
+      ],
+      "hit@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q147",
+      "question": "How do I get a duplicate Aadhaar card?",
+      "category": "general",
+      "should_refuse": true,
+      "refused": false,
+      "best_similarity": 0.7103,
+      "gold_docs": [],
+      "ranked_docs": [
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589",
+        "9a237780-3b1d-4338-87f9-53099eebbc77",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84"
+      ],
+      "hit@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q148",
+      "question": "How many acres is the campus?",
+      "category": "general",
+      "should_refuse": true,
+      "refused": false,
+      "best_similarity": 0.6363,
+      "gold_docs": [],
+      "ranked_docs": [
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "fd628ed2-9323-40f6-a60a-67be6cc46aac",
+        "5c7e5622-5bb1-4bb8-937e-696e82177589"
+      ],
+      "hit@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q149",
+      "question": "What is the hostel laundry charge?",
+      "category": "general",
+      "should_refuse": true,
+      "refused": false,
+      "best_similarity": 0.828,
+      "gold_docs": [],
+      "ranked_docs": [
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "ac3843fe-6ae0-42e2-918a-ed500cf0b72b",
+        "fb7757d9-8a72-4e8b-915e-6d51c2ce123b",
+        "9661f97b-aec5-41ed-bb4a-8d23f1ecd060"
+      ],
+      "hit@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "q150",
+      "question": "Can I keep a pet in the hostel room?",
+      "category": "general",
+      "should_refuse": true,
+      "refused": false,
+      "best_similarity": 0.7166,
+      "gold_docs": [],
+      "ranked_docs": [
+        "ed598676-bd98-45c4-8bec-283009a6de2e",
+        "5a9849be-722d-47f4-a35e-7490e9c4200b",
+        "af2015bd-15de-4783-998f-f9d57a3b79ea",
+        "4fdd40ca-da2e-4666-8a95-479e69d97494",
+        "775baed9-2024-4191-9cc1-7ff9cc4057dd",
+        "2e63e7d9-9d6c-4278-a0c3-f79620a537fa",
+        "d8ce39e4-a6f8-4039-a668-edb509b3923f",
+        "07ed2c50-67e9-4c76-812b-4ef85a8220b6",
+        "1a9ec1ce-43c9-4f49-82d6-a29c98053f84",
+        "bf5cb9b6-1f79-4451-a837-698967d93fa3"
+      ],
+      "hit@5": 0.0,
+      "recall@10": 0.0,
+      "mrr": 0.0
+    }
+  ]
+}

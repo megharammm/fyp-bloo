@@ -24,7 +24,7 @@ pages are warm.
 | 0:05 | Click **What is the hostel fee per semester?** | "Watch the answer stream in, then the citation." | "Rs 48,000 per semester, payable before 15 August 2026", then a quote card from `fees.md` |
 | 0:20 | Type **What is the deadline for the merit scholarship?** | "Same pipeline, different document." | "30 September 2026 at the administrative office" + quote |
 | 0:35 | Type **Who won the 2011 cricket world cup?** | "It refuses instead of guessing." | "I couldn't find that in the campus documents…" with no citation cards |
-| 0:50 | Open `/admin` | "Nothing is answerable until it is published." | Stats row: 5 documents, 5 published, 26 chunks; document table |
+| 0:50 | Open `/admin` | "Nothing is answerable until it is published." | Stats row: 18 documents, 18 published, 106 chunks; document table |
 | 1:05 | Click a document, show **Publish / Unpublish / Re-ingest** | "One switch controls the retrieval gate." | Status badge and job list |
 | 1:15 | Toggle **Offline demo mode** on | "If the venue Wi-Fi or the model provider dies, the demo still works." | Badge changes to `on` |
 | 1:20 | Back on the chat page, ask the hostel fee again with the network off (or `LLM_BASE_URL` pointed at a dead port) | "Same question, cached answer, clearly labelled." | Amber "Offline demo answer" badge + the same citation |
@@ -57,5 +57,5 @@ worker is running (`scripts\start.ps1` starts both).
 scripts\smoke-wp03.ps1 -UseRunning   # truncates, re-ingests, re-publishes the seed corpus
 ```
 
-That leaves five published documents and 26 chunks, which is the state this
+That leaves 18 published documents and 106 chunks, which is the state this
 script assumes.

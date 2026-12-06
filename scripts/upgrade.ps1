@@ -81,13 +81,9 @@ if (-not $ok) {
 
 # -- 5. content ---------------------------------------------------------------
 if (-not $SkipContent) {
-    Step 5 'Syncing content/ + data/uploads (changed files only)'
-    try {
-        $r = Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:27810/api/admin/sync' -TimeoutSec 60
-        $r | ConvertTo-Json -Depth 5 | Write-Host
-    } catch {
-        Write-Warning "Content sync endpoint not ready yet (expected until P1): $($_.Exception.Message)"
-    }
+    Step 5 'Seeding content/ (sync, wait for ingest, publish)'
+    & (Join-Path $PSScriptRoot 'seed.ps1') -BaseUrl 'http://127.0.0.1:27810'
+    if ($LASTEXITCODE -ne 0) { throw 'Content seed failed.' }
 }
 
 Write-Host "`nBloo AI is running -> http://127.0.0.1:27810" -ForegroundColor Green
