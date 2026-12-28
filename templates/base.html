@@ -10,7 +10,7 @@
       document.documentElement.classList.toggle('compact', localStorage.getItem('bloo.compact') === 'yes');
     } catch {}
   </script>
-  <link rel="stylesheet" href="/static/app.css?v=12" />
+  <link rel="stylesheet" href="/static/app.css?v=13" />
 </head>
 <body>
   {% macro icon(path) -%}
@@ -23,7 +23,7 @@
       <a href="/" class="brand" aria-label="Bloo AI home">
         <svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true">
           <path fill="var(--brand)" d="M4 5a3 3 0 0 1 3-3h10a9 9 0 0 1 8 13 8 8 0 0 1-4 14H10l-6 2z"/>
-          <path fill="none" stroke="white" stroke-linecap="round" stroke-width="2.6" d="M11 9v13h7a3.5 3.5 0 1 0 0-7h-7m0 0h5a3 3 0 1 0 0-6"/>
+          <path fill="none" stroke="var(--bg)" stroke-linecap="round" stroke-width="2.6" d="M11 9v13h7a3.5 3.5 0 1 0 0-7h-7m0 0h5a3 3 0 1 0 0-6"/>
         </svg>
         Bloo AI
       </a>
