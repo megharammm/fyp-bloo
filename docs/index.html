@@ -1,19 +1,68 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="robots" content="noindex" />
-<title>Bloo AI — RAG field guide</title>
-<link rel="canonical" href="./rag-explained.html" />
-<meta http-equiv="refresh" content="0; url=./rag-explained.html" />
-<style>
-  html,body{background:#0b0d12;color:#9aa3b5;margin:0;min-height:100vh;display:grid;place-items:center;
-    font:14px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-  a{color:#57d9a3}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bloo AI — Ask the campus</title>
+  <link rel="stylesheet" href="chat.css" />
 </head>
 <body>
-  <p>Opening the <a href="./rag-explained.html">Bloo RAG field guide</a>…</p>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="dot"></span> Bloo<span class="ai">AI</span>
+    </a>
+    <nav class="nav">
+      <a href="/">Chat</a>
+        <span class="ver">v0.1.0</span>
+    </nav>
+  </header>
+  <main class="shell">
+
+<section class="hero">
+  <h1>Ask anything about campus.</h1>
+  <p class="sub">Grounded answers with quotes from official documents. No guessing.</p>
+</section>
+
+<section class="chat-card" id="chat">
+  <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Conversation">
+    <div class="empty" id="empty">
+      <p class="muted">Try one of these</p>
+      <div class="chips">
+        <button class="chip" type="button">What is the hostel fee per semester?</button>
+        <button class="chip" type="button">How many books can an undergraduate borrow?</button>
+        <button class="chip" type="button">When does the revaluation window open?</button>
+        <button class="chip" type="button">Which bus route goes to the north campus?</button>
+        <button class="chip" type="button">What are the mess timings?</button>
+
+      </div>
+    </div>
+  </div>
+
+  <form class="composer" id="composer" aria-label="Ask a question">
+    <label class="sr-only" for="q">Your question</label>
+    <input id="q" aria-describedby="local-chat" placeholder="Ask a question…" autocomplete="off" autofocus />
+    <button id="send" type="submit" aria-label="Send question" disabled>Send</button>
+  </form>
+  <p class="hint">Preview only. To send questions, <a id="local-chat" href="http://127.0.0.1:27810/">open local chat</a> on the computer running Bloo.</p>
+</section>
+
+<script>
+const input = document.getElementById('q');
+document.querySelectorAll('.chip').forEach(button => {
+  button.addEventListener('click', () => {
+    input.value = button.textContent;
+    input.focus();
+  });
+});
+document.getElementById('composer').addEventListener('submit', event => {
+  event.preventDefault();
+  document.getElementById('local-chat').focus();
+});
+</script>
+
+  </main>
+  <footer class="foot">
+    Campus knowledge, grounded. &middot; Bloo AI
+  </footer>
 </body>
 </html>
