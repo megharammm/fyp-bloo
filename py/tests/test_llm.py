@@ -1,6 +1,11 @@
 from bloo.rag.llm import LlmClient
 
 
+def test_stalled_llm_read_times_out_after_twenty_seconds():
+    client = LlmClient("http://127.0.0.1:9/v1/chat/completions", "test-key", "test-model")
+    assert client._client.timeout.read == 20.0
+
+
 def test_body_carries_the_token_budget_and_thinking_switch():
     client = LlmClient(
         "http://127.0.0.1:9/v1/chat/completions",

@@ -52,7 +52,7 @@ class LlmClient:
         self._disable_thinking = disable_thinking
         self._opencode = "opencode.ai" in url
         self._client = httpx.AsyncClient(
-            timeout=180.0,
+            timeout=20.0,
             headers={"User-Agent": "BlooAI/0.1.0"},
         )
 

@@ -17,3 +17,4 @@ class AppState:
     cfg: Config
     embedder: Embedder
     templates: Environment
+    student_only: bool = False
