@@ -1,6 +1,20 @@
 from fastapi.testclient import TestClient
 
 
+def test_shared_navigation_keeps_private_tools_local():
+    from bloo.api.app import _templates
+
+    templates = _templates()
+    for page in ("chat", "admin", "thx01"):
+        template = templates.get_template(page + ".html")
+        local = template.render(suggestions=["Library?"])
+        assert 'id="sidebar"' in local and 'id="theme"' in local
+        assert 'href="/admin"' in local and 'href="/thx01"' in local
+    public = templates.get_template("chat.html").render(student_only=True)
+    assert 'href="/admin"' not in public and 'href="/thx01"' not in public
+    assert 'id="history"' in public and '<textarea id="q"' in public
+
+
 def test_public_app_exposes_chat_without_admin_or_local_database(monkeypatch):
     from bloo.api.public import app
 

@@ -4,27 +4,68 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{% block title %}Bloo AI{% endblock %}</title>
-  <link rel="stylesheet" href="/static/app.css?v=11" />
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('bloo.theme') || 'system';
+      document.documentElement.classList.toggle('compact', localStorage.getItem('bloo.compact') === 'yes');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/static/app.css?v=12" />
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/">
-      <span class="dot"></span> Bloo<span class="ai">AI</span>
-    </a>
-    <nav class="nav">
-      <a href="/">Chat</a>
+  {% macro icon(path) -%}
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ path }}"/></svg>
+  {%- endmacro %}
+  {% set panel_icon = 'M5 3.5h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2v-13q0-2 2-2ZM9 4v16' %}
+  <div id="shade"></div>
+  <aside id="sidebar" aria-label="Bloo sidebar">
+    <div class="side-top">
+      <a href="/" class="brand" aria-label="Bloo AI home">
+        <svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true">
+          <path fill="var(--brand)" d="M4 5a3 3 0 0 1 3-3h10a9 9 0 0 1 8 13 8 8 0 0 1-4 14H10l-6 2z"/>
+          <path fill="none" stroke="white" stroke-linecap="round" stroke-width="2.6" d="M11 9v13h7a3.5 3.5 0 1 0 0-7h-7m0 0h5a3 3 0 1 0 0-6"/>
+        </svg>
+        Bloo AI
+      </a>
+      <button class="icon-btn" id="close-side" aria-label="Close sidebar" title="Close sidebar">{{ icon(panel_icon) }}</button>
+    </div>
+    <nav aria-label="Workspace">
+      <a href="/" id="new-chat">{{ icon('M11 4H5q-2 0-2 2v13q0 2 2 2h13q2 0 2-2v-6M9 15l1-4 9-9 3 3-9 9-4 1Z') }}New chat</a>
+      <label class="chat-search">{{ icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6') }}
+        <input type="search" id="search-chats" placeholder="Search chats" aria-label="Search chats">
+      </label>
       {% if not student_only %}
-      <a href="/admin">Admin</a>
-      <a href="/thx01">THX-01</a>
+      <a href="/admin">{{ icon('M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z') }}Admin</a>
+      <a href="/thx01">{{ icon('M2 12h5l3-8 4 16 3-8h5') }}THX-01</a>
       {% endif %}
-      <span class="ver">v{{ version }}</span>
     </nav>
-  </header>
-  <main class="{% block main_class %}shell{% endblock %}">
-    {% block content %}{% endblock %}
-  </main>
-  <footer class="foot">
-    Campus knowledge, grounded. &middot; Bloo AI
-  </footer>
+    <h2>Recent chats</h2>
+    <div id="history"></div>
+    <div class="side-bottom">
+      <small id="storage-note" role="status">History on this browser</small>
+      <label for="theme">{{ icon('M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18ZM12 3v18M15 6v12M18 9v6') }}Theme
+        <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+      </label>
+    </div>
+  </aside>
+  <div id="workspace">
+    <header class="workspace-head">
+      <button class="icon-btn" id="open-side" aria-label="Open sidebar" aria-controls="sidebar" title="Open sidebar">{{ icon(panel_icon) }}</button>
+      <span id="page-title">{% block page_name %}Bloo AI{% endblock %}</span>
+      <a class="icon-btn" href="/" title="New chat" aria-label="New chat">{{ icon('M11 4H5q-2 0-2 2v13q0 2 2 2h13q2 0 2-2v-6M9 15l1-4 9-9 3 3-9 9-4 1Z') }}</a>
+    </header>
+    <main class="{% block main_class %}shell{% endblock %}">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <dialog id="edit-chat" aria-labelledby="edit-title">
+    <form id="edit-form">
+      <h2 id="edit-title">Edit chat</h2>
+      <input class="input" id="chat-name" maxlength="90" aria-label="Chat name" required>
+      <p id="delete-note" hidden>Remove this conversation from this browser? This does not erase server logs.</p>
+      <div><button type="button" id="delete-chat">Delete…</button><button type="button" id="cancel-edit">Cancel</button><button id="save-edit">Save</button></div>
+    </form>
+  </dialog>
+  <script src="/static/workspace.js?v=1"></script>
 </body>
 </html>
