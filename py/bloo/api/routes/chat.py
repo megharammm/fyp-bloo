@@ -318,6 +318,7 @@ async def _stream_chat(state: AppState, question: str):
             yield _sse("error", {"error": _detail(error, state.student_only)})
             return
 
+        yield _sse("retrieved", {"count": len(prepared.chunks), "ms": prepared.latency_ms})
         if prepared.refusal is not None:
             message_id = await _persist_exchange(
                 state,

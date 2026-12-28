@@ -21,12 +21,32 @@
 
   <form class="composer" id="composer" aria-label="Ask a question">
     <label class="sr-only" for="q">Your question</label>
-    <input id="q" name="q" placeholder="Ask a question…" autocomplete="off" autofocus />
+    <input id="q" name="q" maxlength="2000" placeholder="Ask a question…" autocomplete="off" autofocus />
     <button id="send" type="submit" aria-label="Send question">Send</button>
     <button id="stop" class="ghost hidden" type="button" aria-label="Stop generating">Stop</button>
   </form>
   <p class="hint">Answers come only from published campus documents. Every claim cites its source.</p>
 </section>
+
+<template id="activity-template">
+  <div class="activity working">
+    <button type="button" class="activity-heading" aria-expanded="true">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+      <span>Searching campus documents</span>
+      <span class="pixels" aria-hidden="true">{% for i in range(9) %}<i></i>{% endfor %}</span>
+    </button>
+    <div class="activity-fold"><div class="activity-tree">
+      <div class="activity-row">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.75"/><path d="m10 10 4 4"/></svg>
+        <span>Search published documents</span>
+      </div>
+      <div class="activity-row" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h7l3 3v9H3zM6 7h4M6 10h4"/></svg>
+        <span></span>
+      </div>
+    </div></div>
+  </div>
+</template>
 
 <script>
 const messagesEl = document.getElementById('messages');
@@ -37,7 +57,6 @@ const sendBtn = document.getElementById('send');
 const stopBtn = document.getElementById('stop');
 
 let controller = null;
-let lastQuestion = '';
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
@@ -109,9 +128,41 @@ function offlineBadge() {
   return '<p class="offline-badge" role="status">Offline demo answer — the language model was unreachable. This reply is cached, not generated.</p>';
 }
 
-function metaNote(ms) {
-  if (!ms) return '';
-  return '<p class="meta-note muted small">' + Math.round(ms) + ' ms to first token</p>';
+function startActivity(bubble) {
+  const tree = document.getElementById('activity-template').content.firstElementChild.cloneNode(true);
+  bubble.before(tree);
+  const toggle = tree.querySelector('button');
+  const title = toggle.querySelector('span');
+  const rows = tree.querySelectorAll('.activity-row');
+  let manual = false;
+  function expand(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    tree.querySelector('.activity-fold').inert = !open;
+  }
+  toggle.onclick = () => {
+    manual = true;
+    expand(toggle.getAttribute('aria-expanded') !== 'true');
+  };
+  function step(label) {
+    title.textContent = label;
+    rows[1].hidden = false;
+    rows[1].querySelector('span').textContent = label;
+  }
+  return {
+    retrieved({count, ms}) {
+      rows[0].querySelector('span').textContent =
+        `Retrieved ${count} ${count === 1 ? 'passage' : 'passages'} · ${(ms / 1000).toFixed(1)} s`;
+      step('Preparing response');
+    },
+    step,
+    finish(label, sources, ms, first) {
+      const summary = sources ? `${sources} ${sources === 1 ? 'source' : 'sources'} cited` : label;
+      step(first ? `${label} · first token in ${(first / 1000).toFixed(1)} s` : label);
+      title.textContent = summary + (ms ? ` · ${(ms / 1000).toFixed(1)} s` : '');
+      tree.classList.remove('working');
+      if (!manual) expand(false);
+    }
+  };
 }
 
 function scrollDown() {
@@ -141,15 +192,17 @@ function parseEvent(raw) {
   try { return { event: event, data: JSON.parse(data) }; } catch (e) { return null; }
 }
 
-async function askJson(question, bubble) {
+async function askJson(question, bubble, activity) {
   const res = await fetch('/api/chat', {
     method: 'POST',
+    signal: controller.signal,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ question: question, stream: false })
   });
   const j = await res.json();
   if (!res.ok) throw new Error(j.error || ('HTTP ' + res.status));
   const offline = j.meta && j.meta.offline ? offlineBadge() : '';
+  activity.finish(offline ? 'Cached answer' : 'Response received', j.citations?.length, j.meta?.latency_ms);
   bubble.innerHTML = offline + render(j.answer) +
     renderCitations(j.citations) +
     renderFeedback(j.message_id);
@@ -160,17 +213,18 @@ async function ask(question) {
   const text = (question || '').trim();
   if (!text || controller) return;
 
-  lastQuestion = text;
   if (emptyEl && emptyEl.parentNode) emptyEl.parentNode.removeChild(emptyEl);
 
   addBubble('user', '<p>' + esc(text) + '</p>');
-  const bubble = addBubble('bot', '<span class="typing"><i></i><i></i><i></i></span>');
+  const bubble = addBubble('bot', '');
+  const activity = startActivity(bubble);
+  scrollDown();
 
   controller = new AbortController();
   stopBtn.classList.remove('hidden');
   sendBtn.disabled = true;
 
-  const state = { text: '', citations: [], done: null, first: null, offline: false };
+  const state = { text: '', citations: [], done: null, offline: false };
 
   try {
     const res = await fetch('/api/chat', {
@@ -201,7 +255,10 @@ async function ask(question) {
         const ev = parseEvent(raw);
         if (!ev) continue;
 
-        if (ev.event === 'token') {
+        if (ev.event === 'retrieved') {
+          activity.retrieved(ev.data);
+        } else if (ev.event === 'token') {
+          if (!state.text) activity.step('Receiving response');
           state.text += (ev.data.t || '');
           bubble.innerHTML = render(state.text);
           scrollDown();
@@ -209,7 +266,6 @@ async function ask(question) {
           state.citations = ev.data.citations || [];
         } else if (ev.event === 'done') {
           state.done = ev.data;
-          state.first = ev.data.first_token_ms || null;
           state.offline = !!ev.data.offline;
         } else if (ev.event === 'error') {
           throw new Error(ev.data.error || 'stream failed');
@@ -217,25 +273,37 @@ async function ask(question) {
       }
     }
 
+    if (!state.done) throw new Error('The response was interrupted.');
+    activity.finish(state.offline ? 'Cached answer' : 'Response received',
+      state.citations.length, state.done.latency_ms, state.done.first_token_ms);
     bubble.innerHTML = (state.offline ? offlineBadge() : '') +
       render(state.text || 'No answer.') +
       renderCitations(state.citations) +
-      metaNote(state.first) +
       renderFeedback(state.done && state.done.message_id);
     scrollDown();
   } catch (err) {
     if (err.name === 'AbortError') {
+      activity.finish('Stopped');
       bubble.innerHTML = render(state.text || '_Stopped._');
     } else {
       // Streaming is a nice-to-have; fall back to the non-streaming endpoint once.
       try {
-        await askJson(text, bubble);
+        activity.step('Retrying request');
+        await askJson(text, bubble, activity);
       } catch (err2) {
+        if (err2.name === 'AbortError') {
+          activity.finish('Stopped');
+          bubble.innerHTML = render(state.text || '_Stopped._');
+          return;
+        }
+        activity.finish('Request failed');
         bubble.innerHTML = '<p class="err">' + esc(err2.message || err.message || 'Request failed') + '</p>' +
           '<button type="button" class="retry">Retry</button>';
+        bubble.querySelector('.retry').onclick = () => ask(text);
       }
     }
   } finally {
+    scrollDown();
     controller = null;
     stopBtn.classList.add('hidden');
     sendBtn.disabled = false;
@@ -257,9 +325,6 @@ stopBtn.addEventListener('click', () => {
 messagesEl.addEventListener('click', async (e) => {
   const chip = e.target.closest('.chip');
   if (chip) { ask(chip.textContent); return; }
-
-  const retry = e.target.closest('.retry');
-  if (retry) { ask(lastQuestion); return; }
 
   const vote = e.target.closest('.feedback button');
   if (vote) {
