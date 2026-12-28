@@ -8,7 +8,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from bloo.api.state import AppState
 from bloo.rag.llm import LlmClient
@@ -39,14 +39,20 @@ DEFAULT_SUGGESTIONS = [
 
 
 class ChatRequest(BaseModel):
-    question: str
+    question: str = Field(max_length=2000)
     stream: bool = False
 
 
 class FeedbackRequest(BaseModel):
     message_id: UUID
     verdict: int
-    note: str | None = None
+    note: str | None = Field(None, max_length=2000)
+
+
+def _detail(error: Exception, student_only: bool) -> str:
+    if student_only:
+        return "Bloo could not complete this request. Please try again shortly."
+    return str(error)
 
 
 def _state(request: Request) -> AppState:
@@ -93,12 +99,12 @@ async def search(request: Request, q: str = ""):
     try:
         embedding = await state.embedder.embed_query(q)
     except Exception as error:
-        return _error(500, f"embedding failed: {error}")
+        return _error(500, _detail(error, state.student_only))
 
     try:
         hits = await hybrid_search(state.pool, q, embedding, 10)
     except Exception as error:
-        return _error(500, str(error))
+        return _error(500, _detail(error, state.student_only))
 
     return {
         "query": q,
@@ -209,7 +215,7 @@ async def _offline_json(state: AppState, question: str, error: Exception) -> dic
             "latency_ms": int((time.perf_counter() - started) * 1000),
             "model": OFFLINE_MODEL,
             "offline": True,
-            "reason": str(error)[:200],
+            "reason": _detail(error, state.student_only)[:200],
         },
     }
 
@@ -243,7 +249,7 @@ async def _offline_events(
                 "message_id": str(message_id) if message_id else None,
                 "offline": True,
                 "model": OFFLINE_MODEL,
-                "reason": str(error)[:200],
+                "reason": _detail(error, state.student_only)[:200],
             },
         ),
     ]
@@ -265,14 +271,14 @@ async def _json_chat(state: AppState, question: str):
         llm = LlmClient.from_config(state.cfg)
     except Exception as error:
         offline = await _offline_json(state, question, error)
-        return offline if offline is not None else _error(503, str(error))
+        return offline if offline is not None else _error(503, _detail(error, state.student_only))
 
-    thx = ThxClient(state.cfg)
+    thx = ThxClient(state.cfg, enabled=not state.student_only)
     try:
         out = await answer(state.pool, state.cfg, state.embedder, thx, llm, question)
     except Exception as error:
         offline = await _offline_json(state, question, error)
-        return offline if offline is not None else _error(502, str(error))
+        return offline if offline is not None else _error(502, _detail(error, state.student_only))
 
     message_id = await _persist_exchange(
         state,
@@ -304,12 +310,12 @@ async def _json_chat(state: AppState, question: str):
 async def _stream_chat(state: AppState, question: str):
     async def events():
         started = time.perf_counter()
-        thx = ThxClient(state.cfg)
+        thx = ThxClient(state.cfg, enabled=not state.student_only)
 
         try:
             prepared = await prepare(state.pool, state.cfg, state.embedder, thx, question)
         except Exception as error:
-            yield _sse("error", {"error": str(error)})
+            yield _sse("error", {"error": _detail(error, state.student_only)})
             return
 
         if prepared.refusal is not None:
@@ -339,7 +345,7 @@ async def _stream_chat(state: AppState, question: str):
         except Exception as error:
             fallback = await _offline_events(state, question, error, started)
             if fallback is None:
-                yield _sse("error", {"error": str(error)})
+                yield _sse("error", {"error": _detail(error, state.student_only)})
                 return
             for event in fallback:
                 yield event
@@ -358,7 +364,7 @@ async def _stream_chat(state: AppState, question: str):
         except Exception as error:
             fallback = await _offline_events(state, question, error, started)
             if fallback is None:
-                yield _sse("error", {"error": str(error)})
+                yield _sse("error", {"error": _detail(error, state.student_only)})
                 return
             for event in fallback:
                 yield event
@@ -368,7 +374,7 @@ async def _stream_chat(state: AppState, question: str):
             error = RuntimeError("LLM returned an empty answer")
             fallback = await _offline_events(state, question, error, started)
             if fallback is None:
-                yield _sse("error", {"error": str(error)})
+                yield _sse("error", {"error": _detail(error, state.student_only)})
                 return
             for event in fallback:
                 yield event
@@ -430,5 +436,5 @@ async def feedback(request: Request, body: FeedbackRequest):
             body.note,
         )
     except Exception as error:
-        return _error(500, str(error))
+        return _error(500, _detail(error, state.student_only))
     return {"ok": True}
