@@ -127,6 +127,7 @@ def test_refusal_text_is_stable():
 
 
 def test_generated_fallback_distinguishes_campus_requests():
+    assert "Do not substitute" in user_prompt("Festivals and library hours?", [_chunk()])
     assert "verify the festival dates" in user_prompt("When is the cultural festival?", [_chunk()])
     assert "only the campus part" in user_prompt("Tell a joke and give library hours", [_chunk()])
     assert "I focus on campus questions" in user_prompt("Why is the sky blue?", [_chunk()])

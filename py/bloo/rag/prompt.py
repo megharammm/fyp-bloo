@@ -61,12 +61,19 @@ SYSTEM_PROMPT = (
 def conversation_reply(question: str) -> str | None:
     """Handle complete social turns and requests that need a fee category first."""
     text = " ".join(question.casefold().strip(" \t\n.,!?").split()).removesuffix(" bloo")
-    text = text.rstrip(",")
-    if text in {"how are you", "how are you doing", "how's it going", "how are you today"}:
+    text = re.sub(r"^(?:hi|hello|hey)\b[!,.\s]+", "", text.rstrip(",").replace("’", "'"))
+    if re.fullmatch(
+        r"(?:how are you(?: doing)?(?: today)?|how(?:'s| is) (?:it going|your day(?: going)?))",
+        text,
+    ):
         return "I'm doing well, thanks for asking! How's your day going?"
     if text in {"who are you", "what can you do", "what do you do", "what is bloo"}:
         return "I'm Bloo, your campus assistant. Ask me about fees, exams, the library, or student life."
-    if text in {"registration", "tell me about registration", "how do i register", "how to register"}:
+    if re.fullmatch(
+        r"(?:(?:tell me about|(?:can you )?help me with) )?registration|"
+        r"how (?:do i|can i|to) register|can you help me register",
+        text,
+    ):
         return "Do you mean course registration, exam registration, or admission registration?"
     if text in {"hello", "hi", "hey", "hey there", "good morning", "good afternoon", "good evening"}:
         return "Hi! What would you like to know about campus?"
@@ -110,6 +117,11 @@ def user_prompt(question: str, chunks: list[RetrievedChunk]) -> str:
             "when stated in the passages. Bold key values sparingly."
         )
     fallback = unsupported_reply(question)
+    if re.search(r"\bfest(?:ival)?s?\b", question, re.I):
+        guidance += (
+            " Do not substitute holidays for festival information. If no festival is listed, "
+            "answer other supported questions first, then say you couldn't verify festival details."
+        )
     if fallback == REFUSAL:
         guidance += f" For unrelated requests reply exactly: {REDIRECT}"
     return (

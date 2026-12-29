@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import re
 import time
 from dataclasses import dataclass, field
 
@@ -104,8 +105,13 @@ async def prepare(
 
     # Holiday calendars score highly for festivals even when no event is listed.
     subject = campus_subject(question)
-    missing_event = subject in {"festival", "festivals", "cultural festival"} and not any(
-        "fest" in f"{chunk.title} {chunk.text}".casefold() for chunk in chunks
+    festival_only = re.fullmatch(
+        r"(?:when is|what is the date of) (?:the )?(?:next )?(?:campus )?"
+        r"(?:cultural )?fest(?:ival)?[?.! ]*",
+        question.strip().casefold(),
+    )
+    missing_event = festival_only and not any(
+        re.search(r"\bfest(?:ival)?s?\b", f"{chunk.title} {chunk.text}", re.I) for chunk in chunks
     )
     if not hits or best_similarity < MIN_SIMILARITY or missing_event:
         redirect = route and route.route == "out_of_scope" and route.confidence >= 0.8
