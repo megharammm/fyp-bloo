@@ -25,6 +25,8 @@ def test_public_app_exposes_chat_without_admin_or_local_database(monkeypatch):
         assert client.get("/health").status_code == 503
         assert client.post("/api/chat", json={"question": "fees"}).status_code == 503
         assert client.get("/static/app.css").status_code == 200
+        for font in ("bricolage-grotesque", "jetbrains-mono", "inter"):
+            assert client.get(f"/static/fonts/{font}.woff2").content.startswith(b"wOF2")
         assert client.get("/rag-explained.html").status_code == 200
 
 
