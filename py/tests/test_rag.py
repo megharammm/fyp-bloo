@@ -4,6 +4,7 @@ from bloo.rag.prompt import REFUSAL, build_context, sanitize, user_prompt
 from bloo.rag.retrieve import (
     chunk_body,
     citation_for,
+    citation_indices,
     is_refusal,
     pick_quote,
     used_indices,
@@ -51,10 +52,25 @@ def test_user_prompt_keeps_question_outside_context():
     assert prompt.endswith("Question: What is the hostel fee?")
 
 
+def test_response_guidance_stays_out_of_retrieved_evidence():
+    steps = user_prompt("How do I get a bus pass?", [_chunk()])
+    fact = user_prompt("How many books can I borrow?", [_chunk()])
+    assert "numbered steps" in steps.split("</context>")[1]
+    assert "numbered steps" not in fact
+    assert "who qualifies" in fact.split("</context>")[1]
+
+
 def test_used_indices_parses_deduplicates_and_ignores_zero():
     assert used_indices("See [1], [2] and [1] again; [0] is invalid.") == [0, 1]
     assert used_indices("no citations here") == []
     assert used_indices("[12] [3]") == [11, 2]
+
+
+def test_clarification_questions_dont_inherit_unrelated_citations():
+    assert citation_indices("Which course do you mean?", 4) == []
+    assert citation_indices("Which course do you mean? ", 4) == []
+    assert citation_indices("The policy applies to students. [3]", 4) == [2]
+    assert citation_indices("The policy applies to students.", 1) == [0]
 
 
 def test_citation_shape_for_pdf_and_html():

@@ -150,10 +150,7 @@ async def answer(
     answer_text = await llm.complete(SYSTEM_PROMPT, user)
     refused = is_refusal(answer_text)
 
-    indices = used_indices(answer_text)
-    if not indices:
-        indices = list(range(min(len(prepared.chunks), 2)))
-    indices = [index for index in indices if index < len(prepared.chunks)][:MAX_CITATIONS]
+    indices = citation_indices(answer_text, len(prepared.chunks))
 
     citations: list[dict] = []
     if not refused:
@@ -180,6 +177,13 @@ async def answer(
         latency_ms=int((time.perf_counter() - started) * 1000),
         model=llm.model(),
     )
+
+
+def citation_indices(answer: str, count: int) -> list[int]:
+    indices = used_indices(answer)
+    if not indices and not answer.rstrip().endswith("?"):
+        return list(range(min(count, 2)))
+    return [index for index in indices if index < count][:MAX_CITATIONS]
 
 
 def used_indices(answer: str) -> list[int]:
