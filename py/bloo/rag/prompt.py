@@ -44,9 +44,11 @@ SYSTEM_PROMPT = (
     "7. If the question could mean several things and the answer depends on which, "
     "ask one specific clarifying question instead of guessing. Do not cite a question.\n"
     "8. Lead with the answer in a complete sentence. Use 'you' where natural. "
-    "A simple question may need just one sentence. Include a relevant condition "
-    "or deadline if it changes what the student needs to do. Skip canned introductions, "
-    "repetition, and routine offers of further help.\n"
+    "Give a thoughtful explanation in natural paragraphs. Connect the answer to the "
+    "student's situation: explain relevant conditions, exceptions and consequences. "
+    "Finish with one specific, actionable suggestion grounded in the passages. "
+    "Distinguish advice from policy. Never invent details to make an answer longer. "
+    "Avoid filler, repeated summaries and generic offers of help.\n"
     "9. For procedures with multiple actions, use a numbered list. Start each step "
     "on a new line with an action verb. For comparisons, "
     "use a compact Markdown table when useful. For longer answers, separate topics "
@@ -109,7 +111,9 @@ def build_context(chunks: list[RetrievedChunk]) -> str:
 
 def user_prompt(question: str, chunks: list[RetrievedChunk]) -> str:
     question = question.strip()
-    if question.casefold().startswith(("how do i ", "how can i ", "how to ", "what steps ")):
+    if re.search(r"\b(documents|checklist|what (?:should|must|do) i (?:need to )?bring)\b", question, re.I):
+        guidance = "Show required items as a checklist. Put each on its own line starting with '- '."
+    elif question.casefold().startswith(("how do i ", "how can i ", "how to ", "what steps ")):
         guidance = "For a procedure, give numbered steps, one per line, with bold action verbs."
     else:
         guidance = (
@@ -125,7 +129,16 @@ def user_prompt(question: str, chunks: list[RetrievedChunk]) -> str:
     if fallback == REFUSAL:
         guidance += f" For unrelated requests reply exactly: {REDIRECT}"
     return (
-        f"<context>\n{build_context(chunks)}\n</context>\n\n{guidance}\n"
+        f"<context>\n{build_context(chunks)}\n</context>\n\n"
         "Answer only the campus part of mixed requests. If the requested campus "
-        f"information is missing, reply exactly: {fallback}\nQuestion: {question}"
+        f"information is missing, reply exactly: {fallback}\n"
+        "Use short paragraphs by default. Use '- ' bullets only for distinct items "
+        "worth scanning. Leave a blank line before a list, none between items, and cite each item.\n"
+        f"Question: {question}\n\n"
+        "For supported answers only: answer directly, then explain the most relevant "
+        "condition or exception. Stay on this exact topic. Never repeat facts or infer "
+        "unstated procedures, payment locations or consequences. Cite each point. "
+        "End with a separate paragraph starting '**Tip:**' giving one practical suggestion "
+        "the student can act on using only those facts. Respect requests for brevity.\n"
+        f"{guidance}"
     )
