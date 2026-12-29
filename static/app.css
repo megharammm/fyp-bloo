@@ -1,4 +1,10 @@
-/* xAI palette and typography: https://getdesign.md/x.ai/design-md */
+/* Shared workspace typography and palette from DESIGN.md. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("fonts/bricolage-grotesque.woff2") format("woff2");
+}
 @font-face {
   font-family: Inter;
   font-style: normal;
@@ -7,30 +13,31 @@
   src: url("fonts/inter.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Geist Mono";
+  font-family: "JetBrains Mono";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("fonts/geistmono.woff2") format("woff2");
+  src: url("fonts/jetbrains-mono.woff2") format("woff2");
 }
 
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#fff, #0a0a0a);
-  --panel: light-dark(#fafaf7, #191919);
-  --panel-2: light-dark(#eeeff1, #1a1c20);
-  --line: light-dark(#dadbdf, #212327);
-  --outline: light-dark(#c4c6cb, #363a3f);
-  --text: light-dark(#0a0a0a, #fff);
-  --body: light-dark(#212327, #dadbdf);
-  --muted: light-dark(#5d6167, #92969c);
-  --accent: var(--text);
-  --accent-2: var(--body);
-  --brand: var(--text);
+  --bg: light-dark(#f9f7f3, #202020);
+  --panel: light-dark(#f3f0e8, #292825);
+  --panel-2: light-dark(#e9e5db, #383632);
+  --line: light-dark(#dedad1, #423f39);
+  --outline: light-dark(#cbc6ba, #68635a);
+  --text: light-dark(#202020, #fcfcfc);
+  --body: light-dark(#373531, #e8e5de);
+  --muted: light-dark(#68645b, #c1bdb4);
+  --accent: light-dark(#c01f00, #ff8967);
+  --accent-2: light-dark(#a51b00, #ffad95);
+  --brand: #ea2804;
   --error: light-dark(#9a3800, #ff7a17);
   --warn: light-dark(#77420b, #ffc285);
-  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --radius: 8px;
+  --display: "Bricolage Grotesque", Inter, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius: 20px;
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -60,13 +67,13 @@ a { color: inherit; text-decoration: none; }
   display: flex; align-items: center; gap: 12px; min-height: 64px;
 }
 .side-top { justify-content: space-between; padding-left: 9px; margin-bottom: 10px; }
-.brand { display: flex; gap: 9px; align-items: center; font-size: 18px; font-weight: 400; letter-spacing: -.035em; }
+.brand { display: flex; gap: 9px; align-items: center; font: 750 23px/1 var(--display); letter-spacing: -.045em; }
 #sidebar button, .workspace-head .icon-btn {
   display: grid; place-items: center; background: transparent;
   padding: 0; color: var(--muted); border-radius: 9px; width: 36px; height: 36px;
 }
 #sidebar nav a, .chat-search, .side-bottom label, #history > div {
-  display: flex; align-items: center; padding: 0 12px; border-radius: 10px; gap: 12px;
+  display: flex; align-items: center; padding: 0 12px; border-radius: 999px; gap: 12px;
   min-height: 42px;
 }
 #sidebar nav a:hover, #sidebar nav a[aria-current], #sidebar button:hover, .workspace-head .icon-btn:hover,
@@ -132,8 +139,9 @@ a { color: inherit; text-decoration: none; }
   padding: 0 22px; overflow-y: auto;
 }
 #chat.start h1 {
-  margin: auto 0 28px; font-size: clamp(28px, 3.4vw, 42px); font-weight: 400;
-  letter-spacing: -.03em; text-align: center; line-height: 1.2; padding-top: 28px;
+  margin: auto 0 34px; font-size: clamp(36px, 5vw, 68px); font-weight: 700;
+  letter-spacing: -.03em; text-align: center; line-height: 1.04; padding-top: 28px;
+  text-wrap: balance;
 }
 #chat:not(.start) :is(h1,#suggestions), #chat.start #messages { display: none; }
 #messages {
@@ -152,10 +160,10 @@ a { color: inherit; text-decoration: none; }
 .muted { color: var(--muted); }
 .composer {
   width: min(100%, 740px); flex: none; border-radius: 27px;
-  background: var(--bg); border: 1px solid var(--outline);
+  background: var(--panel); border: 1px solid var(--outline);
   padding: 18px 14px 12px 20px;
 }
-.composer:focus-within { border-color: #7d8187; }
+.composer:focus-within { border-color: var(--accent); }
 .composer textarea {
   display: block; width: 100%; font-size: 16px; background: transparent; border: 0;
   outline: 0; line-height: 24px; max-height: min(180px,25dvh); padding: 0 4px 0 0; resize: none;
@@ -166,10 +174,10 @@ a { color: inherit; text-decoration: none; }
 .compose-tools .icon { width: 17px; height: 17px; }
 .composer button {
   width: 38px; height: 38px; border-radius: 50%; padding: 0;
-  background: var(--text); color: var(--bg);
+  background: var(--brand); color: white;
 }
 .composer button:not(.hidden) { display: grid; place-items: center; }
-.composer button:disabled { opacity: .35; cursor: default; }
+.composer button:disabled { background: var(--panel-2); color: var(--muted); cursor: default; }
 #send svg { width: 22px; height: 22px; stroke-width: 2.25; }
 #stop span { width: 13px; height: 13px; background: currentColor; border-radius: 3px; }
 #suggestions {
@@ -182,7 +190,7 @@ a { color: inherit; text-decoration: none; }
   gap: 7px; min-height: 38px; max-width: 100%; overflow-wrap: anywhere;
 }
 #suggestions .chip:hover { background: var(--panel); color: var(--text); }
-.chip svg { width: 16px; height: 16px; color: var(--accent); }
+.chip svg { width: 16px; height: 16px; color: var(--body); }
 #chat .hint { text-align:center; color:var(--muted); margin: 12px 0; font-size:12px; }
 @media(max-width:760px) {
   .chat-page { height:calc(100dvh - 56px); }
@@ -866,12 +874,22 @@ textarea.input {
 .cite-meta { text-transform: none; letter-spacing: 0; }
 #sidebar, .bubble, .panel, .compose-tools > span { color: var(--body); }
 .brand, h1, h2, h3, .stat span, .chip:hover { color: var(--text); }
-h1, h2, h3, th { font-weight: 400; }
+h1, h2, h3, .stat span { font-family: var(--display); font-weight: 700; }
+th { font-weight: 500; }
+.bot .bubble p + p { margin-top: 1em; }
+.bubble li::marker { color: var(--accent); }
 .bubble code, pre { font-family: var(--mono); }
 .shell button:not(.danger) {
   background: transparent; color: var(--text); border: 1px solid var(--outline); border-radius: 999px;
 }
 .shell button:not(:disabled):hover { border-color: var(--text); background: var(--panel-2); }
+#sidebar #new-chat, .shell button:is([type="submit"], #decide), #save-edit {
+  background: var(--brand); color: white; border: 0; border-radius: 999px; font-weight: 600;
+}
+#sidebar #new-chat:hover, .shell button:is([type="submit"], #decide):enabled:hover,
+#save-edit:hover, .composer button:enabled:hover { background: #c01f00; }
+.shell input.input, .shell select.input { border-radius: 999px; }
+.shell textarea.input, .drop { border-radius: 16px; }
 @media (max-width: 600px) {
   .compose-tools > span { font-size: 11px; letter-spacing: .06em; }
 }
