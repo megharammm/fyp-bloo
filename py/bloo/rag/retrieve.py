@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import re
 import time
 from dataclasses import dataclass, field
 
@@ -11,7 +12,14 @@ import asyncpg
 from bloo.core.config import Config
 from bloo.rag.embed import Embedder
 from bloo.rag.llm import LlmClient
-from bloo.rag.prompt import REFUSAL, SYSTEM_PROMPT, user_prompt
+from bloo.rag.prompt import (
+    REDIRECT,
+    REFUSAL,
+    SYSTEM_PROMPT,
+    campus_subject,
+    unsupported_reply,
+    user_prompt,
+)
 from bloo.rag.store import RetrievedChunk, hybrid_search
 from bloo.rag.thx import ThxClient
 
@@ -38,7 +46,13 @@ def is_refusal(text: str) -> bool:
     """
 
     flat = " ".join(text.translate(_APOSTROPHES).lower().split())
-    return any(phrase in flat for phrase in _REFUSALS)
+    return (
+        flat in {REFUSAL.lower(), REDIRECT.lower()}
+        or flat.startswith(
+            ("i couldn't verify", "i could not verify", "i focus on campus questions")
+        )
+        or any(phrase in flat for phrase in _REFUSALS)
+    )
 
 
 @dataclass(slots=True)
@@ -86,23 +100,23 @@ async def prepare(
     route_name = route.route if route else None
     topic = route.topic if route else None
 
-    if route and route.route == "chitchat" and route.confidence >= 0.8:
-        return Prepared(
-            "Hi! I can answer questions about admissions, fees, hostel, exams, the "
-            "library and transport. What would you like to know?",
-            [],
-            route_name,
-            topic,
-            0.0,
-            int((time.perf_counter() - started) * 1000),
-        )
-
     best_similarity = max((hit.similarity for hit in hits), default=0.0)
     chunks = hits[: cfg.context_chunks]
 
-    if not hits or best_similarity < MIN_SIMILARITY:
+    # Holiday calendars score highly for festivals even when no event is listed.
+    subject = campus_subject(question)
+    festival_only = re.fullmatch(
+        r"(?:when is|what is the date of) (?:the )?(?:next )?(?:campus )?"
+        r"(?:cultural )?fest(?:ival)?[?.! ]*",
+        question.strip().casefold(),
+    )
+    missing_event = festival_only and not any(
+        re.search(r"\bfest(?:ival)?s?\b", f"{chunk.title} {chunk.text}", re.I) for chunk in chunks
+    )
+    if not hits or best_similarity < MIN_SIMILARITY or missing_event:
+        redirect = route and route.route == "out_of_scope" and route.confidence >= 0.8
         return Prepared(
-            REFUSAL,
+            REDIRECT if redirect and not subject else unsupported_reply(question),
             chunks,
             route_name,
             topic,

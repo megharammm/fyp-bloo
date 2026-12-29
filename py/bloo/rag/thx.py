@@ -56,8 +56,8 @@ class ThxClient:
                     "criteria": {
                         "lookup": "asks for a specific value, date, fee, contact or deadline",
                         "procedure": "asks how to do something: steps, process, eligibility, forms",
-                        "chitchat": "greeting, thanks, small talk, not a campus question",
-                        "out_of_scope": "cannot be answered from campus documents",
+                        "chitchat": "only greetings, thanks or social conversation",
+                        "out_of_scope": "unrelated to campus, e.g. trivia, celebrities or coding",
                     },
                 },
                 "topic": {
