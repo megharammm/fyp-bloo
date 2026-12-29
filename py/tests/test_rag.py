@@ -122,9 +122,14 @@ def test_refusal_detection_ignores_the_apostrophe():
 
 
 def test_refusal_text_is_stable():
-    assert REFUSAL == (
-        "I couldn't find that in the campus documents. Please check with the admin office."
-    )
+    assert "admin office" not in REFUSAL
+    assert is_refusal("I couldn't verify the festival dates in the campus documents.")
+
+
+def test_generated_fallback_distinguishes_campus_requests():
+    assert "verify the festival dates" in user_prompt("When is the cultural festival?", [_chunk()])
+    assert "only the campus part" in user_prompt("Tell a joke and give library hours", [_chunk()])
+    assert "I focus on campus questions" in user_prompt("Why is the sky blue?", [_chunk()])
 
 
 def test_is_refusal_accepts_a_typographic_apostrophe():
