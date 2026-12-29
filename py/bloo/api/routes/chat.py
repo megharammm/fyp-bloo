@@ -15,14 +15,14 @@ from bloo.rag.llm import LlmClient
 from bloo.rag.offline import OFFLINE_MODEL, CachedAnswer
 from bloo.rag.offline import enabled as offline_enabled
 from bloo.rag.offline import lookup as cached_answer
-from bloo.rag.prompt import SYSTEM_PROMPT, user_prompt
+from bloo.rag.prompt import SYSTEM_PROMPT, conversation_reply, user_prompt
 from bloo.rag.retrieve import (
     answer,
     citation_for,
+    citation_indices,
     is_refusal,
     pick_quote,
     prepare,
-    used_indices,
 )
 from bloo.rag.store import hybrid_search
 from bloo.rag.thx import ThxClient
@@ -261,6 +261,47 @@ async def chat(request: Request, body: ChatRequest):
     if not body.question.strip():
         return _error(400, "question is required")
 
+    reply = conversation_reply(body.question)
+    if reply:
+        started = time.perf_counter()
+        message_id = await _persist_exchange(
+            state, body.question, reply, [], "conversation", 0, "local"
+        )
+        ms = int((time.perf_counter() - started) * 1000)
+        if body.stream:
+            return StreamingResponse(
+                iter(
+                    [
+                        _sse("token", {"t": reply}),
+                        _sse("citations", {"citations": []}),
+                        _sse(
+                            "done",
+                            {
+                                "refused": False,
+                                "latency_ms": ms,
+                                "message_id": str(message_id) if message_id else None,
+                            },
+                        ),
+                    ]
+                ),
+                media_type="text/event-stream",
+            )
+        return {
+            "answer": reply,
+            "citations": [],
+            "refused": False,
+            "message_id": message_id,
+            "meta": {
+                "route": "conversation",
+                "model": "local",
+                "latency_ms": ms,
+                "topic": None,
+                "retrieved": 0,
+                "best_similarity": 0.0,
+                "offline": False,
+            },
+        }
+
     if body.stream:
         return await _stream_chat(state, body.question)
     return await _json_chat(state, body.question)
@@ -318,6 +359,7 @@ async def _stream_chat(state: AppState, question: str):
             yield _sse("error", {"error": _detail(error, state.student_only)})
             return
 
+        yield _sse("retrieved", {"count": len(prepared.chunks), "ms": prepared.latency_ms})
         if prepared.refusal is not None:
             message_id = await _persist_exchange(
                 state,
@@ -383,10 +425,7 @@ async def _stream_chat(state: AppState, question: str):
         refused = is_refusal(full)
         citations: list[dict] = []
         if not refused:
-            indices = used_indices(full)
-            if not indices:
-                indices = list(range(min(len(prepared.chunks), 2)))
-            indices = [index for index in indices if index < len(prepared.chunks)][:4]
+            indices = citation_indices(full, len(prepared.chunks))
             citations = [
                 citation_for(
                     prepared.chunks[index],

@@ -1,43 +1,65 @@
 {% extends "base.html" %}
 {% block title %}Bloo AI — Ask the campus{% endblock %}
-
+{% block main_class %}chat-page{% endblock %}
+{% block page_name %}Campus assistant{% endblock %}
 {% block content %}
-<section class="hero">
-  <h1>Ask anything about campus.</h1>
-  <p class="sub">Grounded answers with quotes from official documents. No guessing.</p>
-</section>
-
-<section class="chat-card" id="chat">
-  <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Conversation">
-    <div class="empty" id="empty">
-      <p class="muted">Try one of these</p>
-      <div class="chips">
-        {% for s in suggestions %}
-        <button class="chip" type="button">{{ s }}</button>
-        {% endfor %}
-      </div>
-    </div>
-  </div>
-
+<section id="chat" class="start">
+  <h1>What can I help with?</h1>
+  <div id="messages" role="log" aria-live="polite" aria-label="Conversation"></div>
   <form class="composer" id="composer" aria-label="Ask a question">
     <label class="sr-only" for="q">Your question</label>
-    <input id="q" name="q" placeholder="Ask a question…" autocomplete="off" autofocus />
-    <button id="send" type="submit" aria-label="Send question">Send</button>
-    <button id="stop" class="ghost hidden" type="button" aria-label="Stop generating">Stop</button>
+    <textarea id="q" name="q" rows="1" maxlength="2000" placeholder="Ask Bloo anything about campus" autofocus></textarea>
+    <div class="compose-tools">
+      <span>{{ icon('M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14') }}Campus documents</span>
+      <button id="send" type="submit" aria-label="Send question" title="Send question" disabled>{{ icon('M12 20V4M5 11l7-7 7 7') }}</button>
+      <button id="stop" class="hidden" type="button" aria-label="Stop generating" title="Stop generating"><span></span></button>
+    </div>
   </form>
-  <p class="hint">Answers come only from published campus documents. Every claim cites its source.</p>
+  <div id="suggestions" aria-label="Suggested questions">
+    {% set topics = [
+      ('hostel fee', 'Hostel fees', 'M3 21V5h13v16M16 10h5v11M7 9h1m3 0h1M7 13h1m3 0h1M8 21v-4h3v4'),
+      ('borrow', 'Library', 'M4 4v16M9 4v16M14 5l5 15M2 20h20'),
+      ('revaluation', 'Exams', 'M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3'),
+      ('bus route', 'Transport', 'M5 18V6q0-3 7-3t7 3v12H5ZM5 12h14M5 7h14M7 18v3m10-3v3M8 15h1m6 0h1'),
+      ('mess timings', 'Dining', 'M4 3v6q3 4 6 0V3M7 3v18M18 21V3q-5 4-4 10h4')
+    ] %}
+    {% for question in suggestions %}
+      {% set key, label, path = topics[loop.index0 % 5] %}
+      <button type="button" class="chip" data-question="{{ question }}" title="{{ question }}">{{ icon(path) }}{{ label if key in question|lower else question }}</button>
+    {% endfor %}
+  </div>
+  <p class="hint">Bloo can make mistakes. Check important details against the cited sources.</p>
 </section>
+
+<template id="activity-template">
+  <div class="activity working">
+    <button type="button" class="activity-heading" aria-expanded="true">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+      <span>Searching campus documents</span>
+      <span class="pixels" aria-hidden="true">{% for i in range(9) %}<i></i>{% endfor %}</span>
+    </button>
+    <div class="activity-fold"><div class="activity-tree">
+      <div class="activity-row">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.75"/><path d="m10 10 4 4"/></svg>
+        <span>Search published documents</span>
+      </div>
+      <div class="activity-row" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h7l3 3v9H3zM6 7h4M6 10h4"/></svg>
+        <span></span>
+      </div>
+    </div></div>
+  </div>
+</template>
 
 <script>
 const messagesEl = document.getElementById('messages');
-const emptyEl = document.getElementById('empty');
+
 const form = document.getElementById('composer');
 const input = document.getElementById('q');
 const sendBtn = document.getElementById('send');
 const stopBtn = document.getElementById('stop');
 
 let controller = null;
-let lastQuestion = '';
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
@@ -83,7 +105,7 @@ function renderCitations(list) {
   if (!list || !list.length) return '';
   const cards = list.map((c) => {
     const meta = [c.section_path, c.page_label].filter(Boolean).map(esc).join(' · ');
-    const link = c.url
+    const link = /^https?:\/\//i.test(c.url)
       ? '<a class="cite-link" href="' + esc(c.url) + '" target="_blank" rel="noopener">Open source</a>'
       : '';
     return '<div class="cite-card">' +
@@ -92,7 +114,7 @@ function renderCitations(list) {
       '<blockquote>' + esc(c.quote) + '</blockquote>' + link +
       '</div>';
   }).join('');
-  return '<details class="cites" open><summary>Where this came from (' + list.length + ')</summary>' +
+  return '<details class="cites"><summary>Where this came from (' + list.length + ')</summary>' +
     cards + '</details>';
 }
 
@@ -109,9 +131,41 @@ function offlineBadge() {
   return '<p class="offline-badge" role="status">Offline demo answer — the language model was unreachable. This reply is cached, not generated.</p>';
 }
 
-function metaNote(ms) {
-  if (!ms) return '';
-  return '<p class="meta-note muted small">' + Math.round(ms) + ' ms to first token</p>';
+function startActivity(bubble) {
+  const tree = document.getElementById('activity-template').content.firstElementChild.cloneNode(true);
+  bubble.before(tree);
+  const toggle = tree.querySelector('button');
+  const title = toggle.querySelector('span');
+  const rows = tree.querySelectorAll('.activity-row');
+  let manual = false;
+  function expand(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    tree.querySelector('.activity-fold').inert = !open;
+  }
+  toggle.onclick = () => {
+    manual = true;
+    expand(toggle.getAttribute('aria-expanded') !== 'true');
+  };
+  function step(label) {
+    title.textContent = label;
+    rows[1].hidden = false;
+    rows[1].querySelector('span').textContent = label;
+  }
+  return {
+    retrieved({count, ms}) {
+      rows[0].querySelector('span').textContent =
+        `Retrieved ${count} ${count === 1 ? 'passage' : 'passages'} · ${(ms / 1000).toFixed(1)} s`;
+      step('Preparing response');
+    },
+    step,
+    finish(label, sources, ms, first) {
+      const summary = sources ? `${sources} ${sources === 1 ? 'source' : 'sources'} cited` : label;
+      step(first ? `${label} · first token in ${(first / 1000).toFixed(1)} s` : label);
+      title.textContent = summary + (ms ? ` · ${(ms / 1000).toFixed(1)} s` : '');
+      tree.classList.remove('working');
+      if (!manual) expand(false);
+    }
+  };
 }
 
 function scrollDown() {
@@ -141,18 +195,21 @@ function parseEvent(raw) {
   try { return { event: event, data: JSON.parse(data) }; } catch (e) { return null; }
 }
 
-async function askJson(question, bubble) {
+async function askJson(question, bubble, activity) {
   const res = await fetch('/api/chat', {
     method: 'POST',
+    signal: controller.signal,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ question: question, stream: false })
   });
   const j = await res.json();
   if (!res.ok) throw new Error(j.error || ('HTTP ' + res.status));
   const offline = j.meta && j.meta.offline ? offlineBadge() : '';
+  activity.finish(offline ? 'Cached answer' : 'Response received', j.citations?.length, j.meta?.latency_ms);
   bubble.innerHTML = offline + render(j.answer) +
     renderCitations(j.citations) +
     renderFeedback(j.message_id);
+  window.saveTurn({question, answer: j.answer, citations: j.citations || [], offline: !!offline, id: j.message_id, ms: j.meta?.latency_ms});
   scrollDown();
 }
 
@@ -160,17 +217,18 @@ async function ask(question) {
   const text = (question || '').trim();
   if (!text || controller) return;
 
-  lastQuestion = text;
-  if (emptyEl && emptyEl.parentNode) emptyEl.parentNode.removeChild(emptyEl);
+  document.getElementById('chat').classList.remove('start');
 
   addBubble('user', '<p>' + esc(text) + '</p>');
-  const bubble = addBubble('bot', '<span class="typing"><i></i><i></i><i></i></span>');
+  const bubble = addBubble('bot', '');
+  const activity = startActivity(bubble);
+  scrollDown();
 
   controller = new AbortController();
   stopBtn.classList.remove('hidden');
   sendBtn.disabled = true;
 
-  const state = { text: '', citations: [], done: null, first: null, offline: false };
+  const state = { text: '', citations: [], done: null, offline: false };
 
   try {
     const res = await fetch('/api/chat', {
@@ -201,7 +259,11 @@ async function ask(question) {
         const ev = parseEvent(raw);
         if (!ev) continue;
 
-        if (ev.event === 'token') {
+        if (ev.event === 'retrieved') {
+          state.retrieved = ev.data;
+          activity.retrieved(ev.data);
+        } else if (ev.event === 'token') {
+          if (!state.text) activity.step('Receiving response');
           state.text += (ev.data.t || '');
           bubble.innerHTML = render(state.text);
           scrollDown();
@@ -209,7 +271,6 @@ async function ask(question) {
           state.citations = ev.data.citations || [];
         } else if (ev.event === 'done') {
           state.done = ev.data;
-          state.first = ev.data.first_token_ms || null;
           state.offline = !!ev.data.offline;
         } else if (ev.event === 'error') {
           throw new Error(ev.data.error || 'stream failed');
@@ -217,36 +278,79 @@ async function ask(question) {
       }
     }
 
+    if (!state.done) throw new Error('The response was interrupted.');
+    activity.finish(state.offline ? 'Cached answer' : 'Response received',
+      state.citations.length, state.done.latency_ms, state.done.first_token_ms);
     bubble.innerHTML = (state.offline ? offlineBadge() : '') +
       render(state.text || 'No answer.') +
       renderCitations(state.citations) +
-      metaNote(state.first) +
       renderFeedback(state.done && state.done.message_id);
+    window.saveTurn({question: text, answer: state.text, citations: state.citations, offline: state.offline,
+      id: state.done.message_id, ms: state.done.latency_ms, first: state.done.first_token_ms, retrieved: state.retrieved});
     scrollDown();
   } catch (err) {
     if (err.name === 'AbortError') {
+      activity.finish('Stopped');
       bubble.innerHTML = render(state.text || '_Stopped._');
     } else {
       // Streaming is a nice-to-have; fall back to the non-streaming endpoint once.
       try {
-        await askJson(text, bubble);
+        activity.step('Retrying request');
+        await askJson(text, bubble, activity);
       } catch (err2) {
+        if (err2.name === 'AbortError') {
+          activity.finish('Stopped');
+          bubble.innerHTML = render(state.text || '_Stopped._');
+          return;
+        }
+        activity.finish('Request failed');
         bubble.innerHTML = '<p class="err">' + esc(err2.message || err.message || 'Request failed') + '</p>' +
           '<button type="button" class="retry">Retry</button>';
+        bubble.querySelector('.retry').onclick = () => ask(text);
       }
     }
   } finally {
+    scrollDown();
     controller = null;
     stopBtn.classList.add('hidden');
-    sendBtn.disabled = false;
+    resizeComposer();
     input.focus();
   }
 }
 
+function restoreTurn(turn) {
+  addBubble('user', '<p>' + esc(turn.question) + '</p>');
+  const bubble = addBubble('bot', '');
+  const activity = startActivity(bubble);
+  if (turn.retrieved) activity.retrieved(turn.retrieved);
+  activity.finish(turn.offline ? 'Cached answer' : 'Response received',
+    turn.citations.length, turn.ms, turn.first);
+  bubble.innerHTML = (turn.offline ? offlineBadge() : '') + render(turn.answer) +
+    renderCitations(turn.citations) + renderFeedback(turn.id);
+}
+
+function resizeComposer() {
+  input.style.height = 'auto';
+  if (input.value) input.style.height = input.scrollHeight + 'px';
+  sendBtn.disabled = !!controller || !input.value.trim();
+}
+input.addEventListener('input', resizeComposer);
+input.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+    e.preventDefault();
+    if (!controller && input.value.trim()) form.requestSubmit();
+  }
+});
+document.getElementById('suggestions').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (chip) ask(chip.dataset.question);
+});
 form.addEventListener('submit', (e) => {
   e.preventDefault();
+  if (controller || !input.value.trim()) return;
   const value = input.value;
   input.value = '';
+  resizeComposer();
   ask(value);
 });
 
@@ -255,11 +359,7 @@ stopBtn.addEventListener('click', () => {
 });
 
 messagesEl.addEventListener('click', async (e) => {
-  const chip = e.target.closest('.chip');
-  if (chip) { ask(chip.textContent); return; }
 
-  const retry = e.target.closest('.retry');
-  if (retry) { ask(lastQuestion); return; }
 
   const vote = e.target.closest('.feedback button');
   if (vote) {
@@ -267,11 +367,12 @@ messagesEl.addEventListener('click', async (e) => {
     const messageId = box.getAttribute('data-message-id');
     const verdict = Number(vote.getAttribute('data-v'));
     try {
-      await fetch('/api/feedback', {
+      const result = await fetch('/api/feedback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message_id: messageId, verdict: verdict })
       });
+      if (!result.ok) throw new Error('Feedback failed');
       box.querySelector('.fb-note').textContent = 'Thanks — noted.';
       box.querySelectorAll('button').forEach((b) => { b.disabled = true; });
     } catch (err) {

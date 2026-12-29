@@ -30,7 +30,7 @@
   function note(msg, isError) {
     const el = $('action-note');
     el.textContent = msg;
-    el.style.color = isError ? '#ff8fa3' : '';
+    el.style.color = isError ? 'var(--error)' : '';
   }
 
   function badge(status) {
@@ -153,7 +153,7 @@
       const progress = j.state === 'running' ? ' ' + j.progress + '%' : '';
       return '<li>' + j.kind + ' · ' + badge(j.state) + progress +
         ' · attempt ' + j.attempts +
-        (j.error ? ' · <span style="color:#ff8fa3">' + esc(j.error.slice(0, 80)) + '</span>' : '') +
+        (j.error ? ' · <span style="color:var(--error)">' + esc(j.error.slice(0, 80)) + '</span>' : '') +
         '</li>';
     }).join('');
   }
